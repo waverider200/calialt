@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { sb } from '../../../../shared/supabase.js'
 import { val } from '../../../../shared/format.js'
+import EquipmentPicker from '../../../../shared/EquipmentPicker.jsx'
+import { emptyEquipment, equipmentLabel } from '../../../../shared/equipment.js'
 import { Note, RepairTag, Submit, useAction } from '../../../../shared/ui.jsx'
 import { CUSTOMER_SITE_URL } from '../config.js'
 
 export default function NewOrder() {
   const [tag, setTag] = useState(null)
+  const [eq, setEq] = useState(emptyEquipment)
   const act = useAction()
 
   const submit = e => {
@@ -26,11 +29,12 @@ export default function NewOrder() {
       }
       const { data: o, error } = await sb.from('orders').insert({ buyer_id: buyerId, status: 'dropped_off' }).select('id,order_code').single()
       if (error) throw error
-      const u = await sb.from('units').insert({ order_id: o.id, unit_no: 1, equipment: val(f, 'equipment'), part_number: val(f, 'part') || null, symptoms: val(f, 'symptoms') || null })
+      const u = await sb.from('units').insert({ order_id: o.id, unit_no: 1, equipment: equipmentLabel(eq) || 'Not given', part_number: val(f, 'part') || null, symptoms: val(f, 'symptoms') || null })
       if (u.error) throw u.error
       act.ok(`Created ${o.order_code} for ${cid}.${pin ? ` New PIN: ${pin} (shown once, it is also on the tag).` : ''}`)
       setTag({ code: o.order_code, pin, cid })
       form.reset()
+      setEq(emptyEquipment)
     })
   }
 
@@ -47,7 +51,7 @@ export default function NewOrder() {
             <label>Email<input name="email" type="email" /></label>
           </div>
           <div className="inline">
-            <label>Equipment<input name="equipment" required /></label>
+            <EquipmentPicker value={eq} onChange={setEq} />
             <label>Part number<input name="part" /></label>
           </div>
           <label>Symptoms<textarea name="symptoms" /></label>

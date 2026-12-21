@@ -83,3 +83,4 @@ details p{margin:10px 0 0;color:var(--mut)}
 .prose{max-width:760px}
 .prose h3{margin-top:24px}
 footer .row{align-items:flex-start}
+.inline select{flex:1 1 220px;margin:0}

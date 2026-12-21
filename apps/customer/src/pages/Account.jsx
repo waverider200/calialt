@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { sb } from '../../../../shared/supabase.js'
 import { fmt, val } from '../../../../shared/format.js'
+import EquipmentPicker from '../../../../shared/EquipmentPicker.jsx'
+import { emptyEquipment, OTHER } from '../../../../shared/equipment.js'
 import { DataTable, Note, Submit, useAction } from '../../../../shared/ui.jsx'
 import { finishProfile, useAuth } from '../auth.jsx'
 import { STATUS } from '../content.js'
@@ -9,6 +11,7 @@ import { STATUS } from '../content.js'
 const eqName = x => [x.unit_label, x.make, x.model, x.year].filter(Boolean).join(' ')
 
 export default function Account() {
+  const [neq, setNeq] = useState(emptyEquipment)
   document.title = 'My account | Calialt'
   const { session, ready } = useAuth()
   const navigate = useNavigate()
@@ -64,10 +67,11 @@ export default function Account() {
     const form = e.target, f = new FormData(form)
     act.run(async () => {
       const { error } = await sb.from('buyer_equipment').insert({
-        buyer_id: buyer.id, unit_label: val(f, 'label') || null, make: val(f, 'make') || null, model: val(f, 'model') || null, part_number: val(f, 'part') || null
+        buyer_id: buyer.id, unit_label: val(f, 'label') || null, make: (neq.brand === OTHER ? neq.brandOther : neq.brand) || null, model: (neq.model === OTHER ? neq.modelOther : neq.model) || null, year: neq.year ? Number(neq.year) : null, part_number: val(f, 'part') || null
       })
       if (error) throw error
       form.reset()
+      setNeq(emptyEquipment)
       await load()
     })
   }
@@ -115,8 +119,7 @@ export default function Account() {
         ))}
         <form className="inline" style={{ marginTop: 12 }} onSubmit={addEq}>
           <input name="label" placeholder="Unit name or number" aria-label="Unit name or number" />
-          <input name="make" placeholder="Make" aria-label="Make" />
-          <input name="model" placeholder="Model" aria-label="Model" />
+          <EquipmentPicker value={neq} onChange={setNeq} />
           <input name="part" placeholder="Alternator part number" aria-label="Alternator part number" />
           <Submit busy={act.busy} className="btn small">Add</Submit>
         </form>
