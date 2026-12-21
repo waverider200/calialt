@@ -1,0 +1,70 @@
+import { useCallback, useEffect, useState } from 'react'
+import { sb } from '../../../shared/supabase.js'
+import Login from './pages/Login.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import Orders from './pages/Orders.jsx'
+import NewOrder from './pages/NewOrder.jsx'
+import Customers from './pages/Customers.jsx'
+import Settings from './pages/Settings.jsx'
+
+const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['settings', 'Settings']]
+
+export default function App() {
+  const [state, setState] = useState('loading') // loading | out | in
+  const [problem, setProblem] = useState('')
+  const [tab, setTab] = useState({ name: 'dashboard', arg: null })
+  const [unread, setUnread] = useState(0)
+
+  const enter = useCallback(async () => {
+    const { data: ok } = await sb.rpc('is_staff')
+    if (!ok) {
+      await sb.auth.signOut()
+      setProblem('This account is not set up as staff.')
+      return setState('out')
+    }
+    setProblem('')
+    setState('in')
+  }, [])
+
+  useEffect(() => {
+    sb.auth.getSession().then(({ data }) => (data.session ? enter() : setState('out')))
+  }, [enter])
+
+  const refreshUnread = useCallback(async () => {
+    const { data } = await sb.from('v_unread_messages').select('unread')
+    setUnread((data || []).reduce((a, r) => a + r.unread, 0))
+  }, [])
+  useEffect(() => {
+    if (state !== 'in') return
+    refreshUnread()
+    const t = setInterval(refreshUnread, 30000)
+    return () => clearInterval(t)
+  }, [state, refreshUnread])
+
+  const go = (name, arg = null) => setTab({ name, arg })
+
+  if (state === 'loading') return null
+  if (state === 'out') return <Login onDone={enter} problem={problem} />
+
+  const Page = { dashboard: Dashboard, orders: Orders, new: NewOrder, customers: Customers, settings: Settings }[tab.name]
+  return (
+    <>
+      <header className="top">
+        <div className="wrap bar">
+          <div className="brand">CALIALT<small>BACK OFFICE</small></div>
+          <nav>
+            {TABS.map(([k, n]) => (
+              <button key={k} className={k === tab.name ? 'on' : ''} onClick={() => go(k)}>
+                {n}{k === 'orders' && unread > 0 && <span className="badge">{unread} new</span>}
+              </button>
+            ))}
+            <button onClick={async () => { await sb.auth.signOut(); setState('out') }}>Sign out</button>
+          </nav>
+        </div>
+      </header>
+      <main className="wrap">
+        <Page key={tab.name + (tab.arg || '')} arg={tab.arg} go={go} refreshUnread={refreshUnread} />
+      </main>
+    </>
+  )
+}

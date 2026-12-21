@@ -1,12 +1,30 @@
 # Calialt
 
-Alternator and charging-electronics repair shop: customer portal, private back office, and database.
+Alternator and charging-electronics repair shop: customer site, private back office, and database.
+Both sites are React apps (Vite). Data lives in Supabase.
 
 ```
-customer/             public site (request a repair, check status, accounts)
-admin/                private back office (staff login only)
+apps/customer/        public site (request a repair, check status, accounts)
+apps/admin/           private back office (staff login only)
+shared/               code both apps use: database client, formatting, tables, repair tag
 supabase/migrations/  database setup, applied in timestamp order
-supabase/config.toml  Supabase project settings
+legacy/               the first single-file HTML versions, kept for reference
+```
+
+## Where to change things
+| I want to... | Edit |
+|---|---|
+| Change site wording, phone, address, hours, services | `apps/customer/src/content.js` |
+| Add a dashboard stat | new view in a migration, then one line in `apps/admin/src/config.js` |
+| Add a status or settings field | `apps/admin/src/config.js` (plus a migration for new columns) |
+| Add a database table or column | new file in `supabase/migrations/` |
+
+## Run locally
+```
+npm install
+npm run dev:customer     # http://localhost:5173
+npm run dev:admin
+npm run build            # builds both into apps/*/dist
 ```
 
 ## Connect Supabase to this repo
@@ -15,12 +33,16 @@ Set **Working directory** to `.`, turn on **Deploy to production**, production b
 New files in `supabase/migrations/` then apply to the database when merged to `main`.
 Never edit an applied migration; add a new file with a later timestamp.
 
-## Host the sites
-Connect this repo to Netlify or Cloudflare Pages twice: one site with publish directory `customer`,
-one with `admin` (use a hard-to-guess site name for admin). No build command.
+## Host the sites (Netlify or Cloudflare Pages, two sites from this one repo)
+| | Customer site | Admin site |
+|---|---|---|
+| Build command | `npm run build -w customer` | `npm run build -w admin` |
+| Publish directory | `apps/customer/dist` | `apps/admin/dist` |
+
+Leave "base directory" empty (the repo root). Use a hard-to-guess site name for admin.
+Optional: on the admin site set the variable `VITE_CUSTOMER_SITE_URL` to the customer address so printed tags have a scannable QR.
 Then in Supabase > Authentication > URL Configuration set Site URL to the customer site and add both
 site addresses with `/**` under Redirect URLs.
 
 ## Notes
 Only the public anon key is in the code (safe by design). Never commit service-role keys or DB passwords.
-Edit the `SITE` block at the top of `customer/index.html` to add phone, address and hours.

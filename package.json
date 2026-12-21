@@ -1,0 +1,10 @@
+{
+  "name": "calialt",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev:customer": "npm run dev -w customer",
+    "dev:admin": "npm run dev -w admin",
+    "build": "npm run build -w customer && npm run build -w admin"
+  }
+}
