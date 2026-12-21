@@ -5,9 +5,10 @@ import Dashboard from './pages/Dashboard.jsx'
 import Orders from './pages/Orders.jsx'
 import NewOrder from './pages/NewOrder.jsx'
 import Customers from './pages/Customers.jsx'
+import Warranties from './pages/Warranties.jsx'
 import Settings from './pages/Settings.jsx'
 
-const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['settings', 'Settings']]
+const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['warranties', 'Warranties'], ['settings', 'Settings']]
 
 export default function App() {
   const [state, setState] = useState('loading') // loading | out | in
