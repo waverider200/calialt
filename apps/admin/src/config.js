@@ -1,8 +1,8 @@
 // Everything you might want to extend lives here: statuses, and which stat cards the dashboard shows.
 import { fmt, label, money, yes } from '../../../shared/format.js'
 
-export const STATUSES = ['requested', 'dropped_off', 'checked_in', 'diagnosing', 'quote_sent', 'approved', 'in_repair', 'bench_tested', 'ready_for_pickup', 'picked_up', 'declined', 'unclaimed', 'canceled']
-export const CLOSED = ['picked_up', 'declined', 'canceled']
+export const STATUSES = ['requested', 'dropped_off', 'checked_in', 'diagnosing', 'quote_sent', 'approved', 'in_repair', 'bench_tested', 'ready_for_pickup', 'picked_up', 'declined', 'beyond_repair', 'left_for_parts', 'unclaimed', 'canceled']
+export const CLOSED = ['picked_up', 'canceled', 'left_for_parts']
 
 const col = (key, title, render) => ({ key, title, render })
 
@@ -25,9 +25,10 @@ export const DASHBOARD_CARDS = [
 // Shop settings form. Add a field here after adding the column in a migration.
 export const SETTINGS_FIELDS = [
   { key: 'shop_name', label: 'Shop name', type: 'text' },
-  { key: 'warranty_months', label: 'Warranty (months). Filled into each unit when it is picked up.', type: 'number', min: 1 },
+  { key: 'warranty_days', label: 'Warranty (days). Counted from pickup and filled into each unit automatically.', type: 'number', min: 1 },
   { key: 'diagnostic_fee', label: 'Diagnostic fee ($)', type: 'number', min: 0, step: '0.01' },
-  { key: 'unclaimed_after_days', label: 'Days before a ready unit counts as unclaimed', type: 'number', min: 1 }
+  { key: 'unclaimed_after_days', label: 'Days after contacting the customer before a unit counts as unclaimed', type: 'number', min: 1 },
+  { key: 'storage_fee', label: 'Storage fee after that ($). Leave blank until you decide.', type: 'number', min: 0, step: '0.01' }
 ]
 
 // Set to your customer site address (no trailing slash) so printed tag QR codes open the status page.

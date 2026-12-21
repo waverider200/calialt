@@ -28,7 +28,7 @@ export default function Customers({ arg, go }) {
           cols={[
             { key: 'buyer_code', title: 'ID', render: v => <span className="mono">{v}</span> },
             { key: 'kind', title: 'Type' }, { key: 'name', title: 'Name' }, { key: 'business_name', title: 'Business' },
-            { key: 'fleet_status', title: 'Fleet', render: v => (v === 'none' ? '' : v) },
+            { key: 'fleet_status', title: 'Account terms', render: v => (v === 'none' ? '' : v) },
             { key: 'orders', title: 'Orders' }, { key: 'total_paid', title: 'Paid', render: money }, { key: 'last_order_at', title: 'Last order', render: fmt }
           ]}
         />
@@ -80,7 +80,7 @@ function CustomerDetail({ code, go }) {
         </div>
         <div className="inline">
           <label>Business<input name="business_name" defaultValue={b.business_name || ''} /></label>
-          <label>Fleet status
+          <label>Account terms
             <select name="fleet_status" defaultValue={b.fleet_status}>
               {['none', 'requested', 'approved'].map(s => <option key={s}>{s}</option>)}
             </select>

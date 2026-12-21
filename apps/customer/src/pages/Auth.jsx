@@ -128,7 +128,7 @@ export function Signup() {
         <label>Account type
           <select value={kind} onChange={e => setKind(e.target.value)}>
             <option value="individual">Individual</option>
-            <option value="business">Business, farm or fleet</option>
+            <option value="business">Farm or business</option>
           </select>
         </label>
         {kind === 'business' && (
@@ -137,7 +137,7 @@ export function Signup() {
             <label>Type
               <select name="business_type">{BUSINESS_TYPES.map(t => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}</select>
             </label>
-            <label><input type="checkbox" name="wants_fleet" /> Request fleet account terms (we review and approve these)</label>
+            <label><input type="checkbox" name="wants_fleet" /> Request account terms (we review and approve these)</label>
           </>
         )}
         <p className="sub">By creating an account you agree that we may contact you about your repairs.</p>

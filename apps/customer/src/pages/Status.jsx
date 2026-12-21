@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { useEffect } from 'react'
 import { sb } from '../../../../shared/supabase.js'
 import { val } from '../../../../shared/format.js'
 import { Note, Submit, useAction } from '../../../../shared/ui.jsx'
@@ -12,6 +13,7 @@ export default function Status() {
   const [order, setOrder] = useState(null)
   const [creds, setCreds] = useState(null)
   const act = useAction()
+  const startPin = useLocation().state?.pin
 
   async function lookup(c, pin) {
     const { data, error } = await sb.rpc('guest_order_lookup', { p_order_code: c, p_pin: pin })
@@ -20,6 +22,9 @@ export default function Status() {
     setCreds({ c, pin })
     if (!data) act.setMsg({ kind: 'err', text: 'No match. Check the order ID and PIN on your tag.' })
   }
+  // Arrived from the home page box with order ID and PIN already entered
+  useEffect(() => { if (code && startPin) act.run(() => lookup(code, startPin)) }, []) // eslint-disable-line
+
   const submit = e => {
     e.preventDefault()
     const f = new FormData(e.target)

@@ -10,6 +10,8 @@ import { Signin, Forgot, Signup, NewPassword } from './pages/Auth.jsx'
 import Account from './pages/Account.jsx'
 import Order from './pages/Order.jsx'
 
+const Page = ({ children }) => <div className="wrap page">{children}</div>
+
 export default function App() {
   const { recovering } = useAuth()
   const { pathname } = useLocation()
@@ -17,19 +19,19 @@ export default function App() {
   return (
     <Layout>
       {recovering ? (
-        <NewPassword />
+        <div className="wrap page"><NewPassword /></div>
       ) : (
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/status" element={<Status />} />
-          <Route path="/status/:code" element={<Status />} />
-          <Route path="/guest" element={<Guest />} />
-          <Route path="/repair" element={<Repair />} />
-          <Route path="/signin" element={<Signin />} />
-          <Route path="/forgot" element={<Forgot />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/account" element={<Account />} />
-          <Route path="/order/:code" element={<Order />} />
+          <Route path="/status" element={<Page><Status /></Page>} />
+          <Route path="/status/:code" element={<Page><Status /></Page>} />
+          <Route path="/guest" element={<Page><Guest /></Page>} />
+          <Route path="/repair" element={<Page><Repair /></Page>} />
+          <Route path="/signin" element={<Page><Signin /></Page>} />
+          <Route path="/forgot" element={<Page><Forgot /></Page>} />
+          <Route path="/signup" element={<Page><Signup /></Page>} />
+          <Route path="/account" element={<Page><Account /></Page>} />
+          <Route path="/order/:code" element={<Page><Order /></Page>} />
           <Route path="*" element={<Home />} />
         </Routes>
       )}

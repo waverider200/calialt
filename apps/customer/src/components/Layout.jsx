@@ -18,7 +18,7 @@ export default function Layout({ children }) {
           </nav>
         </div>
       </header>
-      <main className="wrap">{children}</main>
+      <main>{children}</main>
       <footer>
         <div className="wrap row">
           <div>

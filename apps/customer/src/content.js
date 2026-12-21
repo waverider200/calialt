@@ -5,37 +5,71 @@ export const SITE = {
   phone: '',     // e.g. '555-123-4567'
   email: '',     // contact email
   address: '',   // drop-off address
-  hours: '',     // e.g. 'Mon to Sat, 7am to 6pm'
-  area: '',      // e.g. 'Serving customers within 70 miles of Town'
-  warranty: '',  // e.g. '12 months on rebuilt units'
-  unclaimed: ''  // e.g. 'Units left more than 60 days after we notify you may be sold to cover charges.'
+  hours: ''      // e.g. 'Mon to Sat, 7am to 6pm'
 }
 
+// Policy numbers. They appear in the questions below. Change them here (and in admin Settings).
+export const POLICY = { warrantyDays: 30, unclaimedDays: 20 }
+
 export const HERO = {
-  eyebrow: 'HEAVY-DUTY ALTERNATOR AND CHARGING-SYSTEM REPAIR',
-  title: 'Your alternator back on the machine, tested under load.',
-  text: 'We repair alternators and charging electronics for tractors, large trucks and heavy equipment. Request a repair online, drop your unit off, and follow it here.'
+  eyebrow: 'FARM EQUIPMENT ALTERNATOR REPAIR',
+  title: 'Farm equipment down?',
+  titleAccent: 'Pull the alternator, we repair it.',
+  text: 'Tractors, combines, farm trucks and other farm equipment. Take the alternator off your machine, bring it to our drop location, approve the quote, and follow your repair online.'
 }
 
 export const SERVICES = [
-  { title: 'Alternator rebuilds', text: 'Full teardown, new bearings and brushes, cleaned housings, and a bench test before it goes back to you. 12 V and 24 V units.' },
-  { title: 'Regulators and rectifiers', text: 'Voltage regulator, diode and rectifier-bridge repair or replacement, tested for output.' },
-  { title: 'Charging electronics', text: 'Diagnosis and repair of charging-related electronics. Tell us the part number and symptoms and we will tell you if it can be repaired.' },
-  { title: 'Fleet and farm accounts', text: 'Save your equipment list, keep every repair in one place, and request approved account terms.' }
+  { icon: 'alt', title: 'Alternator repair', text: 'Alternators from tractors, combines and farm trucks, repaired and tested before they go back to you.' },
+  { icon: 'bolt', title: 'Regulators and rectifiers', text: 'Voltage regulator and rectifier problems, diagnosed and repaired where it makes sense.' },
+  { icon: 'chip', title: 'Alternator electronics', text: 'Diagnosis and repair of the electronics inside the alternator. Not sure what failed? Describe the symptoms and we will find out.' },
+  { icon: 'people', title: 'Farm accounts', text: 'Save your tractors and machines, keep every repair in one place, and request approved account terms.' }
 ]
 
-export const STEPS = [
-  { title: 'Request a repair', text: 'Tell us the equipment and what it is doing. Print your repair tag.' },
-  { title: 'Drop it off', text: 'Leave it in our secure drop area with the tag attached.' },
-  { title: 'We test and quote', text: 'We bench test it and send you a quote. You approve it here before any repair work starts.' },
-  { title: 'Pick it up', text: 'Collect it with your order ID. Every unit goes back with its own test sheet.' }
+export const HOW = {
+  lead: 'You take the alternator off and bring it to us. We never come to your farm. You see every step online.',
+  steps: [
+    { title: 'Request a repair', text: 'Tell us the machine and what it is doing. Print your repair tag.' },
+    { title: 'Pull it and bring it in', text: 'You remove the alternator from your machine and bring it to our drop location with the tag attached. We confirm when it arrives.' },
+    { title: 'We open it and quote', text: 'We take it apart, find the problem, and send you a quote. Nothing is repaired until you approve it.' },
+    { title: 'Pick it up', text: 'Collect it with your order ID, then put it back on your machine. You see the test result online.' }
+  ]
+}
+
+export const NO_CHARGE = {
+  eyebrow: 'IF IT IS BEYOND REPAIR',
+  title: 'No charge to open it up.',
+  lead: 'If the alternator has failed badly inside, we do not charge for taking it apart or for finding out what went wrong. Then you choose.',
+  options: [
+    { title: 'Leave it with us', text: 'We keep it and try to salvage usable parts from it.' },
+    { title: 'Pick it up', text: 'Come and collect it. You owe nothing for the teardown or the diagnosis.' }
+  ]
+}
+
+export const BEFORE = {
+  title: 'Before you bring it in',
+  lead: 'Three things make the repair faster.',
+  items: [
+    { title: '1. Remove the alternator', text: 'You pull it off the machine yourself and bring only the alternator. Note the machine make, model and year, and the part number on the alternator label if you can find it.' },
+    { title: '2. The symptoms', text: 'Dead battery, dim lights, noise, a warning light, or only fails when it is working hard. The more detail, the better.' },
+    { title: '3. Your tag', text: 'Print it after you submit the request and attach it to the unit. It carries your order ID and PIN.' }
+  ]
+}
+
+export const FAQ = [
+  { q: 'Do you come to my farm or take it off my machine?', a: 'No. You remove the alternator yourself and bring it to our drop location. We never come to your farm.' },
+  { q: 'What if it cannot be repaired, or it blew up inside?', a: 'You are not charged for the teardown or the diagnosis. You then decide: leave it with us so we can try to salvage parts, or pick it up.' },
+  { q: 'Do I have to pay before you start?', a: 'You approve a quote first. Nothing is repaired until you approve it online.' },
+  { q: 'Is there a warranty?', a: `Yes. Every repair is covered for ${POLICY.warrantyDays} days from the day you pick it up. It covers the repair work we did and the parts we replaced. If one of those fails in that time, bring it back and we fix it. It does not cover a failure caused by something else on the machine, such as a bad battery, a worn belt or damaged wiring.` },
+  { q: 'What if I lose my tag or PIN?', a: 'Contact us and we can issue a new PIN after confirming who you are.' },
+  { q: 'What if I do not pick it up?', a: `When your repair is done, or you tell us you do not want it repaired, we contact you and the clock starts. You have ${POLICY.unclaimedDays} days from that contact to pick it up. After ${POLICY.unclaimedDays} days a storage fee is added, and the amount is shown on your quote. We keep trying to reach you. If the unit is still not collected after we have given you written notice, we may treat it as abandoned and sell it or salvage it for parts to cover what is owed. Tell us if you need more time and we will work with you.` }
 ]
 
 export const STATUS = {
   requested: 'Request received', dropped_off: 'Dropped off', checked_in: 'Checked in', diagnosing: 'Being diagnosed',
   quote_sent: 'Quote ready for your approval', approved: 'Approved, repair queued', in_repair: 'Being repaired',
   bench_tested: 'Repaired and tested', ready_for_pickup: 'Ready for pickup', picked_up: 'Picked up',
-  declined: 'Quote declined', unclaimed: 'Unclaimed', canceled: 'Canceled'
+  declined: 'Quote declined', beyond_repair: 'Beyond repair, waiting for your decision', left_for_parts: 'Left with us for parts',
+  unclaimed: 'Unclaimed', canceled: 'Canceled'
 }
 
-export const BUSINESS_TYPES = ['farm', 'fleet', 'dealer', 'shop', 'other']
+export const BUSINESS_TYPES = ['farm', 'dealer', 'shop', 'other']

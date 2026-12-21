@@ -8,13 +8,13 @@ apps/customer/        public site (request a repair, check status, accounts)
 apps/admin/           private back office (staff login only)
 shared/               code both apps use: database client, formatting, tables, repair tag
 supabase/migrations/  database setup, applied in timestamp order
-legacy/               the first single-file HTML versions, kept for reference
+legacy/               first single-file versions and the approved landing page draft
 ```
 
 ## Where to change things
 | I want to... | Edit |
 |---|---|
-| Change site wording, phone, address, hours, services | `apps/customer/src/content.js` |
+| Change site wording, phone, address, hours, warranty and unclaimed days, questions | `apps/customer/src/content.js` |
 | Add a dashboard stat | new view in a migration, then one line in `apps/admin/src/config.js` |
 | Add a status or settings field | `apps/admin/src/config.js` (plus a migration for new columns) |
 | Add a database table or column | new file in `supabase/migrations/` |
