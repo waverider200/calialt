@@ -1,0 +1,8 @@
+# Roadmap (ideas for later versions)
+
+- **"I did not get my email"**: a Resend button on the sign-up and sign-in pages (Supabase can resend the confirmation), with a short note to check spam.
+- **Own email sender**: set up custom SMTP in Supabase (Resend, Brevo or similar) so confirmation and reset emails reach any address, not only team members.
+- **Customer alerts**: email or text when a quote is ready, the unit is ready for pickup, or the unclaimed clock starts. Needs a sending service (cost).
+- **Storage fee**: add the amount in admin Settings once decided, and show it on quotes.
+- **Spam protection**: CAPTCHA or rate limiting on guest ID creation.
+- **Staff email**: replace the test staff email with the real owner email.

@@ -30,6 +30,7 @@ export function Signin() {
         <Submit busy={act.busy}>Sign in</Submit>
       </form>
       <Note msg={act.msg} />
+      {act.msg && <p className="sub">Just signed up? Open the confirmation email first. Not sure of your password? <Link to="/forgot">Reset it</Link>.</p>}
       <p className="sub"><Link to="/forgot">Forgot your password?</Link></p>
       <p className="sub">New here? <Link to="/signup">Create an account</Link>. Just one repair? <Link to="/guest">Get a customer ID</Link>.</p>
     </section>
@@ -106,6 +107,11 @@ export function Signup() {
         email: val(f, 'email'), password: String(f.get('password')), options: { emailRedirectTo: location.origin + '/account' }
       })
       if (error) throw error
+      // When an email already has an account, Supabase pretends sign-up worked but creates nothing.
+      if (data.user && data.user.identities && data.user.identities.length === 0) {
+        localStorage.removeItem('calialt_pending')
+        return act.setMsg({ kind: 'err', text: 'That email already has an account. Sign in, or use "Forgot your password?" to set a new password.' })
+      }
       if (data.session) { await finishProfile(); navigate('/account') } else setSent(true)
     })
   }
