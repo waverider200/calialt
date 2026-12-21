@@ -9,13 +9,19 @@ import Repair from './pages/Repair.jsx'
 import { Signin, Forgot, Signup, NewPassword } from './pages/Auth.jsx'
 import Account from './pages/Account.jsx'
 import Order from './pages/Order.jsx'
+import Terms from './pages/Terms.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 const Page = ({ children }) => <div className="wrap page">{children}</div>
 
 export default function App() {
   const { recovering } = useAuth()
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    // Jump to a section like /#faq, otherwise start at the top of the page
+    const el = hash && document.getElementById(hash.slice(1))
+    if (el) el.scrollIntoView(); else window.scrollTo(0, 0)
+  }, [pathname, hash])
   return (
     <Layout>
       {recovering ? (
@@ -32,7 +38,8 @@ export default function App() {
           <Route path="/signup" element={<Page><Signup /></Page>} />
           <Route path="/account" element={<Page><Account /></Page>} />
           <Route path="/order/:code" element={<Page><Order /></Page>} />
-          <Route path="*" element={<Home />} />
+          <Route path="/terms" element={<Page><Terms /></Page>} />
+          <Route path="*" element={<Page><NotFound /></Page>} />
         </Routes>
       )}
     </Layout>

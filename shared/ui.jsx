@@ -72,7 +72,7 @@ export function DataTable({ rows, cols, onRow }) {
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={r.id ?? r.order_code ?? r.buyer_code ?? i} className={onRow ? 'click' : undefined} onClick={onRow ? () => onRow(r) : undefined}>
+            <tr key={r.id ?? r.unit_id ?? r.order_code ?? r.buyer_code ?? i} className={onRow ? 'click' : undefined} onClick={onRow ? () => onRow(r) : undefined}>
               {cols.map(c => (
                 <td key={c.title}>{c.render ? c.render(r[c.key], r) : r[c.key]}</td>
               ))}

@@ -76,3 +76,10 @@ details p{margin:10px 0 0;color:var(--mut)}
   .hero{padding:36px 0 48px}.hero-grid,.choice,.nocharge .two{grid-template-columns:1fr}
   .hero h1{font-size:52px}.final h2{font-size:34px}h2{font-size:32px}
 }
+
+.tabs{display:flex;gap:6px;margin:4px 0 8px;border-bottom:2px solid var(--line)}
+.tabs button{font:inherit;font-weight:600;background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--mut);border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--amber)}
+.prose{max-width:760px}
+.prose h3{margin-top:24px}
+footer .row{align-items:flex-start}

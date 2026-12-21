@@ -38,6 +38,7 @@ export default function Guest() {
         <p>PIN</p>
         <div><span className="big">{made.pin}</span><CopyButton text={made.pin} /></div>
         <p className="note warn"><strong>Write these down now.</strong> The PIN is shown only once. You need it to check your repair.</p>
+        <p className="sub">Later, use <Link to="/status">Check status</Link> with this ID and PIN to see all your repairs.</p>
         <Link className="btn" to="/repair">Start a repair</Link>
       </section>
     )

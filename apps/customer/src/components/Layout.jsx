@@ -14,6 +14,7 @@ export default function Layout({ children }) {
             {link('/', 'Home')}
             {link('/repair', 'Start a repair')}
             {link('/status', 'Check status')}
+            <Link to="/#faq">Questions</Link>
             {session ? link('/account', 'My account') : link('/signin', 'Sign in')}
           </nav>
         </div>
@@ -27,6 +28,8 @@ export default function Layout({ children }) {
             {[SITE.phone, SITE.email].filter(Boolean).join(' · ')}
           </div>
           <div>
+            <Link to="/terms">Warranty and pickup terms</Link>
+            <br />
             {SITE.address}
             {SITE.address && SITE.hours && <br />}
             {SITE.hours}

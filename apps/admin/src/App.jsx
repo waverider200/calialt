@@ -47,7 +47,7 @@ export default function App() {
   if (state === 'loading') return null
   if (state === 'out') return <Login onDone={enter} problem={problem} />
 
-  const Page = { dashboard: Dashboard, orders: Orders, new: NewOrder, customers: Customers, settings: Settings }[tab.name]
+  const Page = { dashboard: Dashboard, orders: Orders, new: NewOrder, customers: Customers, warranties: Warranties, settings: Settings }[tab.name]
   return (
     <>
       <header className="top">
