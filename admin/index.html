@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Calialt back office</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181B;--bg:#ECEEEA;--card:#F7F8F5;--line:#C9CEC9;--mut:#4A5258;--amber:#F5B800;--dark:#14181B}
+*{box-sizing:border-box}
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.top{background:var(--dark);color:#F4F2EC}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;letter-spacing:.08em}
+.brand small{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--amber);margin-left:10px}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+nav button{background:none;border:0;color:#F4F2EC;font:inherit;font-weight:500;cursor:pointer;padding:6px 0}
+nav button:hover,nav button.on{color:var(--amber)}
+.badge{background:var(--amber);color:var(--ink);border-radius:999px;font-size:12px;font-weight:600;padding:1px 8px;margin-left:6px}
+main{padding-top:28px;padding-bottom:64px}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.05;margin:0 0 12px}
+h1{font-size:40px}h2{font-size:28px}h3{font-size:21px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;margin-bottom:20px}
+.narrow{max-width:460px;margin:40px auto}
+label{display:block;font-weight:500;margin:10px 0;font-size:15px}
+input,select,textarea{display:block;width:100%;font:inherit;padding:9px 11px;margin-top:5px;border:1px solid #8A918C;border-radius:4px;background:#fff;color:var(--ink)}
+input[type=checkbox]{display:inline-block;width:auto;margin:0 8px 0 0}
+textarea{min-height:80px}
+.btn{font:inherit;font-weight:600;background:var(--amber);color:var(--ink);border:0;border-radius:4px;padding:10px 18px;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;border:2px solid var(--ink)}
+.btn.small{padding:5px 12px;min-height:30px;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+.sub{color:var(--mut);font-size:14px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.pill{display:inline-block;background:var(--dark);color:var(--amber);font-weight:600;padding:3px 11px;border-radius:999px;font-size:13px;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.inline{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.inline>*{flex:1 1 150px}.inline label,.inline input,.inline select{margin:0}.inline .btn{flex:0 0 auto}
+.note{padding:10px 14px;border-radius:4px;margin:12px 0}
+.note.err{background:#F8DADA;color:#6B1212}.note.ok{background:#D9EEDF;color:#14502B}
+.unit,.bubble{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0;background:#fff}
+.bubble.shop{border-left:4px solid var(--amber)}.bubble.customer{border-left:4px solid #8A918C}
+.big{font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:500;background:var(--dark);color:var(--amber);padding:10px 16px;border-radius:4px;display:inline-block;letter-spacing:.08em;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+tr.click{cursor:pointer}tr.click:hover{background:#fff}
+.tablewrap{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.tile{background:var(--dark);color:#F4F2EC;border-radius:6px;padding:12px 14px;font-size:13px}
+.tile b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:36px;color:var(--amber);line-height:1}
+.tag{border:3px solid var(--ink);padding:16px;background:#fff;display:inline-block;margin-top:12px}
+.photos{display:flex;flex-wrap:wrap;gap:8px}.photos img{height:90px;border:1px solid var(--line);border-radius:4px}
+@media print{.top,.noprint{display:none!important}body *{visibility:hidden}.tag,.tag *{visibility:visible}.tag{position:absolute;left:0;top:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><div class="brand">CALIALT<small>BACK OFFICE</small></div><nav id="nav"></nav></div></header>
+<main class="wrap" id="app"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://tcaqgmgbdekonvfihfdn.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjYXFnbWdiZGVrb252ZmloZmRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTgxMjEsImV4cCI6MjExMzM3NDEyMX0.lRGN8cXwH0cAAg9TVu96jCWVCHk4oXb93pgGniow-P4';
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUSES = ['requested','dropped_off','checked_in','diagnosing','quote_sent','approved','in_repair','bench_tested','ready_for_pickup','picked_up','declined','unclaimed','canceled'];
+const label = s => String(s).replace(/_/g, ' ');
+const fmt = d => d ? new Date(d).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'}) : '';
+const money = n => n == null ? '' : '$' + Number(n).toFixed(2);
+const val = (f, k) => String(f.get(k) || '').trim();
+const num = v => v === '' || v == null ? null : Number(v);
+const opts = (list, sel) => list.map(s => `<option value="${esc(s)}" ${s === sel ? 'selected' : ''}>${esc(label(s))}</option>`).join('');
+function note(el, text, kind = 'err') { el.innerHTML = text ? `<p class="note ${kind}">${esc(text)}</p>` : ''; }
+function table(rows, cols, rowAttr) {
+  if (!rows || !rows.length) return '<p class="sub">Nothing yet.</p>';
+  return `<div class="tablewrap"><table><tr>${cols.map(c => `<th>${esc(c[1])}</th>`).join('')}</tr>${rows.map(r =>
+    `<tr ${rowAttr ? rowAttr(r) : ''}>${cols.map(c => `<td>${c[2] ? c[2](r[c[0]], r) : esc(r[c[0]])}</td>`).join('')}</tr>`).join('')}</table></div>`;
+}
+function showTag(el, code, pin, cid) {
+  el.innerHTML = `<div class="tag"><strong>CALIALT repair tag</strong><div class="mono" style="font-size:26px;margin:6px 0">${esc(code)}</div>
+    ${cid ? `<div>Customer ID: <span class="mono">${esc(cid)}</span></div>` : ''}${pin ? `<div>PIN: <span class="mono">${esc(pin)}</span></div>` : ''}
+    <div id="qr" style="margin-top:8px"></div></div><p class="noprint"><button class="btn ghost" id="pr">Print tag</button></p>`;
+  if (window.QRCode) new QRCode(el.querySelector('#qr'), {text: code, width: 110, height: 110});
+  el.querySelector('#pr').onclick = () => window.print();
+}
+
+// ---------- Sign in ----------
+function showLogin(msg) {
+  $('#nav').innerHTML = '';
+  app.innerHTML = `<section class="card narrow"><h1>Back office</h1><p class="sub">Staff sign-in only.</p><form id="f">
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn">Sign in</button></form><div id="out"></div></section>`;
+  if (msg) note($('#out'), msg);
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target); note($('#out'), '');
+    const {error} = await sb.auth.signInWithPassword({email: val(f, 'email'), password: String(f.get('password'))});
+    if (error) return note($('#out'), error.message);
+    enter();
+  };
+}
+async function enter() {
+  const {data: ok} = await sb.rpc('is_staff');
+  if (!ok) { await sb.auth.signOut(); return showLogin('This account is not set up as staff.'); }
+  go('dashboard');
+}
+
+// ---------- Shell ----------
+const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['settings', 'Settings']];
+let tab = 'dashboard';
+function go(t, arg) {
+  tab = t;
+  $('#nav').innerHTML = TABS.map(([k, n]) => `<button data-t="${k}" class="${k === t ? 'on' : ''}">${n}${k === 'orders' ? '<span id="unread"></span>' : ''}</button>`).join('') + '<button id="so">Sign out</button>';
+  $('#nav').querySelectorAll('[data-t]').forEach(b => b.onclick = () => go(b.dataset.t));
+  $('#so').onclick = async () => { await sb.auth.signOut(); showLogin(); };
+  ({dashboard: viewDashboard, orders: viewOrders, new: viewNew, customers: viewCustomers, settings: viewSettings}[t])(arg);
+  refreshUnread();
+}
+async function refreshUnread() {
+  const {data} = await sb.from('v_unread_messages').select('unread');
+  const n = (data || []).reduce((a, r) => a + r.unread, 0), el = $('#unread');
+  if (el) el.innerHTML = n ? `<span class="badge">${n} new</span>` : '';
+}
+
+// ---------- Dashboard ----------
+async function viewDashboard() {
+  app.innerHTML = '<p class="sub">Loading...</p>';
+  const month = {ascending: false};
+  const r = await Promise.all([
+    sb.from('v_orders_by_status').select('*'), sb.from('v_stuck_orders').select('*').limit(10),
+    sb.from('v_unclaimed_candidates').select('*'), sb.from('v_unread_messages').select('*'),
+    sb.from('v_revenue_monthly').select('*').order('month', month).limit(12),
+    sb.from('v_turnaround_monthly').select('*').order('month', month).limit(12),
+    sb.from('v_quote_stats').select('*').order('month', month).limit(12),
+    sb.from('v_common_units').select('*').limit(10), sb.from('v_failure_types').select('*').limit(10),
+    sb.from('v_buyer_summary').select('*').order('total_paid', {ascending: false}).limit(10),
+    sb.from('v_warranty_returns').select('*'), sb.from('v_order_margin').select('*').order('order_code', {ascending: false}).limit(15)
+  ]);
+  const [byStatus, stuck, unclaimed, unread, rev, turn, quotes, units, fails, buyers, warr, margin] = r.map(x => x.data || []);
+  const err = r.find(x => x.error);
+  const open = byStatus.filter(s => !['picked_up', 'declined', 'canceled'].includes(s.status)).reduce((a, s) => a + s.orders, 0);
+  const c = (cols, rows) => table(rows, cols);
+  app.innerHTML = `${err ? `<p class="note err">${esc(err.error.message)}</p>` : ''}
+    <div class="tiles"><div class="tile"><b>${open}</b>open orders</div>
+    ${byStatus.map(s => `<div class="tile"><b>${s.orders}</b>${esc(label(s.status))}</div>`).join('')}
+    <div class="tile"><b>${unread.reduce((a, x) => a + x.unread, 0)}</b>unread messages</div></div>
+    <div class="grid">
+    <section class="card"><h2>Waiting longest</h2>${c([['order_code', 'Order'], ['buyer_code', 'Customer'], ['status', 'Status', v => esc(label(v))], ['days_in_status', 'Days']], stuck)}</section>
+    <section class="card"><h2>Unread messages</h2>${c([['order_code', 'Order'], ['unread', 'Unread'], ['latest', 'Latest', fmt]], unread)}</section>
+    <section class="card"><h2>Possibly unclaimed</h2><p class="sub">Uses the number of days set in Settings.</p>${c([['order_code', 'Order'], ['buyer_code', 'Customer'], ['days_in_status', 'Days waiting']], unclaimed)}</section>
+    <section class="card"><h2>Revenue by month</h2>${c([['month', 'Month'], ['paid_orders', 'Paid orders'], ['revenue', 'Revenue', money]], rev)}</section>
+    <section class="card"><h2>Turnaround</h2>${c([['month', 'Month'], ['orders', 'Orders'], ['avg_days_to_ready', 'Avg days to ready']], turn)}</section>
+    <section class="card"><h2>Quotes</h2>${c([['month', 'Month'], ['quotes', 'Quotes'], ['approved', 'Approved'], ['declined', 'Declined'], ['approval_rate_pct', 'Approval %']], quotes)}</section>
+    <section class="card"><h2>Most common units</h2>${c([['part_number', 'Part number'], ['units', 'Units']], units)}</section>
+    <section class="card"><h2>Failure types</h2>${c([['failure_type', 'Failure'], ['units', 'Units']], fails)}</section>
+    <section class="card"><h2>Biggest customers</h2>${c([['buyer_code', 'ID'], ['name', 'Name'], ['business_name', 'Business'], ['orders', 'Orders'], ['total_paid', 'Paid', money], ['repeat_customer', 'Repeat', v => v ? 'Yes' : '']], buyers)}</section>
+    <section class="card"><h2>Warranty returns</h2>${c([['claim_order', 'Claim'], ['original_order', 'Original'], ['claim_failure', 'Failure']], warr)}</section>
+    <section class="card"><h2>Margin per order</h2>${c([['order_code', 'Order'], ['quote_amount', 'Quote', money], ['parts_cost', 'Parts', money], ['margin', 'Margin', money]], margin)}</section>
+    </div>`;
+}
+
+// ---------- Orders ----------
+async function viewOrders(openCode) {
+  app.innerHTML = `<section class="card"><div class="row"><h1>Orders</h1><div class="inline">
+    <select id="fs"><option value="">All statuses</option>${opts(STATUSES)}</select><input id="fq" placeholder="Search order or customer ID"><button class="btn small" id="rf">Refresh</button></div></div>
+    <div id="list"></div></section><div id="detail"></div>`;
+  async function load() {
+    const {data, error} = await (() => { let q = sb.from('orders').select('id,order_code,status,quote_amount,created_at,is_warranty_claim,buyers(buyer_code,name,business_name,phone)').order('created_at', {ascending: false}).limit(300); return $('#fs').value ? q.eq('status', $('#fs').value) : q; })();
+    if (error) return $('#list').innerHTML = `<p class="note err">${esc(error.message)}</p>`;
+    const s = $('#fq').value.trim().toLowerCase();
+    const rows = data.filter(o => !s || o.order_code.toLowerCase().includes(s) || (o.buyers?.buyer_code || '').toLowerCase().includes(s));
+    $('#list').innerHTML = table(rows, [['order_code', 'Order', (v, r) => `<span class="mono">${esc(v)}</span>${r.is_warranty_claim ? ' <span class="pill">warranty</span>' : ''}`],
+      ['status', 'Status', v => `<span class="pill">${esc(label(v))}</span>`], ['buyers', 'Customer', b => esc([b?.buyer_code, b?.name || b?.business_name, b?.phone].filter(Boolean).join(' · '))],
+      ['quote_amount', 'Quote', money], ['created_at', 'Created', fmt]], r => `class="click" data-code="${esc(r.order_code)}"`);
+    $('#list').querySelectorAll('[data-code]').forEach(tr => tr.onclick = () => openOrder(tr.dataset.code));
+  }
+  $('#fs').onchange = load; $('#rf').onclick = load; $('#fq').oninput = load;
+  await load();
+  if (openCode) openOrder(openCode);
+}
+
+async function openOrder(code) {
+  const det = $('#detail');
+  const {data: o, error} = await sb.from('orders').select('*,buyers(*),units(*),parts_used(*),status_history(*),messages(*)').eq('order_code', code).maybeSingle();
+  if (error || !o) return det.innerHTML = `<p class="note err">${esc(error?.message || 'Order not found')}</p>`;
+  // mark customer messages as read
+  sb.from('messages').update({read_at: new Date().toISOString()}).eq('order_id', o.id).eq('sender', 'customer').is('read_at', null).then(refreshUnread);
+  const units = (o.units || []).sort((a, b) => a.unit_no - b.unit_no);
+  const hist = (o.status_history || []).sort((a, b) => a.created_at.localeCompare(b.created_at));
+  const msgs = (o.messages || []).sort((a, b) => a.created_at.localeCompare(b.created_at));
+  const b = o.buyers || {};
+  det.innerHTML = `<section class="card" id="oc">
+    <div class="row"><h2><span class="mono">${esc(o.order_code)}</span> ${o.is_warranty_claim ? '<span class="pill">warranty claim</span>' : ''}</h2>
+      <div class="noprint"><button class="btn small ghost" id="tagb">Print tag</button> <button class="btn small ghost" id="warb">Open warranty claim</button></div></div>
+    <p class="sub">${esc([b.buyer_code, b.name, b.business_name, b.phone, b.email].filter(Boolean).join(' · '))}${b.no_digital_contact ? ' · NO DIGITAL CONTACT' : ''}</p>
+    <div id="tagbox"></div><div id="msg"></div>
+    <div class="inline"><label>Status<select id="st">${opts(STATUSES, o.status)}</select></label>
+      <label>Quote amount<input id="qa" type="number" step="0.01" min="0" value="${esc(o.quote_amount ?? '')}"></label>
+      <label>Contact check<select id="cc">${opts(['unchecked', 'ok', 'failed'], o.contact_check)}</select></label>
+      <button class="btn" id="sv">Save</button><button class="btn ghost" id="pd">${o.paid_at ? 'Paid ' + esc(fmt(o.paid_at)) + ' (undo)' : 'Mark paid'}</button></div>
+    <label>Internal notes (customers never see this)<textarea id="nt">${esc(o.internal_notes || '')}</textarea></label><button class="btn small" id="svn">Save notes</button>
+    <h3>Units</h3>
+    ${units.map(u => `<form class="unit uf" data-id="${esc(u.id)}"><div class="inline">
+      <label>Equipment<input name="equipment" value="${esc(u.equipment || '')}"></label><label>Part number<input name="part_number" value="${esc(u.part_number || '')}"></label>
+      <label>Failure type<input name="failure_type" value="${esc(u.failure_type || '')}"></label><label>Warranty ends<input name="warranty_ends_on" type="date" value="${esc(u.warranty_ends_on || '')}"></label></div>
+      <label>Symptoms<input name="symptoms" value="${esc(u.symptoms || '')}"></label><label>Test result (customer sees this)<input name="test_result" value="${esc(u.test_result || '')}"></label>
+      <button class="btn small">Save unit ${u.unit_no}</button></form>`).join('')}
+    <button class="btn small ghost" id="addu">Add unit</button>
+    <h3>Parts used</h3>
+    ${table(o.parts_used || [], [['description', 'Part'], ['cost', 'Cost', money], ['id', '', v => `<button class="btn small ghost" data-dp="${esc(v)}">Remove</button>`]])}
+    <form id="pf" class="inline" style="margin-top:8px"><input name="d" placeholder="Part (bearing, regulator...)" required><input name="c" type="number" step="0.01" min="0" placeholder="Cost" required><button class="btn small">Add part</button></form>
+    <h3>Photos</h3><div id="ph" class="photos"></div>
+    <p class="noprint"><input type="file" id="pu" accept="image/*" multiple></p>
+    <h3>History</h3><ol>${hist.map(h => `<li><strong>${esc(label(h.status))}</strong> <span class="sub">${esc(fmt(h.created_at))}</span></li>`).join('')}</ol>
+    <h3>Chat</h3>
+    ${msgs.map(m => `<div class="bubble ${esc(m.sender)}"><span class="sub">${m.sender === 'shop' ? 'You' : 'Customer'} · ${esc(fmt(m.created_at))}</span><br>${esc(m.body)}</div>`).join('') || '<p class="sub">No messages.</p>'}
+    <form id="mf" class="inline" style="margin-top:8px"><input name="t" maxlength="2000" placeholder="Reply to the customer" required><button class="btn">Send</button></form>
+  </section>`;
+  const err = e => note($('#msg'), e.message || e), done = () => { openOrder(code); };
+  const upd = async (patch, okmsg) => { const r = await sb.from('orders').update(patch).eq('id', o.id); if (r.error) return err(r.error); done(); };
+  $('#sv').onclick = () => upd({status: $('#st').value, quote_amount: num($('#qa').value), contact_check: $('#cc').value});
+  $('#pd').onclick = () => upd({paid_at: o.paid_at ? null : new Date().toISOString()});
+  $('#svn').onclick = () => upd({internal_notes: $('#nt').value});
+  $('#tagb').onclick = () => { showTag($('#tagbox'), o.order_code, null, b.buyer_code); window.print(); };
+  $('#warb').onclick = async () => { if (!confirm('Open a warranty claim linked to this order?')) return; const r = await sb.rpc('staff_create_warranty_order', {p_original_order_code: code}); if (r.error) return err(r.error); viewOrders(r.data); };
+  det.querySelectorAll('.uf').forEach(f => f.onsubmit = async e => {
+    e.preventDefault(); const d = new FormData(f);
+    const r = await sb.from('units').update({equipment: val(d, 'equipment') || null, part_number: val(d, 'part_number') || null, failure_type: val(d, 'failure_type') || null, warranty_ends_on: val(d, 'warranty_ends_on') || null, symptoms: val(d, 'symptoms') || null, test_result: val(d, 'test_result') || null}).eq('id', f.dataset.id);
+    if (r.error) err(r.error); else done();
+  });
+  $('#addu').onclick = async () => { const r = await sb.from('units').insert({order_id: o.id, unit_no: units.reduce((m, u) => Math.max(m, u.unit_no), 0) + 1}); if (r.error) err(r.error); else done(); };
+  det.querySelectorAll('[data-dp]').forEach(btn => btn.onclick = async () => { await sb.from('parts_used').delete().eq('id', btn.dataset.dp); done(); });
+  $('#pf').onsubmit = async e => { e.preventDefault(); const d = new FormData(e.target); const r = await sb.from('parts_used').insert({order_id: o.id, description: val(d, 'd'), cost: Number(val(d, 'c'))}); if (r.error) err(r.error); else done(); };
+  $('#mf').onsubmit = async e => { e.preventDefault(); const r = await sb.from('messages').insert({order_id: o.id, sender: 'shop', body: val(new FormData(e.target), 't')}); if (r.error) err(r.error); else done(); };
+  // photos
+  const loadPhotos = async () => {
+    const {data: files} = await sb.storage.from('order-photos').list(code);
+    const paths = (files || []).filter(f => f.name !== '.emptyFolderPlaceholder').map(f => `${code}/${f.name}`);
+    if (!paths.length) return $('#ph').innerHTML = '<span class="sub">No photos yet.</span>';
+    const {data: urls} = await sb.storage.from('order-photos').createSignedUrls(paths, 3600);
+    $('#ph').innerHTML = (urls || []).filter(u => u.signedUrl).map(u => `<a href="${esc(u.signedUrl)}" target="_blank" rel="noopener"><img src="${esc(u.signedUrl)}" alt="Check-in photo"></a>`).join('');
+  };
+  loadPhotos();
+  $('#pu').onchange = async e => {
+    for (const file of e.target.files) {
+      const r = await sb.storage.from('order-photos').upload(`${code}/${Date.now()}-${file.name.replace(/[^\w.\-]/g, '_')}`, file);
+      if (r.error) return err(r.error);
+    }
+    loadPhotos();
+  };
+}
+
+// ---------- New order / walk-in ----------
+function viewNew() {
+  app.innerHTML = `<section class="card" style="max-width:720px"><h1>New order</h1>
+    <p class="sub">Existing customer: enter their customer ID. New walk-in: leave it empty and fill in whatever they give you. Contact details can be blank.</p>
+    <form id="f"><label>Existing customer ID<input name="cid" placeholder="C-00001"></label>
+    <div class="inline"><label>Name<input name="name"></label><label>Phone<input name="phone" type="tel"></label><label>Email<input name="email" type="email"></label></div>
+    <div class="inline"><label>Equipment<input name="equipment" required></label><label>Part number<input name="part"></label></div>
+    <label>Symptoms<textarea name="symptoms"></textarea></label><button class="btn">Create order</button></form><div id="out"></div></section><div id="tag"></div>`;
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target), out = $('#out'); note(out, '');
+    let cid = val(f, 'cid').toUpperCase(), pin = null, buyerId;
+    if (cid) {
+      const {data} = await sb.from('buyers').select('id').eq('buyer_code', cid).maybeSingle();
+      if (!data) return note(out, 'No customer with that ID.');
+      buyerId = data.id;
+    } else {
+      const r = await sb.rpc('staff_create_walkin', {p_name: val(f, 'name') || null, p_phone: val(f, 'phone') || null, p_email: val(f, 'email') || null});
+      if (r.error) return note(out, r.error.message);
+      const row = Array.isArray(r.data) ? r.data[0] : r.data; cid = row.out_buyer_code; pin = row.out_pin;
+      buyerId = (await sb.from('buyers').select('id').eq('buyer_code', cid).single()).data.id;
+    }
+    const {data: o, error} = await sb.from('orders').insert({buyer_id: buyerId, status: 'dropped_off'}).select('id,order_code').single();
+    if (error) return note(out, error.message);
+    const u = await sb.from('units').insert({order_id: o.id, unit_no: 1, equipment: val(f, 'equipment'), part_number: val(f, 'part') || null, symptoms: val(f, 'symptoms') || null});
+    if (u.error) return note(out, u.error.message);
+    note(out, `Created ${o.order_code} for ${cid}.${pin ? ' New PIN: ' + pin + ' (shown once, it is also on the tag).' : ''}`, 'ok');
+    showTag($('#tag'), o.order_code, pin, cid);
+    $('#f').reset();
+  };
+}
+
+// ---------- Customers ----------
+async function viewCustomers(openCode) {
+  const {data, error} = await sb.from('v_buyer_summary').select('*').order('last_order_at', {ascending: false, nullsFirst: false});
+  app.innerHTML = `<section class="card"><div class="row"><h1>Customers</h1><input id="fq" placeholder="Search ID, name or business" style="max-width:280px"></div><div id="list"></div></section><div id="detail"></div>`;
+  if (error) return $('#list').innerHTML = `<p class="note err">${esc(error.message)}</p>`;
+  const draw = () => {
+    const s = $('#fq').value.trim().toLowerCase();
+    const rows = data.filter(r => !s || [r.buyer_code, r.name, r.business_name].join(' ').toLowerCase().includes(s));
+    $('#list').innerHTML = table(rows, [['buyer_code', 'ID', v => `<span class="mono">${esc(v)}</span>`], ['kind', 'Type'], ['name', 'Name'], ['business_name', 'Business'],
+      ['fleet_status', 'Fleet', v => v === 'none' ? '' : esc(v)], ['orders', 'Orders'], ['total_paid', 'Paid', money], ['last_order_at', 'Last order', fmt]], r => `class="click" data-c="${esc(r.buyer_code)}"`);
+    $('#list').querySelectorAll('[data-c]').forEach(tr => tr.onclick = () => openCustomer(tr.dataset.c));
+  };
+  $('#fq').oninput = draw; draw();
+  if (openCode) openCustomer(openCode);
+}
+async function openCustomer(code) {
+  const {data: b} = await sb.from('buyers').select('*,orders(order_code,status,created_at,quote_amount)').eq('buyer_code', code).maybeSingle();
+  const det = $('#detail'); if (!b) return det.innerHTML = '<p class="note err">Not found.</p>';
+  det.innerHTML = `<section class="card"><h2><span class="mono">${esc(b.buyer_code)}</span> ${b.kind === 'guest' ? '<span class="pill">guest</span>' : ''}</h2><div id="msg"></div>
+    <form id="cf"><div class="inline"><label>Name<input name="name" value="${esc(b.name || '')}"></label><label>Phone<input name="phone" value="${esc(b.phone || '')}"></label><label>Email<input name="email" value="${esc(b.email || '')}"></label></div>
+    <div class="inline"><label>Business<input name="business_name" value="${esc(b.business_name || '')}"></label>
+      <label>Fleet status<select name="fleet_status">${opts(['none', 'requested', 'approved'], b.fleet_status)}</select></label>
+      <label><input type="checkbox" name="net30" ${b.net30_approved ? 'checked' : ''}> Net-30 approved</label></div>
+    <label>Notes<textarea name="notes">${esc(b.notes || '')}</textarea></label><button class="btn">Save customer</button>
+    ${b.kind === 'guest' ? ' <button type="button" class="btn ghost" id="rp">Reset PIN</button>' : ''}</form>
+    <h3>Orders</h3>${table((b.orders || []).sort((x, y) => y.created_at.localeCompare(x.created_at)), [['order_code', 'Order', v => `<a href="#" data-o="${esc(v)}" class="mono">${esc(v)}</a>`], ['status', 'Status', label], ['quote_amount', 'Quote', money], ['created_at', 'Created', fmt]])}</section>`;
+  det.querySelectorAll('[data-o]').forEach(a => a.onclick = e => { e.preventDefault(); go('orders', a.dataset.o); });
+  $('#cf').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const r = await sb.from('buyers').update({name: val(f, 'name') || null, phone: val(f, 'phone') || null, email: val(f, 'email') || null, business_name: val(f, 'business_name') || null, fleet_status: val(f, 'fleet_status'), net30_approved: f.get('net30') === 'on', notes: val(f, 'notes') || null}).eq('id', b.id);
+    note($('#msg'), r.error ? r.error.message : 'Saved.', r.error ? 'err' : 'ok');
+  };
+  if ($('#rp')) $('#rp').onclick = async () => {
+    if (!confirm('Make a new PIN? The old one stops working.')) return;
+    const r = await sb.rpc('staff_reset_guest_pin', {p_buyer_code: code});
+    note($('#msg'), r.error ? r.error.message : 'New PIN: ' + r.data + ' (shown once, tell the customer)', r.error ? 'err' : 'ok');
+  };
+}
+
+// ---------- Settings ----------
+async function viewSettings() {
+  const {data: s, error} = await sb.from('shop_settings').select('*').single();
+  if (error) return app.innerHTML = `<p class="note err">${esc(error.message)}</p>`;
+  app.innerHTML = `<section class="card" style="max-width:560px"><h1>Settings</h1><form id="f">
+    <label>Shop name<input name="shop_name" value="${esc(s.shop_name)}"></label>
+    <label>Warranty (months). Filled into each unit when it is picked up.<input name="warranty_months" type="number" min="1" value="${esc(s.warranty_months ?? '')}"></label>
+    <label>Diagnostic fee ($)<input name="diagnostic_fee" type="number" min="0" step="0.01" value="${esc(s.diagnostic_fee ?? '')}"></label>
+    <label>Days before a ready unit counts as unclaimed<input name="unclaimed_after_days" type="number" min="1" value="${esc(s.unclaimed_after_days ?? '')}"></label>
+    <button class="btn">Save</button></form><div id="out"></div></section>`;
+  $('#f').onsubmit = async e => {
+    e.preventDefault(); const f = new FormData(e.target);
+    const r = await sb.from('shop_settings').update({shop_name: val(f, 'shop_name') || 'Calialt', warranty_months: num(val(f, 'warranty_months')), diagnostic_fee: num(val(f, 'diagnostic_fee')), unclaimed_after_days: num(val(f, 'unclaimed_after_days'))}).eq('id', true);
+    note($('#out'), r.error ? r.error.message : 'Saved.', r.error ? 'err' : 'ok');
+  };
+}
+
+// ---------- Start ----------
+sb.auth.getSession().then(({data}) => data.session ? enter() : showLogin());
+setInterval(() => { if ($('#unread')) refreshUnread(); }, 30000);
+</script>
+</body>
+</html>

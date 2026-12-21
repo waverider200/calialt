@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calialt: alternator and charging-system repair</title>
+<meta name="description" content="Repair of heavy-duty alternators and charging electronics for tractors, trucks and equipment. Request a repair online and track it with your order ID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14181B;--bg:#ECEEEA;--card:#F7F8F5;--line:#C9CEC9;--mut:#4A5258;--amber:#F5B800;--dark:#14181B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:17px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{background:var(--dark);color:#F4F2EC}
+.bar{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.brand{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:30px;letter-spacing:.08em;color:#F4F2EC;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{color:#F4F2EC;text-decoration:none;font-weight:500;padding:8px 0}
+nav a:hover,nav a.on{color:var(--amber)}
+main{padding-top:32px;padding-bottom:56px;min-height:60vh}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h1{font-size:46px}h2{font-size:32px}h3{font-size:22px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px;margin-bottom:20px}
+.narrow{max-width:560px}
+label{display:block;font-weight:500;margin:12px 0}
+input,select,textarea{display:block;width:100%;font:inherit;padding:11px 12px;margin-top:6px;border:1px solid #8A918C;border-radius:4px;background:#fff;color:var(--ink)}
+input[type=checkbox]{display:inline-block;width:auto;margin:0 8px 0 0}
+textarea{min-height:100px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn{display:inline-block;font:inherit;font-weight:600;background:var(--amber);color:var(--ink);border:0;border-radius:4px;padding:12px 22px;cursor:pointer;min-height:46px;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid var(--ink);padding:10px 20px}
+.btn.small{padding:6px 12px;min-height:34px;font-size:14px}
+.btn:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.6;cursor:wait}
+a{color:var(--ink)}
+.sub{color:var(--mut);font-size:15px}
+.mono{font-family:'IBM Plex Mono',monospace}
+.pill{display:inline-block;background:var(--dark);color:var(--amber);font-weight:600;padding:4px 12px;border-radius:999px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.note{padding:10px 14px;border-radius:4px;margin:12px 0}
+.note.err{background:#F8DADA;color:#6B1212}.note.ok{background:#D9EEDF;color:#14502B}.note.warn{background:#FFF4CC;color:#4D3B00;border:1px solid var(--amber)}
+.unit,.bubble{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:8px 0;background:#fff}
+.bubble.shop{border-left:4px solid var(--amber)}
+.tl{padding-left:20px}.tl li{margin:8px 0}
+.inline{display:flex;gap:8px;flex-wrap:wrap}.inline input{flex:1 1 220px;margin:0}
+.big{font-family:'IBM Plex Mono',monospace;font-size:34px;font-weight:500;background:var(--dark);color:var(--amber);padding:12px 18px;border-radius:4px;display:inline-block;letter-spacing:.08em;margin:6px 8px 6px 0}
+.quote{background:#FFF4CC;border:1px solid var(--amber);border-radius:4px;padding:12px 16px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.tablewrap{overflow-x:auto}
+.tag{border:3px solid var(--ink);padding:16px;background:#fff;display:inline-block;margin-top:12px}
+.hero{background:var(--dark);color:#F4F2EC;border-radius:6px;padding:44px 32px;margin-bottom:28px}
+.hero h1{font-size:60px;max-width:760px;margin-bottom:16px}
+.hero p{max-width:600px;color:#D5D8D6;font-size:19px;margin:0 0 22px}
+.hero .btn.ghost{border-color:#F4F2EC;color:#F4F2EC}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;color:var(--amber);margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:16px 0 36px}
+.cards .card{margin:0}
+.step{border-top:6px solid var(--amber);padding-top:12px}
+.step b{font-family:'IBM Plex Mono',monospace;color:var(--mut)}
+footer{background:var(--dark);color:#B9C0C4;padding:28px 0;font-size:15px}
+footer a{color:#F4F2EC}
+@media(max-width:600px){h1{font-size:38px}.hero h1{font-size:42px}.hero{padding:28px 20px}.big{font-size:26px}}
+@media print{.top,.noprint,footer{display:none!important}body *{visibility:hidden}.tag,.tag *{visibility:visible}.tag{position:absolute;left:0;top:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="#home">CALIALT</a><nav id="nav" aria-label="Main"></nav></div></header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ===== Settings you can edit. Anything left blank is simply not shown on the site. =====
+const SITE = {
+  name: 'Calialt',
+  phone: '',          // e.g. '555-123-4567'
+  email: '',          // contact email shown on the site
+  address: '',        // drop-off address
+  hours: '',          // drop-off hours, e.g. 'Mon to Sat, 7am to 6pm'
+  area: '',           // e.g. 'Serving customers within 70 miles of Town'
+  warranty: '',       // e.g. '12 months on rebuilt units'
+  unclaimed: ''       // e.g. 'Units left more than 60 days after we notify you may be sold to cover charges.'
+};
+
+// ===== Connection to the database (the key is the public "anon" key, safe to include) =====
+const SUPABASE_URL = 'https://tcaqgmgbdekonvfihfdn.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjYXFnbWdiZGVrb252ZmloZmRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3OTgxMjEsImV4cCI6MjExMzM3NDEyMX0.lRGN8cXwH0cAAg9TVu96jCWVCHk4oXb93pgGniow-P4';
+
+const hashParams = new URLSearchParams(location.hash.slice(1));
+const linkError = hashParams.get('error_description');           // expired or invalid email link
+const fromEmail = /(^|&)type=(signup|magiclink|invite|email_change)/.test(location.hash.slice(1));
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = (s, r = document) => r.querySelector(s);
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUS = {requested:'Request received', dropped_off:'Dropped off', checked_in:'Checked in', diagnosing:'Being diagnosed', quote_sent:'Quote ready for your approval', approved:'Approved, repair queued', in_repair:'Being repaired', bench_tested:'Repaired and tested', ready_for_pickup:'Ready for pickup', picked_up:'Picked up', declined:'Quote declined', unclaimed:'Unclaimed', canceled:'Canceled'};
+const fmt = d => new Date(d).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'});
+const money = n => n == null ? '' : '$' + Number(n).toFixed(2);
+const val = (f, k) => String(f.get(k) || '').trim();
+const line = (label, v) => v ? `<p><strong>${esc(label)}:</strong> ${esc(v)}</p>` : '';
+
+let session = null;
+let lastNew = null;       // customer ID + PIN just created (kept in memory only)
+let recovering = false;   // true while the "choose a new password" screen is showing
+
+function note(el, text, kind = 'err') { el.innerHTML = text ? `<p class="note ${kind}" role="alert">${esc(text)}</p>` : ''; }
+function title(t) { document.title = (t ? t + ' | ' : '') + SITE.name; }
+// Disable the form's button while a request is running so nothing is sent twice
+async function busy(form, fn) {
+  const b = form.querySelector('button:not([type=button])'); const t = b ? b.textContent : '';
+  if (b) { b.disabled = true; b.textContent = 'Working...'; }
+  try { await fn(); } catch (e) { const o = $('#out'); if (o) note(o, 'Something went wrong. Check your connection and try again.'); console.error(e); }
+  finally { if (b && b.isConnected) { b.disabled = false; b.textContent = t; } }
+}
+function friendly(err) {
+  const m = (err && err.message) || String(err);
+  if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Could not reach the server. Check your connection and try again.';
+  if (/Invalid login credentials/i.test(m)) return 'That email and password do not match.';
+  if (/Email not confirmed/i.test(m)) return 'Please confirm your email first. Check your inbox for the link.';
+  if (/already registered/i.test(m)) return 'That email already has an account. Try signing in.';
+  return m;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-copy]');
+  if (t && navigator.clipboard) navigator.clipboard.writeText(t.dataset.copy).then(() => { t.textContent = 'Copied'; });
+});
+const copyBtn = text => `<button type="button" class="btn small ghost noprint" data-copy="${esc(text)}">Copy</button>`;
+
+function renderNav() {
+  const on = (location.hash.slice(1) || 'home').split('/')[0];
+  const a = (h, t) => `<a href="#${h}" class="${on === h ? 'on' : ''}" ${on === h ? 'aria-current="page"' : ''}>${t}</a>`;
+  $('#nav').innerHTML = a('home', 'Home') + a('repair', 'Start a repair') + a('status', 'Check status') +
+    (session ? a('account', 'My account') : a('signin', 'Sign in'));
+}
+function renderFoot() {
+  $('#foot').innerHTML = `<div class="row"><div><strong style="color:#F4F2EC">${esc(SITE.name)}</strong><br>${[SITE.phone, SITE.email].filter(Boolean).map(esc).join(' &middot; ')}</div>
+    <div>${esc(SITE.address)}${SITE.address && SITE.hours ? '<br>' : ''}${esc(SITE.hours)}</div></div>`;
+}
+
+function showTag(el, code, pin, cid) {
+  const url = /^https?:/.test(location.origin) ? location.origin + location.pathname + '#status/' + encodeURIComponent(code) : code;
+  el.innerHTML = `<div class="tag"><strong>${esc(SITE.name.toUpperCase())} repair tag</strong>
+    <div class="mono" style="font-size:26px;margin:6px 0">${esc(code)}</div>
+    ${cid ? `<div>Customer ID: <span class="mono">${esc(cid)}</span></div>` : ''}
+    ${pin ? `<div>PIN: <span class="mono">${esc(pin)}</span></div>` : ''}
+    <div id="qr" style="margin-top:8px"></div><div class="sub">Scan to check status. Attach this tag to your unit.</div></div>
+    <p class="noprint"><button class="btn ghost" id="pr" type="button">Print tag</button></p>`;
+  if (window.QRCode) new QRCode(el.querySelector('#qr'), {text: url, width: 110, height: 110});
+  el.querySelector('#pr').onclick = () => window.print();
+}
+
+function renderOrder(el, d, act) {
+  el.innerHTML = `<section class="card">
+    <div class="row"><h2 class="mono">${esc(d.order_code)}</h2><span class="pill">${esc(STATUS[d.status] || d.status)}</span></div>
+    ${d.status === 'quote_sent' ? `<div class="quote"><p><strong>Your quote: ${esc(money(d.quote_amount))}</strong></p>
+      <p class="sub">Approve to let us start the repair. Nothing is repaired until you approve.</p>
+      <button class="btn" data-a="yes" type="button">Approve repair</button> <button class="btn ghost" data-a="no" type="button">Decline</button></div>` : ''}
+    ${d.status === 'ready_for_pickup' ? `<p class="note ok">Your unit is ready. ${SITE.address ? 'Pick it up at ' + esc(SITE.address) + '.' : ''} Bring your order ID.</p>` : ''}
+    <h3>Units</h3>
+    ${(d.units || []).map(u => `<div class="unit"><strong>${esc(u.equipment || 'Unit')}</strong>
+      ${u.part_number ? `<span class="mono">${esc(u.part_number)}</span>` : ''}<br>${esc(u.symptoms || '')}
+      ${u.test_result ? `<br><em>Test result:</em> ${esc(u.test_result)}` : ''}
+      ${u.warranty_ends_on ? `<br><em>Warranty until</em> ${esc(u.warranty_ends_on)}` : ''}</div>`).join('') || '<p class="sub">No units listed yet.</p>'}
+    <h3>Progress</h3>
+    <ol class="tl">${(d.history || []).map(h => `<li><strong>${esc(STATUS[h.status] || h.status)}</strong> <span class="sub">${esc(fmt(h.at))}</span>${h.note ? `<br>${esc(h.note)}` : ''}</li>`).join('')}</ol>
+    <h3>Messages</h3>
+    <div>${(d.messages || []).map(m => `<div class="bubble ${esc(m.sender)}"><span class="sub">${m.sender === 'shop' ? esc(SITE.name) : 'You'} &middot; ${esc(fmt(m.at))}</span><br>${esc(m.body)}</div>`).join('') || '<p class="sub">No messages yet. Ask us anything about your repair.</p>'}</div>
+    <form id="mf" class="inline" style="margin-top:10px"><input name="t" maxlength="2000" placeholder="Write a message" aria-label="Message" required><button class="btn">Send</button></form>
+  </section>`;
+  el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => act.approve(b.dataset.a === 'yes'));
+  $('#mf', el).onsubmit = e => { e.preventDefault(); busy(e.target, () => act.send(new FormData(e.target).get('t').trim())); };
+}
+
+// ---------- Home ----------
+function viewHome() {
+  title('');
+  app.innerHTML = `<section class="hero"><div class="eyebrow">HEAVY-DUTY ALTERNATOR AND CHARGING-SYSTEM REPAIR</div>
+    <h1>Your alternator back on the machine, tested under load.</h1>
+    <p>We repair alternators and charging electronics for tractors, large trucks and heavy equipment. Request a repair online, drop your unit off, and follow it here.${SITE.area ? ' ' + esc(SITE.area) + '.' : ''}</p>
+    <a class="btn" href="#repair">Start a repair</a> <a class="btn ghost" href="#status">Check a repair</a></section>
+    <h2>What we repair</h2>
+    <div class="cards">
+      <div class="card"><h3 style="margin-top:0">Alternator rebuilds</h3><p>Full teardown, new bearings and brushes, cleaned housings, and a bench test before it goes back to you. 12 V and 24 V units.</p></div>
+      <div class="card"><h3 style="margin-top:0">Regulators and rectifiers</h3><p>Voltage regulator, diode and rectifier-bridge repair or replacement, tested for output.</p></div>
+      <div class="card"><h3 style="margin-top:0">Charging electronics</h3><p>Diagnosis and repair of charging-related electronics. Tell us the part number and symptoms and we will tell you if it can be repaired.</p></div>
+      <div class="card"><h3 style="margin-top:0">Fleet and farm accounts</h3><p>Save your equipment list, keep every repair in one place, and request approved account terms.</p></div>
+    </div>
+    <h2>How it works</h2>
+    <div class="cards">
+      <div class="step"><b>01</b><h3 style="margin-top:4px">Request a repair</h3><p>Tell us the equipment and what it is doing. Print your repair tag.</p></div>
+      <div class="step"><b>02</b><h3 style="margin-top:4px">Drop it off</h3><p>${SITE.address ? 'Bring it to ' + esc(SITE.address) + '. ' : ''}Leave it in our secure drop area with the tag attached.${SITE.hours ? ' Hours: ' + esc(SITE.hours) + '.' : ''}</p></div>
+      <div class="step"><b>03</b><h3 style="margin-top:4px">We test and quote</h3><p>We bench test it and send you a quote. You approve it here before any repair work starts.</p></div>
+      <div class="step"><b>04</b><h3 style="margin-top:4px">Pick it up</h3><p>Collect it with your order ID. Every unit goes back with its own test sheet.</p></div>
+    </div>
+    ${SITE.warranty || SITE.unclaimed ? `<section class="card">${SITE.warranty ? `<p><strong>Warranty:</strong> ${esc(SITE.warranty)}.</p>` : ''}${SITE.unclaimed ? `<p class="sub">${esc(SITE.unclaimed)}</p>` : ''}</section>` : ''}
+    <section class="card"><h2>New or returning?</h2>
+      <p>You can request a repair with just a phone number or email, or create an account to save your equipment and see all your repairs.</p>
+      <a class="btn" href="#guest">Get a customer ID</a> <a class="btn ghost" href="#signup">Create an account</a> <a class="btn ghost" href="#signin">Sign in</a></section>`;
+}
+
+// ---------- Check status (guest: order ID + PIN) ----------
+function viewStatus(code) {
+  title('Check status');
+  app.innerHTML = `<section class="card narrow"><h1>Check your repair</h1>
+    <p class="sub">Enter the order ID and PIN printed on your repair tag.</p>
+    <form id="f"><label>Order ID<input name="code" placeholder="CA-26-0001" autocomplete="off" autocapitalize="characters" value="${esc(code || '')}" required></label>
+    <label>PIN<input name="pin" inputmode="numeric" autocomplete="off" required></label>
+    <button class="btn">Check status</button></form><div id="out"></div>
+    <p class="sub">No tag? <a href="#guest">Get a customer ID</a> or <a href="#signin">sign in</a> to see your account.</p></section><div id="result"></div>`;
+  if (code) $('input[name=pin]').focus();
+  $('#f').onsubmit = e => { e.preventDefault(); busy(e.target, () => { const f = new FormData(e.target); return lookup(val(f, 'code'), val(f, 'pin')); }); };
+}
+async function lookup(code, pin) {
+  const out = $('#out'); note(out, '');
+  const {data, error} = await sb.rpc('guest_order_lookup', {p_order_code: code, p_pin: pin});
+  if (error) return note(out, friendly(error));
+  if (!data) { $('#result').innerHTML = ''; return note(out, 'No match. Check the order ID and PIN on your tag.'); }
+  renderOrder($('#result'), data, {
+    approve: async ok => { const r = await sb.rpc('guest_respond_quote', {p_order_code: code, p_pin: pin, p_approve: ok}); if (r.error) alert(friendly(r.error)); await lookup(code, pin); },
+    send: async text => { const r = await sb.rpc('guest_send_message', {p_order_code: code, p_pin: pin, p_body: text}); if (r.error) alert(friendly(r.error)); await lookup(code, pin); }
+  });
+}
+
+// ---------- Get a customer ID (guest) ----------
+function viewGuest() {
+  title('Get a customer ID');
+  app.innerHTML = `<section class="card narrow"><h1>Get a customer ID</h1>
+    <p class="sub">No account needed. Give us a phone number or email so we can reach you about your repair. We keep only what we need to contact you about it.</p>
+    <form id="f"><label>Phone number<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Email (optional)<input name="email" type="email" autocomplete="email"></label>
+    <p class="sub">By continuing you agree that we may contact you about your repair.</p>
+    <button class="btn">Create my customer ID</button></form><div id="out"></div></section>`;
+  $('#f').onsubmit = e => { e.preventDefault(); busy(e.target, async () => {
+    const f = new FormData(e.target), out = $('#out'); note(out, '');
+    if (!val(f, 'phone') && !val(f, 'email')) return note(out, 'Please enter a phone number or an email.');
+    const {data, error} = await sb.rpc('create_guest_buyer', {p_phone: val(f, 'phone') || null, p_email: val(f, 'email') || null});
+    if (error) return note(out, friendly(error));
+    const row = Array.isArray(data) ? data[0] : data;
+    lastNew = {cid: row.out_buyer_code, pin: row.out_pin};
+    title('Your customer ID');
+    app.innerHTML = `<section class="card narrow"><h1>You're set</h1>
+      <p>Customer ID</p><div><span class="big">${esc(lastNew.cid)}</span>${copyBtn(lastNew.cid)}</div>
+      <p>PIN</p><div><span class="big">${esc(lastNew.pin)}</span>${copyBtn(lastNew.pin)}</div>
+      <p class="note warn"><strong>Write these down now.</strong> The PIN is shown only once. You need it to check your repair.</p>
+      <a class="btn" href="#repair">Start a repair</a></section>`;
+  }); };
+}
+
+// ---------- Start a repair ----------
+async function viewRepair() {
+  title('Start a repair');
+  let saved = [];
+  if (session) { const r = await sb.from('buyer_equipment').select('*').order('created_at'); saved = r.data || []; }
+  const signed = !!session;
+  app.innerHTML = `<section class="card narrow"><h1>Start a repair</h1><form id="f">
+    ${signed ? '<p class="sub">You are signed in. This repair will be added to your account.</p>'
+      : `<p class="sub">Enter your customer ID and PIN. No ID yet? <a href="#guest">Get one in a minute</a> or <a href="#signin">sign in</a>.</p>
+    <label>Customer ID<input name="cid" value="${esc(lastNew?.cid || '')}" placeholder="C-00001" autocapitalize="characters" required></label>
+    <label>PIN<input name="pin" value="${esc(lastNew?.pin || '')}" inputmode="numeric" required></label>`}
+    ${saved.length ? `<label>Saved equipment<select id="eqsel"><option value="">Choose a saved machine (optional)</option>${saved.map((x, i) => `<option value="${i}">${esc([x.unit_label, x.make, x.model, x.year].filter(Boolean).join(' '))}</option>`).join('')}</select></label>` : ''}
+    <label>Equipment (make, model, year)<input name="equipment" maxlength="200" required></label>
+    <label>Part number from the alternator label<input name="part" maxlength="100"></label>
+    <label>What is it doing?<textarea name="symptoms" maxlength="1000" placeholder="Dead battery, dim lights, noise, warning light..." required></textarea></label>
+    <p class="sub">One request per unit. You can send another after this one.</p>
+    <button class="btn">Send repair request</button></form><div id="out"></div></section>`;
+  if ($('#eqsel')) $('#eqsel').onchange = e => {
+    const x = saved[e.target.value]; if (!x) return;
+    $('input[name=equipment]').value = [x.unit_label, x.make, x.model, x.year].filter(Boolean).join(' ');
+    $('input[name=part]').value = x.part_number || '';
+  };
+  $('#f').onsubmit = e => { e.preventDefault(); busy(e.target, async () => {
+    const f = new FormData(e.target), out = $('#out'); note(out, '');
+    let r, pin = null, cid = null;
+    if (session) {
+      r = await sb.rpc('create_my_order', {p_equipment: val(f, 'equipment'), p_part_number: val(f, 'part'), p_symptoms: val(f, 'symptoms')});
+    } else {
+      cid = val(f, 'cid'); pin = val(f, 'pin');
+      r = await sb.rpc('guest_create_order', {p_buyer_code: cid, p_pin: pin, p_equipment: val(f, 'equipment'), p_part_number: val(f, 'part'), p_symptoms: val(f, 'symptoms')});
+    }
+    if (r.error) {
+      if (/Finish setting up/.test(r.error.message)) return out.innerHTML = '<p class="note err">Finish setting up your account first. <a href="#account">Go to my account</a>.</p>';
+      return note(out, friendly(r.error));
+    }
+    if (!r.data) return note(out, 'Customer ID or PIN did not match. Check your tag or the details you wrote down.');
+    title('Request received');
+    app.innerHTML = `<section class="card narrow"><h1>Request received</h1><p>Your order ID:</p>
+      <div><span class="big">${esc(r.data)}</span>${copyBtn(r.data)}</div>
+      <h3>Next steps</h3><ol><li>Print this tag and attach it to the unit.</li>
+      <li>Drop it off${SITE.address ? ' at ' + esc(SITE.address) : ''}${SITE.hours ? ' (' + esc(SITE.hours) + ')' : ''}. We will confirm when it arrives.</li>
+      <li>We bench test it and send you a quote here. Nothing is repaired until you approve.</li></ol>
+      <div id="tag"></div><p class="noprint" style="margin-top:14px"><a class="btn" href="#status/${encodeURIComponent(r.data)}">Check status</a> <a class="btn ghost" href="#repair">Request another repair</a></p></section>`;
+    showTag($('#tag'), r.data, pin, cid);
+  }); };
+}
+
+// ---------- Sign in / sign up / password ----------
+async function finishProfile() {
+  let p; try { p = JSON.parse(localStorage.getItem('calialt_pending') || 'null'); } catch (e) { p = null; }
+  if (!p) return;
+  const {error} = await sb.rpc('create_my_buyer', {p_name: p.name, p_phone: p.phone || null, p_kind: p.kind, p_business_name: p.business_name || null, p_business_type: p.business_type || null, p_wants_fleet: !!p.wants_fleet});
+  if (!error) localStorage.removeItem('calialt_pending');
+}
+function viewSignin() {
+  title('Sign in');
+  app.innerHTML = `<section class="card narrow"><h1>Sign in</h1>${linkError ? `<p class="note err">${esc(linkError.replace(/\+/g, ' '))}. Request a new link below.</p>` : ''}<form id="f">
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn">Sign in</button></form><div id="out"></div>
+    <p class="sub"><a href="#forgot">Forgot your password?</a></p>
+    <p class="sub">New here? <a href="#signup">Create an account</a>. Just one repair? <a href="#guest">Get a customer ID</a>.</p></section>`;
+  $('#f').onsubmit = e => { e.preventDefault(); busy(e.target, async () => {
+    const f = new FormData(e.target); note($('#out'), '');
+    const {error} = await sb.auth.signInWithPassword({email: val(f, 'email'), password: String(f.get('password'))});
+    if (error) return note($('#out'), friendly(error));
+    await finishProfile(); location.hash = '#account';
+  }); };
+}
+function viewForgot() {
+  title('Reset password');
+  app.innerHTML = `<section class="card narrow"><h1>Reset your password</h1><p class="sub">Enter your email and we will send you a link.</p><form id="f">
+    <label>Email<input name="email" type="email" autocomplete="email" required></label><button class="btn">Send reset link</button></form><div id="out"></div></section>`;
+  $('#f').onsubmit = e => { e.preventDefault(); busy(e.target, async () => {
+    const f = new FormData(e.target);
+    const {error} = await sb.auth.resetPasswordForEmail(val(f, 'email'), {redirectTo: location.origin + location.pathname});
+    if (error) return note($('#out'), friendly(error));
+    note($('#out'), 'If that email has an account, a reset link is on its way.', 'ok');
+  }); };
+}
+function viewNewPassword() {
+  title('New password');
+  app.innerHTML = `<section class="card narrow"><h1>Choose a new password</h1><form id="f">
+    <label>New password (8 or more characters)<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+    <button class="btn">Save password</button></form><div id="out"></div></section>`;
+  $('#f').onsubmit = e => { e.preventDefault(); busy(e.target, async () => {
+    const f = new FormData(e.target);
+    const {error} = await sb.auth.updateUser({password: String(f.get('password'))});
+    if (error) return note($('#out'), friendly(error));
+    recovering = false; location.hash = '#account';
+  }); };
+}
+function viewSignup() {
+  title('Create an account');
+  app.innerHTML = `<section class="card narrow"><h1>Create an account</h1><form id="f">
+    <label>Your name<input name="name" maxlength="200" autocomplete="name" required></label>
+    <label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Password (8 or more characters)<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+    <label>Account type<select name="kind" id="kind"><option value="individual">Individual</option><option value="business">Business, farm or fleet</option></select></label>
+    <div id="biz" hidden>
+      <label>Business name<input name="business_name" maxlength="200"></label>
+      <label>Type<select name="business_type"><option value="farm">Farm</option><option value="fleet">Fleet</option><option value="dealer">Dealer</option><option value="shop">Shop</option><option value="other">Other</option></select></label>
+      <label><input type="checkbox" name="wants_fleet"> Request fleet account terms (we review and approve these)</label>
+    </div>
+    <p class="sub">By creating an account you agree that we may contact you about your repairs.</p>
+    <button class="btn">Create account</button></form><div id="out"></div></section>`;
+  $('#kind').onchange = e => { $('#biz').hidden = e.target.value !== 'business'; };
+  $('#f').onsubmit = e => { e.preventDefault(); busy(e.target, async () => {
+    const f = new FormData(e.target); note($('#out'), '');
+    const pending = {name: val(f, 'name'), phone: val(f, 'phone'), kind: val(f, 'kind'), business_name: val(f, 'business_name'), business_type: val(f, 'business_type'), wants_fleet: f.get('wants_fleet') === 'on'};
+    localStorage.setItem('calialt_pending', JSON.stringify(pending));
+    const {data, error} = await sb.auth.signUp({email: val(f, 'email'), password: String(f.get('password')), options: {emailRedirectTo: location.origin + location.pathname}});
+    if (error) return note($('#out'), friendly(error));
+    if (data.session) { await finishProfile(); location.hash = '#account'; }
+    else app.innerHTML = '<section class="card narrow"><h1>Check your email</h1><p>We sent you a confirmation link. Click it to finish creating your account, then sign in.</p></section>';
+  }); };
+}
+
+// ---------- My account ----------
+async function viewAccount() {
+  if (!session) { location.hash = '#signin'; return; }
+  title('My account');
+  await finishProfile();
+  const {data: buyer} = await sb.from('buyers').select('*').eq('auth_user_id', session.user.id).maybeSingle();
+  if (!buyer) {
+    app.innerHTML = `<section class="card narrow"><h1>Finish your account</h1><form id="f">
+      <label>Your name<input name="name" required></label><label>Phone<input name="phone" type="tel"></label>
+      <button class="btn">Save</button></form><div id="out"></div></section>`;
+    $('#f').onsubmit = e => { e.preventDefault(); busy(e.target, async () => {
+      const f = new FormData(e.target);
+      const {error} = await sb.rpc('create_my_buyer', {p_name: val(f, 'name'), p_phone: val(f, 'phone') || null, p_kind: 'individual'});
+      if (error) note($('#out'), friendly(error)); else viewAccount();
+    }); };
+    return;
+  }
+  const [{data: orders}, {data: eq}] = await Promise.all([
+    sb.from('orders').select('order_code,status,created_at,units(equipment,part_number)').order('created_at', {ascending: false}),
+    sb.from('buyer_equipment').select('*').order('created_at')
+  ]);
+  const fleetNote = buyer.fleet_status === 'requested' ? 'Fleet terms requested, awaiting approval' : buyer.fleet_status === 'approved' ? 'Fleet account' : '';
+  app.innerHTML = `<section class="card"><div class="row"><div><h1>${esc(buyer.name || 'My account')}</h1>
+      <p class="sub">Customer ID <span class="mono">${esc(buyer.buyer_code)}</span> ${fleetNote ? '&middot; ' + esc(fleetNote) : ''}</p></div>
+      <div><a class="btn" href="#repair">Start a repair</a> <button class="btn ghost" id="so" type="button">Sign out</button></div></div></section>
+    <section class="card"><h2>My repairs</h2>${(orders || []).length ? `<div class="tablewrap"><table><tr><th>Order</th><th>Equipment</th><th>Status</th><th>Started</th></tr>
+      ${orders.map(o => `<tr><td><a class="mono" href="#order/${encodeURIComponent(o.order_code)}">${esc(o.order_code)}</a></td>
+      <td>${esc((o.units || []).map(u => u.equipment).filter(Boolean).join(', '))}</td><td>${esc(STATUS[o.status] || o.status)}</td><td>${esc(fmt(o.created_at))}</td></tr>`).join('')}</table></div>` : '<p class="sub">No repairs yet. <a href="#repair">Start your first one</a>.</p>'}</section>
+    <section class="card"><h2>My equipment</h2>${(eq || []).map(x => `<div class="unit row"><span>${esc([x.unit_label, x.make, x.model, x.year].filter(Boolean).join(' '))} ${x.part_number ? `<span class="mono">${esc(x.part_number)}</span>` : ''}</span><button class="btn small ghost" data-del="${esc(x.id)}" type="button">Remove</button></div>`).join('') || '<p class="sub">Save your machines here so you do not retype them when you start a repair.</p>'}
+      <form id="ef" class="inline" style="margin-top:12px"><input name="label" placeholder="Unit name or number" aria-label="Unit name or number"><input name="make" placeholder="Make" aria-label="Make"><input name="model" placeholder="Model" aria-label="Model"><input name="part" placeholder="Alternator part number" aria-label="Alternator part number"><button class="btn small">Add</button></form></section>`;
+  $('#so').onclick = async () => { await sb.auth.signOut(); location.hash = '#home'; };
+  app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => { await sb.from('buyer_equipment').delete().eq('id', b.dataset.del); viewAccount(); });
+  $('#ef').onsubmit = e => { e.preventDefault(); busy(e.target, async () => {
+    const f = new FormData(e.target);
+    await sb.from('buyer_equipment').insert({buyer_id: buyer.id, unit_label: val(f, 'label') || null, make: val(f, 'make') || null, model: val(f, 'model') || null, part_number: val(f, 'part') || null});
+    viewAccount();
+  }); };
+}
+async function viewOrder(code) {
+  if (!session) { location.hash = '#signin'; return; }
+  title(code);
+  const {data: o} = await sb.from('orders').select('id,order_code,status,quote_amount,updated_at,units(*),status_history(*),messages(*)').eq('order_code', code).maybeSingle();
+  app.innerHTML = '<p><a href="#account">&larr; My account</a></p><div id="result"></div><p class="noprint"><button class="btn ghost" id="pt" type="button">Print repair tag</button></p><div id="tag"></div>';
+  if (!o) { $('#pt').remove(); return $('#result').innerHTML = '<p class="note err">Order not found.</p>'; }
+  const d = {...o,
+    units: (o.units || []).sort((a, b) => a.unit_no - b.unit_no),
+    history: (o.status_history || []).sort((a, b) => a.created_at.localeCompare(b.created_at)).map(h => ({status: h.status, note: h.note, at: h.created_at})),
+    messages: (o.messages || []).sort((a, b) => a.created_at.localeCompare(b.created_at)).map(m => ({sender: m.sender, body: m.body, at: m.created_at}))};
+  renderOrder($('#result'), d, {
+    approve: async ok => { const r = await sb.rpc('respond_to_my_quote', {p_order_code: code, p_approve: ok}); if (r.error) alert(friendly(r.error)); viewOrder(code); },
+    send: async text => { const r = await sb.from('messages').insert({order_id: o.id, sender: 'customer', body: text}); if (r.error) alert(friendly(r.error)); viewOrder(code); }
+  });
+  $('#pt').onclick = () => { showTag($('#tag'), code); window.print(); };
+}
+
+// ---------- Router ----------
+const views = {home: viewHome, status: viewStatus, guest: viewGuest, repair: viewRepair, signin: viewSignin, forgot: viewForgot, signup: viewSignup, account: viewAccount, order: viewOrder};
+function route() {
+  if (recovering) return viewNewPassword();
+  const raw = location.hash.slice(1);
+  const [name, arg] = (raw || 'home').split('/');
+  renderNav();
+  window.scrollTo(0, 0);
+  (views[name] || viewHome)(arg ? decodeURIComponent(arg) : undefined);
+}
+window.addEventListener('hashchange', route);
+sb.auth.onAuthStateChange((event, s) => {
+  session = s; renderNav();
+  if (event === 'PASSWORD_RECOVERY') { recovering = true; viewNewPassword(); }
+  else if (event === 'SIGNED_IN' && fromEmail) { finishProfile().then(() => { location.hash = '#account'; route(); }); }
+});
+renderFoot();
+sb.auth.getSession().then(({data}) => { session = data.session; route(); });
+</script>
+</body>
+</html>

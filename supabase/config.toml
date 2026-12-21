@@ -1,0 +1,7 @@
+# Supabase project settings for Calialt.
+# Only the migrations in supabase/migrations are deployed from Git.
+# Auth, API and other dashboard settings are changed in the Supabase dashboard.
+project_id = "calialt"
+
+[db]
+major_version = 17
