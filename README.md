@@ -46,3 +46,10 @@ site addresses with `/**` under Redirect URLs.
 
 ## Notes
 Only the public anon key is in the code (safe by design). Never commit service-role keys or DB passwords.
+
+## Publishing on GitHub Pages
+The workflow in `.github/workflows/pages.yml` builds both sites and publishes them whenever `main` changes:
+- Customer site: `https://<owner>.github.io/<repo>/`
+- Back office: `https://<owner>.github.io/<repo>/admin/`
+
+One time setup: in the repo, go to Settings, Pages, and set Source to **GitHub Actions**. GitHub Pages on a free account needs a public repo (private repos need a paid plan). Nothing secret is in the code: the Supabase key in `shared/config.js` is the public one, and the data is protected inside Supabase.

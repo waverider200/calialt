@@ -116,7 +116,7 @@ function NewRepair({ eq, creds, onDone }) {
           <li>Bring it to the drop location{SITE.address && `: ${SITE.address}`}{SITE.hours && ` (${SITE.hours})`}. We will confirm here when it arrives.</li>
           <li>We bench test it and send you a quote here. Nothing is repaired until you approve.</li>
         </ol>
-        <RepairTag shopName={SITE.name.toUpperCase()} code={done} cid={creds.cid} url={`${location.origin}/status/${encodeURIComponent(done)}`} />
+        <RepairTag shopName={SITE.name.toUpperCase()} code={done} cid={creds.cid} url={`${location.origin}${import.meta.env.BASE_URL}status/${encodeURIComponent(done)}`} />
         <p className="noprint">
           <Link className="btn" to={`/order/${encodeURIComponent(done)}`}>Open this repair</Link>{' '}
           <button className="btn ghost" onClick={() => { setDone(null); setForm({ eq: emptyEquipment, part: '', symptoms: '' }) }}>Request another repair</button>

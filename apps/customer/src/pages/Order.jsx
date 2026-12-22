@@ -39,7 +39,7 @@ export default function Order() {
     <>
       <p className="noprint"><Link to="/account">&larr; My account</Link></p>
       <OrderCard order={o} onApprove={ok => rpc('guest_respond_quote', { p_approve: ok })} onSend={body => rpc('guest_send_message', { p_body: body })} />
-      <RepairTag shopName={SITE.name.toUpperCase()} code={code} cid={creds.cid} url={`${location.origin}/status/${encodeURIComponent(code)}`} />
+      <RepairTag shopName={SITE.name.toUpperCase()} code={code} cid={creds.cid} url={`${location.origin}${import.meta.env.BASE_URL}status/${encodeURIComponent(code)}`} />
     </>
   )
 }
