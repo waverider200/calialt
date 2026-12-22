@@ -7,8 +7,9 @@ import NewOrder from './pages/NewOrder.jsx'
 import Customers from './pages/Customers.jsx'
 import Warranties from './pages/Warranties.jsx'
 import Settings from './pages/Settings.jsx'
+import SystemCheck from './pages/SystemCheck.jsx'
 
-const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['warranties', 'Warranties'], ['settings', 'Settings']]
+const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['warranties', 'Warranties'], ['settings', 'Settings'], ['check', 'System check']]
 
 export default function App() {
   const [state, setState] = useState('loading') // loading | out | in
@@ -47,7 +48,7 @@ export default function App() {
   if (state === 'loading') return null
   if (state === 'out') return <Login onDone={enter} problem={problem} />
 
-  const Page = { dashboard: Dashboard, orders: Orders, new: NewOrder, customers: Customers, warranties: Warranties, settings: Settings }[tab.name]
+  const Page = { dashboard: Dashboard, orders: Orders, new: NewOrder, customers: Customers, warranties: Warranties, settings: Settings, check: SystemCheck }[tab.name]
   return (
     <>
       <header className="top">

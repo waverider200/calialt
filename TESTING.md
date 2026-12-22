@@ -1,4 +1,9 @@
-# Testing with a fake customer
+# Checking that everything works
+
+**Fast way:** sign in to the back office, open the **System check** tab and press **Run the check**. It makes a fake customer, runs the whole flow on your real database, and deletes the fake data. Every line should say PASS. Run it after any change, and before opening to customers.
+
+The manual steps below check what the button cannot: how the pages look and feel.
+
 
 Accounts are a customer ID (like C-00001) plus a PIN. No email or password.
 
