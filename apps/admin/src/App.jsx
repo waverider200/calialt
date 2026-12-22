@@ -19,6 +19,7 @@ export default function App() {
   const [problem, setProblem] = useState('')
   const [tab, setTab] = useState({ name: 'dashboard', arg: null })
   const [unread, setUnread] = useState(0)
+  const [scanNote, setScanNote] = useState(null)
 
   const enter = useCallback(async () => {
     const { data: ok } = await sb.rpc('is_staff')
@@ -30,8 +31,18 @@ export default function App() {
     setProblem('')
     setState('in')
     if (scannedOrder) {
-      setTab({ name: 'orders', arg: scannedOrder.toUpperCase() })
+      const code = scannedOrder.toUpperCase()
       history.replaceState(null, '', location.pathname)
+      // Scanning the tag means the unit has arrived: mark a new request as dropped off.
+      const { data: o } = await sb.from('orders').select('id,status').eq('order_code', code).maybeSingle()
+      if (!o) setScanNote({ kind: 'err', text: `No repair found for ${code}.` })
+      else if (o.status === 'requested') {
+        const { error } = await sb.from('orders').update({ status: 'dropped_off' }).eq('id', o.id)
+        setScanNote(error
+          ? { kind: 'err', text: `Could not mark ${code} as received: ${error.message}` }
+          : { kind: 'ok', text: `${code} scanned and marked as dropped off.` })
+      } else setScanNote({ kind: 'ok', text: `${code} scanned. Status is already "${o.status.replace(/_/g, ' ')}", so it was left as is.` })
+      setTab({ name: 'orders', arg: o ? code : null })
     }
   }, [])
 
@@ -72,6 +83,7 @@ export default function App() {
         </div>
       </header>
       <main className="wrap">
+        {scanNote && <p className={`note ${scanNote.kind}`} role="status">{scanNote.text} <button className="btn small ghost" onClick={() => setScanNote(null)}>Dismiss</button></p>}
         <Page key={tab.name + (tab.arg || '')} arg={tab.arg} go={go} refreshUnread={refreshUnread} />
       </main>
     </>

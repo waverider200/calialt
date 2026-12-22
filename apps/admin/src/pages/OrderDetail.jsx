@@ -53,7 +53,7 @@ export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) 
         </div>
       </div>
       <p className="sub">{[b.buyer_code, b.name, b.business_name, b.phone, b.email].filter(Boolean).join(' · ')}{b.no_digital_contact && ' · NO DIGITAL CONTACT'}</p>
-      {showTag && <RepairTag code={o.order_code} cid={b.buyer_code} url={CUSTOMER_SITE_URL ? `${CUSTOMER_SITE_URL}/status/${o.order_code}` : o.order_code} />}
+      {showTag && <RepairTag code={o.order_code} cid={b.buyer_code} url={`${location.origin}${import.meta.env.BASE_URL}?order=${encodeURIComponent(o.order_code)}`} />}
       <Note msg={act.msg} />
 
       <form onSubmit={saveOrder}>
