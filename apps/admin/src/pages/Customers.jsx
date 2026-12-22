@@ -70,7 +70,7 @@ function CustomerDetail({ code, go }) {
   }
   return (
     <section className="card">
-      <h2><span className="mono">{b.buyer_code}</span> {b.kind === 'guest' && <Pill>guest</Pill>}</h2>
+      <h2><span className="mono">{b.buyer_code}</span> {b.kind !== 'individual' && <Pill>guest</Pill>}</h2>
       <Note msg={act.msg} />
       <form onSubmit={save}>
         <div className="inline">
@@ -89,7 +89,7 @@ function CustomerDetail({ code, go }) {
         </div>
         <label>Notes<textarea name="notes" defaultValue={b.notes || ''} /></label>
         <button className="btn">Save customer</button>
-        {b.kind === 'guest' && <> <button type="button" className="btn ghost" onClick={resetPin}>Reset PIN</button></>}
+        {b.kind !== 'individual' && <> <button type="button" className="btn ghost" onClick={resetPin}>Reset PIN</button></>}
       </form>
       <h3>Orders</h3>
       <DataTable
