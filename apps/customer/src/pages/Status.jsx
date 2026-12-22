@@ -79,7 +79,7 @@ export default function Status() {
           </form>
         )}
         <Note msg={act.msg} />
-        <p className="sub">No ID yet? <Link to="/guest">Get a customer ID</Link>, or <Link to="/signin">sign in</Link> if you have an account.</p>
+        <p className="sub">No ID yet? <Link to="/guest">Get a customer ID</Link>.</p>
       </section>
 
       {list && (

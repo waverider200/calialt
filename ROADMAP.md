@@ -6,3 +6,6 @@
 - **Storage fee**: add the amount in admin Settings once decided, and show it on quotes.
 - **Spam protection**: CAPTCHA or rate limiting on guest ID creation.
 - **Staff email**: replace the test staff email with the real owner email.
+
+## Turning email accounts back on
+Email sign-up and sign-in are hidden (`EMAIL_ACCOUNTS = false` in `apps/customer/src/content.js`). To turn them on: set up custom SMTP in Supabase (Authentication, SMTP settings), turn "Confirm email" back on, then set the flag to true.

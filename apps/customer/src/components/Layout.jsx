@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom'
-import { SITE } from '../content.js'
+import { EMAIL_ACCOUNTS, SITE } from '../content.js'
 import { useAuth } from '../auth.jsx'
 
 export default function Layout({ children }) {
@@ -15,7 +15,7 @@ export default function Layout({ children }) {
             {link('/repair', 'Start a repair')}
             {link('/status', 'Check status')}
             <Link to="/#faq">Questions</Link>
-            {session ? link('/account', 'My account') : link('/signin', 'Sign in')}
+            {(EMAIL_ACCOUNTS || session) && (session ? link('/account', 'My account') : link('/signin', 'Sign in'))}
           </nav>
         </div>
       </header>

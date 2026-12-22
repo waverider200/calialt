@@ -80,7 +80,7 @@ export default function Repair() {
           <p className="sub">You are signed in. This repair will be added to your account.</p>
         ) : (
           <>
-            <p className="sub">Enter your customer ID and PIN. No ID yet? <Link to="/guest">Get one in a minute</Link> or <Link to="/signin">sign in</Link>.</p>
+            <p className="sub">Enter your customer ID and PIN. No ID yet? <Link to="/guest">Get one in a minute</Link>.</p>
             <label>Customer ID<input name="cid" defaultValue={guest?.cid || ''} placeholder="C-00001" autoCapitalize="characters" required /></label>
             <label>PIN<input name="pin" defaultValue={guest?.pin || ''} inputMode="numeric" required /></label>
           </>

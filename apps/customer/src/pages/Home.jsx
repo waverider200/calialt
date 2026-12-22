@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { BEFORE, FAQ, HERO, HOW, NO_CHARGE, SERVICES, SITE } from '../content.js'
+import { BEFORE, FAQ, HERO, HOW, NO_CHARGE, SERVICES, SITE, EMAIL_ACCOUNTS } from '../content.js'
 import { val } from '../../../../shared/format.js'
 import Icon from '../components/Icon.jsx'
 
@@ -30,7 +30,7 @@ export default function Home() {
             <label>Order ID<input name="code" placeholder="CA-26-0001" autoComplete="off" autoCapitalize="characters" required /></label>
             <label>PIN<input name="pin" inputMode="numeric" autoComplete="off" required /></label>
             <button className="btn">Check status</button>
-            <small>No tag yet? <Link to="/guest">Get a customer ID</Link> or <Link to="/signin">sign in</Link>.</small>
+            <small>No tag yet? <Link to="/guest">Get a customer ID</Link>.</small>
           </form>
         </div>
       </section>
@@ -98,7 +98,7 @@ export default function Home() {
               <p>Get a customer ID and PIN with only a phone number or email. No password, no account.</p>
               <Link className="btn" to="/guest">Get a customer ID</Link>
             </div>
-            <div className="card">
+            {EMAIL_ACCOUNTS && <div className="card">
               <h3>Create an account</h3>
               <ul>
                 <li>See every repair in one place</li>
@@ -107,7 +107,7 @@ export default function Home() {
               </ul>
               <Link className="btn" to="/signup">Create an account</Link>{' '}
               <Link className="btn ghost" to="/signin">Sign in</Link>
-            </div>
+            </div>}
           </div>
         </section>
       </div>

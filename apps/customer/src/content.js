@@ -1,5 +1,8 @@
 // All the words on the site live here. Edit this file to change text; no page code needs touching.
 // Anything left blank ('') is hidden instead of showing an empty label.
+// Email accounts (sign up / sign in) are off until email sending is set up. Turn on after custom SMTP.
+export const EMAIL_ACCOUNTS = false
+
 export const SITE = {
   name: 'Calialt',
   phone: '',     // e.g. '555-123-4567'
@@ -22,7 +25,7 @@ export const SERVICES = [
   { icon: 'alt', title: 'Alternator repair', text: 'Alternators from tractors, combines and farm trucks, repaired and tested before they go back to you.' },
   { icon: 'bolt', title: 'Regulators and rectifiers', text: 'Voltage regulator and rectifier problems, diagnosed and repaired where it makes sense.' },
   { icon: 'chip', title: 'Alternator electronics', text: 'Diagnosis and repair of the electronics inside the alternator. Not sure what failed? Describe the symptoms and we will find out.' },
-  { icon: 'people', title: 'Farm accounts', text: 'Save your tractors and machines, keep every repair in one place, and request approved account terms.' }
+  { icon: 'people', title: 'One customer ID', text: 'Use the same customer ID and PIN for every repair, so you can see all your repairs in one place.' }
 ]
 
 export const HOW = {
