@@ -70,7 +70,7 @@ function CustomerDetail({ code, go }) {
   }
   return (
     <section className="card">
-      <h2><span className="mono">{b.buyer_code}</span> {b.kind !== 'individual' && <Pill>guest</Pill>}</h2>
+      <h2><span className="mono">{b.buyer_code}</span> {b.kind !== 'individual' && <Pill>{b.kind === 'business' ? 'business' : 'customer'}</Pill>}</h2>
       <Note msg={act.msg} />
       <form onSubmit={save}>
         <div className="inline">
