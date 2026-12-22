@@ -1,7 +1,5 @@
 // All the words on the site live here. Edit this file to change text; no page code needs touching.
 // Anything left blank ('') is hidden instead of showing an empty label.
-// Email accounts (sign up / sign in) are off until email sending is set up. Turn on after custom SMTP.
-export const EMAIL_ACCOUNTS = false
 
 export const SITE = {
   name: 'Calialt',
@@ -31,7 +29,7 @@ export const SERVICES = [
 export const HOW = {
   lead: 'You take the alternator off and bring it to us. We never come to your farm. You see every step online.',
   steps: [
-    { title: 'Request a repair', text: 'Tell us the machine and what it is doing. Print your repair tag.' },
+    { title: 'Request a repair', text: 'Sign in or create an account, tell us the machine and what it is doing, then print your repair tag.' },
     { title: 'Pull it and bring it in', text: 'You remove the alternator from your machine and bring it to our drop location with the tag attached. We confirm when it arrives.' },
     { title: 'We open it and quote', text: 'We take it apart, find the problem, and send you a quote. Nothing is repaired until you approve it.' },
     { title: 'Pick it up', text: 'Collect it with your order ID, then put it back on your machine. You see the test result online.' }
@@ -54,7 +52,7 @@ export const BEFORE = {
   items: [
     { title: '1. Remove the alternator', text: 'You pull it off the machine yourself and bring only the alternator. Note the machine make, model and year, and the part number on the alternator label if you can find it.' },
     { title: '2. The symptoms', text: 'Dead battery, dim lights, noise, a warning light, or only fails when it is working hard. The more detail, the better.' },
-    { title: '3. Your tag', text: 'Print it after you submit the request and attach it to the unit. It carries your order ID and PIN.' }
+    { title: '3. Your tag', text: 'Print it after you submit the request and attach it to the unit. It carries your order ID and customer ID.' }
   ]
 }
 
@@ -63,7 +61,7 @@ export const FAQ = [
   { q: 'What if it cannot be repaired, or it blew up inside?', a: 'You are not charged for the teardown or the diagnosis. You then decide: leave it with us so we can try to salvage parts, or pick it up.' },
   { q: 'Do I have to pay before you start?', a: 'You approve a quote first. Nothing is repaired until you approve it online.' },
   { q: 'Is there a warranty?', a: `Yes. Every repair is covered for ${POLICY.warrantyDays} days from the day you pick it up. It covers the repair work we did and the parts we replaced. If one of those fails in that time, bring it back and we fix it. It does not cover a failure caused by something else on the machine, such as a bad battery, a worn belt or damaged wiring.` },
-  { q: 'What if I lose my tag or PIN?', a: 'Contact us and we can issue a new PIN after confirming who you are.' },
+  { q: 'What if I lose my tag or PIN?', a: 'Your order is always in your account. If you lose your PIN, contact us and we can issue a new one after confirming who you are. You can change your PIN any time in My details.' },
   { q: 'What if I do not pick it up?', a: `When your repair is done, or you tell us you do not want it repaired, we contact you and the clock starts. You have ${POLICY.unclaimedDays} days from that contact to pick it up. After ${POLICY.unclaimedDays} days a storage fee is added, and the amount is shown on your quote. We keep trying to reach you. If the unit is still not collected after we have given you written notice, we may treat it as abandoned and sell it or salvage it for parts to cover what is owed. Tell us if you need more time and we will work with you.` }
 ]
 

@@ -9,3 +9,6 @@
 
 ## Turning email accounts back on
 Email sign-up and sign-in are hidden (`EMAIL_ACCOUNTS = false` in `apps/customer/src/content.js`). To turn them on: set up custom SMTP in Supabase (Authentication, SMTP settings), turn "Confirm email" back on, then set the flag to true.
+
+## Accounts (current design)
+One account type: customer ID + PIN, no email or password. Customers create it on the site, or staff create it at the counter. Lost PINs are reset by staff in the back office. Later idea: text or email a reset code once email/SMS sending is set up.

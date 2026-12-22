@@ -1,129 +1,249 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { sb } from '../../../../shared/supabase.js'
 import { fmt, val } from '../../../../shared/format.js'
 import EquipmentPicker from '../../../../shared/EquipmentPicker.jsx'
-import { emptyEquipment, OTHER } from '../../../../shared/equipment.js'
-import { DataTable, Note, Submit, useAction } from '../../../../shared/ui.jsx'
-import { finishProfile, useAuth } from '../auth.jsx'
-import { STATUS } from '../content.js'
+import { OTHER, emptyEquipment, equipmentLabel, fromSaved } from '../../../../shared/equipment.js'
+import { CopyButton, DataTable, Note, RepairTag, Submit, useAction } from '../../../../shared/ui.jsx'
+import { useAccount } from '../account.jsx'
+import { BUSINESS_TYPES, SITE, STATUS } from '../content.js'
 
 const eqName = x => [x.unit_label, x.make, x.model, x.year].filter(Boolean).join(' ')
+const TABS = [['repairs', 'My repairs'], ['new', 'Start a repair'], ['equipment', 'My equipment'], ['profile', 'My details']]
 
 export default function Account() {
-  const [neq, setNeq] = useState(emptyEquipment)
   document.title = 'My account | Calialt'
-  const { session, ready } = useAuth()
+  const { creds, signedIn, signOut, call } = useAccount()
   const navigate = useNavigate()
-  const [buyer, setBuyer] = useState(undefined)
+  const [params, setParams] = useSearchParams()
+  const tab = TABS.some(t => t[0] === params.get('tab')) ? params.get('tab') : 'repairs'
+  const [profile, setProfile] = useState(undefined)
   const [orders, setOrders] = useState([])
   const [eq, setEq] = useState([])
-  const act = useAction()
 
   const load = useCallback(async () => {
-    await finishProfile()
-    const { data: b } = await sb.from('buyers').select('*').eq('auth_user_id', session.user.id).maybeSingle()
-    setBuyer(b)
-    if (!b) return
-    const [o, e] = await Promise.all([
-      sb.from('orders').select('order_code,status,created_at,units(equipment,part_number)').order('created_at', { ascending: false }),
-      sb.from('buyer_equipment').select('*').order('created_at')
-    ])
-    setOrders(o.data || [])
-    setEq(e.data || [])
-  }, [session])
+    const [p, o, e] = await Promise.all([call('account_get'), call('guest_list_orders'), call('account_equipment_list')])
+    setProfile(p); setOrders(o || []); setEq(e || [])
+  }, [call])
+  useEffect(() => { if (signedIn) load().catch(() => setProfile(null)) }, [signedIn, load])
 
-  useEffect(() => { if (session) load() }, [session, load])
-
-  if (!ready) return null
-  if (!session) return <Navigate to="/signin" replace />
-  if (buyer === undefined) return <p className="sub">Loading...</p>
-
-  const finish = e => {
-    e.preventDefault()
-    const f = new FormData(e.target)
-    act.run(async () => {
-      const { error } = await sb.rpc('create_my_buyer', { p_name: val(f, 'name'), p_phone: val(f, 'phone') || null, p_kind: 'individual' })
-      if (error) throw error
-      await load()
-    })
-  }
-  if (!buyer) {
+  if (!signedIn) return <Navigate to="/signin" replace />
+  if (profile === undefined) return <p className="sub">Loading...</p>
+  if (!profile) {
     return (
       <section className="card narrow">
-        <h1>Finish your account</h1>
-        <form onSubmit={finish}>
-          <label>Your name<input name="name" required /></label>
-          <label>Phone<input name="phone" type="tel" /></label>
-          <Submit busy={act.busy}>Save</Submit>
-        </form>
-        <Note msg={act.msg} />
+        <h1>Please sign in again</h1>
+        <p className="note err">Your customer ID and PIN no longer match (the PIN may have been reset).</p>
+        <button className="btn" onClick={() => { signOut(); navigate('/signin') }}>Sign in</button>
       </section>
     )
   }
-
-  const addEq = e => {
-    e.preventDefault()
-    const form = e.target, f = new FormData(form)
-    act.run(async () => {
-      const { error } = await sb.from('buyer_equipment').insert({
-        buyer_id: buyer.id, unit_label: val(f, 'label') || null, make: (neq.brand === OTHER ? neq.brandOther : neq.brand) || null, model: (neq.model === OTHER ? neq.modelOther : neq.model) || null, year: neq.year ? Number(neq.year) : null, part_number: val(f, 'part') || null
-      })
-      if (error) throw error
-      form.reset()
-      setNeq(emptyEquipment)
-      await load()
-    })
-  }
-  const delEq = id => act.run(async () => { await sb.from('buyer_equipment').delete().eq('id', id); await load() })
-  const fleet = buyer.fleet_status === 'requested' ? 'Fleet terms requested, awaiting approval' : buyer.fleet_status === 'approved' ? 'Fleet account' : ''
+  const fleet = profile.fleet_status === 'requested' ? 'Account terms requested, awaiting approval' : profile.fleet_status === 'approved' ? 'Account terms approved' : ''
+  const go = t => setParams(t === 'repairs' ? {} : { tab: t })
 
   return (
     <>
       <section className="card">
         <div className="row">
           <div>
-            <h1>{buyer.name || 'My account'}</h1>
-            <p className="sub">Customer ID <span className="mono">{buyer.buyer_code}</span>{fleet && ` · ${fleet}`}</p>
+            <h1>{profile.name || 'My account'}</h1>
+            <p className="sub">Customer ID <span className="mono">{profile.buyer_code}</span>{profile.business_name && ` · ${profile.business_name}`}{fleet && ` · ${fleet}`}</p>
           </div>
-          <div>
-            <Link className="btn" to="/repair">Start a repair</Link>{' '}
-            <button className="btn ghost" onClick={async () => { await sb.auth.signOut(); navigate('/') }}>Sign out</button>
-          </div>
+          <button className="btn ghost" onClick={() => { signOut(); navigate('/') }}>Sign out</button>
+        </div>
+        <div className="tabs" role="tablist">
+          {TABS.map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => go(k)}>{label}</button>
+          ))}
         </div>
       </section>
-      <section className="card">
-        <h2>My repairs</h2>
-        {orders.length ? (
-          <DataTable
-            rows={orders}
-            cols={[
-              { key: 'order_code', title: 'Order', render: v => <Link className="mono" to={`/order/${encodeURIComponent(v)}`}>{v}</Link> },
-              { key: 'units', title: 'Equipment', render: u => (u || []).map(x => x.equipment).filter(Boolean).join(', ') },
-              { key: 'status', title: 'Status', render: v => STATUS[v] || v },
-              { key: 'created_at', title: 'Started', render: fmt }
-            ]}
-          />
-        ) : (
-          <p className="sub">No repairs yet. <Link to="/repair">Start your first one</Link>.</p>
-        )}
+
+      {tab === 'repairs' && (
+        <section className="card">
+          {orders.length ? (
+            <>
+              <DataTable
+                rows={orders}
+                onRow={r => navigate(`/order/${encodeURIComponent(r.order_code)}`)}
+                cols={[
+                  { key: 'order_code', title: 'Order', render: v => <span className="mono">{v}</span> },
+                  { key: 'equipment', title: 'Equipment' },
+                  { key: 'status', title: 'Status', render: v => STATUS[v] || v },
+                  { key: 'created_at', title: 'Started', render: fmt }
+                ]}
+              />
+              <p className="sub">Open a repair to see progress, approve a quote or message us.</p>
+            </>
+          ) : (
+            <p className="sub">No repairs yet. <button className="linklike" onClick={() => go('new')}>Start your first one</button>.</p>
+          )}
+        </section>
+      )}
+      {tab === 'new' && <NewRepair eq={eq} creds={creds} onDone={load} />}
+      {tab === 'equipment' && <Equipment eq={eq} call={call} reload={load} />}
+      {tab === 'profile' && <Details profile={profile} call={call} reload={load} />}
+    </>
+  )
+}
+
+function NewRepair({ eq, creds, onDone }) {
+  const { call } = useAccount()
+  const [form, setForm] = useState({ eq: emptyEquipment, part: '', symptoms: '' })
+  const [done, setDone] = useState(null)
+  const act = useAction()
+  const pick = e => {
+    const x = eq[e.target.value]
+    if (x) setForm(f => ({ ...f, eq: fromSaved(x), part: x.part_number || '' }))
+  }
+  const submit = e => {
+    e.preventDefault()
+    act.run(async () => {
+      const code = await call('guest_create_order', { p_equipment: equipmentLabel(form.eq) || 'Not given', p_part_number: form.part, p_symptoms: form.symptoms })
+      if (!code) return act.setMsg({ kind: 'err', text: 'Your sign-in no longer matches. Please sign in again.' })
+      setDone(code)
+      onDone()
+    })
+  }
+  if (done) {
+    return (
+      <section className="card narrow">
+        <h1>Request received</h1>
+        <p>Your order ID:</p>
+        <div><span className="big">{done}</span><CopyButton text={done} /></div>
+        <h3>Next steps</h3>
+        <ol>
+          <li>Remove the alternator from your machine and print the tag below to attach to it.</li>
+          <li>Bring it to the drop location{SITE.address && `: ${SITE.address}`}{SITE.hours && ` (${SITE.hours})`}. We will confirm here when it arrives.</li>
+          <li>We bench test it and send you a quote here. Nothing is repaired until you approve.</li>
+        </ol>
+        <RepairTag shopName={SITE.name.toUpperCase()} code={done} cid={creds.cid} url={`${location.origin}/status/${encodeURIComponent(done)}`} />
+        <p className="noprint">
+          <Link className="btn" to={`/order/${encodeURIComponent(done)}`}>Open this repair</Link>{' '}
+          <button className="btn ghost" onClick={() => { setDone(null); setForm({ eq: emptyEquipment, part: '', symptoms: '' }) }}>Request another repair</button>
+        </p>
       </section>
-      <section className="card">
-        <h2>My equipment</h2>
-        {eq.length === 0 && <p className="sub">Save your machines here so you do not retype them when you start a repair.</p>}
-        {eq.map(x => (
-          <div className="unit row" key={x.id}>
-            <span>{eqName(x)} {x.part_number && <span className="mono">{x.part_number}</span>}</span>
-            <button className="btn small ghost" type="button" onClick={() => delEq(x.id)}>Remove</button>
-          </div>
-        ))}
-        <form className="inline" style={{ marginTop: 12 }} onSubmit={addEq}>
-          <input name="label" placeholder="Unit name or number" aria-label="Unit name or number" />
-          <EquipmentPicker value={neq} onChange={setNeq} />
-          <input name="part" placeholder="Alternator part number" aria-label="Alternator part number" />
-          <Submit busy={act.busy} className="btn small">Add</Submit>
+    )
+  }
+  return (
+    <section className="card narrow">
+      <h2>Start a repair</h2>
+      <form onSubmit={submit}>
+        {eq.length > 0 && (
+          <label>Saved equipment
+            <select onChange={pick} defaultValue="">
+              <option value="">Choose a saved machine (optional)</option>
+              {eq.map((x, i) => <option key={x.id} value={i}>{eqName(x)}</option>)}
+            </select>
+          </label>
+        )}
+        <EquipmentPicker value={form.eq} onChange={q => setForm(f => ({ ...f, eq: q }))} />
+        <label>Part number from the alternator label<input value={form.part} onChange={e => setForm(f => ({ ...f, part: e.target.value }))} maxLength={100} /></label>
+        <label>What is it doing?<textarea value={form.symptoms} onChange={e => setForm(f => ({ ...f, symptoms: e.target.value }))} maxLength={1000} placeholder="Dead battery, dim lights, noise, warning light..." required /></label>
+        <p className="sub">One request per alternator. You can send another after this one.</p>
+        <Submit busy={act.busy}>Send repair request</Submit>
+      </form>
+      <Note msg={act.msg} />
+    </section>
+  )
+}
+
+function Equipment({ eq, call, reload }) {
+  const [neq, setNeq] = useState(emptyEquipment)
+  const act = useAction()
+  const add = e => {
+    e.preventDefault()
+    const form = e.target, f = new FormData(form)
+    act.run(async () => {
+      await call('account_equipment_add', {
+        p_unit_label: val(f, 'label') || null, p_make: (neq.brand === OTHER ? neq.brandOther : neq.brand) || null,
+        p_model: (neq.model === OTHER ? neq.modelOther : neq.model) || null, p_year: neq.year ? Number(neq.year) : null, p_part_number: val(f, 'part') || null
+      })
+      form.reset(); setNeq(emptyEquipment); await reload()
+    })
+  }
+  const del = id => act.run(async () => { await call('account_equipment_delete', { p_id: id }); await reload() })
+  return (
+    <section className="card">
+      <h2>My equipment</h2>
+      {eq.length === 0 && <p className="sub">Save your machines here so you do not retype them when you start a repair.</p>}
+      {eq.map(x => (
+        <div className="unit row" key={x.id}>
+          <span>{eqName(x)} {x.part_number && <span className="mono">{x.part_number}</span>}</span>
+          <button className="btn small ghost" type="button" onClick={() => del(x.id)}>Remove</button>
+        </div>
+      ))}
+      <form style={{ marginTop: 12 }} onSubmit={add}>
+        <label>Unit name or number (optional)<input name="label" maxLength={100} placeholder="e.g. Red tractor, Truck 3" /></label>
+        <EquipmentPicker value={neq} onChange={setNeq} />
+        <label>Alternator part number (optional)<input name="part" maxLength={100} /></label>
+        <Submit busy={act.busy}>Add to my equipment</Submit>
+      </form>
+      <Note msg={act.msg} />
+    </section>
+  )
+}
+
+function Details({ profile, call, reload }) {
+  const { save, creds } = useAccount()
+  const [biz, setBiz] = useState(!!profile.business_name)
+  const act = useAction()
+  const pinAct = useAction()
+  const submit = e => {
+    e.preventDefault()
+    const f = new FormData(e.target)
+    act.run(async () => {
+      const ok = await call('account_update', {
+        p_name: val(f, 'name'), p_phone: val(f, 'phone') || null, p_email: val(f, 'email') || null,
+        p_business_name: biz ? val(f, 'business') || null : null, p_business_type: biz ? val(f, 'btype') || null : null, p_wants_fleet: biz && f.get('fleet') === 'on'
+      })
+      if (!ok) return act.setMsg({ kind: 'err', text: 'Your sign-in no longer matches. Please sign in again.' })
+      await reload(); act.ok('Saved.')
+    })
+  }
+  const changePin = e => {
+    e.preventDefault()
+    const form = e.target, f = new FormData(form)
+    pinAct.run(async () => {
+      const np = val(f, 'newpin')
+      if (!/^\d{4,8}$/.test(np)) return pinAct.setMsg({ kind: 'err', text: 'The new PIN must be 4 to 8 digits.' })
+      const ok = await call('account_change_pin', { p_new_pin: np })
+      if (!ok) return pinAct.setMsg({ kind: 'err', text: 'Could not change the PIN.' })
+      const wasKept = !!localStorage.getItem('calialt_account')
+      save(creds.cid, np, wasKept)
+      form.reset(); pinAct.ok('PIN changed. Write the new one down.')
+    })
+  }
+  return (
+    <>
+      <section className="card narrow">
+        <h2>My details</h2>
+        <form onSubmit={submit}>
+          <label>Name<input name="name" defaultValue={profile.name || ''} required maxLength={200} /></label>
+          <label>Phone<input name="phone" type="tel" defaultValue={profile.phone || ''} maxLength={30} /></label>
+          <label>Email<input name="email" type="email" defaultValue={profile.email || ''} maxLength={200} /></label>
+          <label className="check"><input type="checkbox" checked={biz} onChange={e => setBiz(e.target.checked)} /> This is for a farm or business</label>
+          {biz && (
+            <>
+              <label>Farm or business name<input name="business" defaultValue={profile.business_name || ''} required maxLength={200} /></label>
+              <label>Type
+                <select name="btype" defaultValue={profile.business_type || 'farm'}>
+                  {BUSINESS_TYPES.map(t => <option key={t} value={t}>{t[0].toUpperCase() + t.slice(1)}</option>)}
+                </select>
+              </label>
+              {profile.fleet_status === 'none' && <label className="check"><input type="checkbox" name="fleet" /> We have several machines and want to ask about account terms</label>}
+            </>
+          )}
+          <Submit busy={act.busy}>Save</Submit>
         </form>
         <Note msg={act.msg} />
+      </section>
+      <section className="card narrow">
+        <h2>Change my PIN</h2>
+        <form onSubmit={changePin}>
+          <label>New PIN (4 to 8 digits)<input name="newpin" type="password" inputMode="numeric" autoComplete="new-password" required /></label>
+          <Submit busy={pinAct.busy}>Change PIN</Submit>
+        </form>
+        <Note msg={pinAct.msg} />
       </section>
     </>
   )

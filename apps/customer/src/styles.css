@@ -84,3 +84,5 @@ details p{margin:10px 0 0;color:var(--mut)}
 .prose h3{margin-top:24px}
 footer .row{align-items:flex-start}
 .inline select{flex:1 1 220px;margin:0}
+label.check{display:flex;align-items:center;font-weight:400}
+.linklike{font:inherit;background:none;border:0;padding:0;color:var(--amber-d,#8a5a00);text-decoration:underline;cursor:pointer}

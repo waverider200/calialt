@@ -1,9 +1,9 @@
 import { NavLink, Link } from 'react-router-dom'
-import { EMAIL_ACCOUNTS, SITE } from '../content.js'
-import { useAuth } from '../auth.jsx'
+import { SITE } from '../content.js'
+import { useAccount } from '../account.jsx'
 
 export default function Layout({ children }) {
-  const { session } = useAuth()
+  const { signedIn } = useAccount()
   const link = (to, text) => <NavLink to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>{text}</NavLink>
   return (
     <>
@@ -12,10 +12,9 @@ export default function Layout({ children }) {
           <Link className="brand" to="/">CALIALT</Link>
           <nav aria-label="Main">
             {link('/', 'Home')}
-            {link('/repair', 'Start a repair')}
-            {link('/status', 'Check status')}
             <Link to="/#faq">Questions</Link>
-            {(EMAIL_ACCOUNTS || session) && (session ? link('/account', 'My account') : link('/signin', 'Sign in'))}
+            {signedIn ? link('/account', 'My account') : link('/signin', 'Sign in')}
+            {!signedIn && link('/signup', 'Create account')}
           </nav>
         </div>
       </header>

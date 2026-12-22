@@ -16,7 +16,7 @@ export default function Terms() {
       <p>When your repair is done, or you tell us you do not want it repaired, we contact you and the clock starts. You have {POLICY.unclaimedDays} days from that contact to pick it up. After {POLICY.unclaimedDays} days a storage fee is added, and the amount is shown on your quote. We keep trying to reach you. If the unit is still not collected after we have given you written notice, we may treat it as abandoned and sell it or salvage it for parts to cover what is owed.</p>
       <h3>Contact</h3>
       <p>{[SITE.phone, SITE.email].filter(Boolean).join(' · ') || 'Contact details are on the home page.'}</p>
-      <p><Link className="btn" to="/repair">Start a repair</Link></p>
+      <p><Link className="btn" to="/account?tab=new">Start a repair</Link></p>
     </section>
   )
 }

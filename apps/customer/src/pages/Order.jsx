@@ -1,54 +1,45 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { sb } from '../../../../shared/supabase.js'
-import { byTime } from '../../../../shared/format.js'
 import { RepairTag } from '../../../../shared/ui.jsx'
-import { useAuth } from '../auth.jsx'
+import { useAccount } from '../account.jsx'
 import { SITE } from '../content.js'
 import OrderCard from '../components/OrderCard.jsx'
 
 export default function Order() {
   const { code } = useParams()
   document.title = `${code} | Calialt`
-  const { session, ready } = useAuth()
+  const { creds, signedIn, signOut } = useAccount()
+  const here = useLocation().pathname
   const [o, setO] = useState(undefined)
 
   const load = useCallback(async () => {
-    const { data } = await sb.from('orders')
-      .select('id,order_code,status,quote_amount,updated_at,units(*),status_history(*),messages(*)')
-      .eq('order_code', code).maybeSingle()
+    const { data, error } = await sb.rpc('guest_order_lookup', { p_order_code: code, p_pin: creds.pin })
+    if (error) throw error
     setO(data)
-  }, [code])
-  useEffect(() => { if (session) load() }, [session, load])
+  }, [code, creds])
+  useEffect(() => { if (signedIn) load().catch(() => setO(null)) }, [signedIn, load])
 
-  if (!ready) return null
-  if (!session) return <Navigate to="/signin" replace />
+  if (!signedIn) return <Navigate to="/signin" state={{ next: here }} replace />
   if (o === undefined) return <p className="sub">Loading...</p>
-  if (!o) return <><p><Link to="/account">&larr; My account</Link></p><p className="note err">Order not found.</p></>
-
-  const d = {
-    ...o,
-    units: [...(o.units || [])].sort((a, b) => a.unit_no - b.unit_no),
-    history: [...(o.status_history || [])].sort(byTime()).map(h => ({ status: h.status, note: h.note, at: h.created_at })),
-    messages: [...(o.messages || [])].sort(byTime()).map(m => ({ sender: m.sender, body: m.body, at: m.created_at }))
+  if (!o) {
+    return (
+      <>
+        <p><Link to="/account">&larr; My account</Link></p>
+        <p className="note err">We could not open {code}. It may belong to a different customer ID. <button className="btn small ghost" onClick={signOut}>Sign out</button> and sign in with the ID on your tag.</p>
+      </>
+    )
+  }
+  const rpc = async (fn, args) => {
+    const { error } = await sb.rpc(fn, { p_order_code: code, p_pin: creds.pin, ...args })
+    if (error) throw error
+    await load()
   }
   return (
     <>
       <p className="noprint"><Link to="/account">&larr; My account</Link></p>
-      <OrderCard
-        order={d}
-        onApprove={async ok => {
-          const { error } = await sb.rpc('respond_to_my_quote', { p_order_code: code, p_approve: ok })
-          if (error) throw error
-          await load()
-        }}
-        onSend={async body => {
-          const { error } = await sb.from('messages').insert({ order_id: o.id, sender: 'customer', body })
-          if (error) throw error
-          await load()
-        }}
-      />
-      <RepairTag shopName={SITE.name.toUpperCase()} code={code} url={`${location.origin}/status/${encodeURIComponent(code)}`} />
+      <OrderCard order={o} onApprove={ok => rpc('guest_respond_quote', { p_approve: ok })} onSend={body => rpc('guest_send_message', { p_body: body })} />
+      <RepairTag shopName={SITE.name.toUpperCase()} code={code} cid={creds.cid} url={`${location.origin}/status/${encodeURIComponent(code)}`} />
     </>
   )
 }

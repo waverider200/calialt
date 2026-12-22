@@ -1,34 +1,12 @@
-# Test Calialt with a fake customer
+# Testing with a fake customer
 
-You need the two site folders online first (see "Put the sites online" in README.md, or use the
-ready-made zips: drag each unzipped folder onto https://app.netlify.com/drop).
+Accounts are a customer ID (like C-00001) plus a PIN. No email or password.
 
-## A. Customer side (no account, fastest)
-1. Open the customer site > **Get a customer ID**. Type any fake phone number > Create.
-2. Write down the customer ID and PIN (the PIN is shown once).
-3. **Start a repair**: the ID and PIN are already filled in. Enter a machine and a problem > Send.
-4. You get an order ID and a printable tag (QR code). The order is "Request received".
-5. **Check status** shows it with the order ID and PIN. The "I have a customer ID" tab lists all repairs.
-
-## B. Back office
-1. Open the admin site and sign in with your staff email and password.
-2. **Orders**: your fake order is there. Click it.
-3. Set the status to *Dropped off*, then *Quote sent*, put a quote amount in, press **Save**.
-4. Back on the customer site, check status: the quote and an **Approve repair** button appear. Approve it.
-5. In admin, add a part cost, send a chat reply, move the status along to *Ready for pickup*, then *Picked up*.
-6. **Warranties** now lists the unit with 30 days left.
-7. **Dashboard** fills in: open orders, margin, revenue once you press **Mark paid**.
-8. Try the "beyond repair" path: make a second repair, set it to *Beyond repair*, then *Left for parts*.
-9. **New order** creates a walk-in with no phone or email and prints a tag with a PIN.
-
-## C. Account sign-up (optional)
-Supabase asks new users to confirm their email by default, and the free email sender is very limited.
-To test quickly: Supabase > Authentication > Providers > Email > turn off **Confirm email**.
-Turn it back on before real customers sign up.
-
-## Before real customers
-- Replace the test staff email with one you own.
-- Fill in phone, email, address and hours in `apps/customer/src/content.js`.
-- Set the storage fee in admin Settings.
-- In Supabase > Authentication > URL Configuration, set Site URL to the customer site and add both site addresses with `/**`.
-- Delete the fake orders and customers you made while testing.
+1. Open the customer site and press **Create an account**. Enter a fake name and phone. Write down the ID and PIN shown (the PIN is shown once).
+2. In **My account**, open **My equipment** and add a machine using the brand and model lists. Try "Other / not listed" too.
+3. Open **Start a repair**, pick the saved machine, describe a problem and send. You get an order ID and a printable tag.
+4. Open the back office, sign in with the staff login. The new order shows in **Orders**. Change its status, send a quote, write a chat message.
+5. Back on the customer site, open the repair: status, quote buttons and your message show up. Reply in the chat.
+6. Sign out, then sign in again from the home page with the ID and PIN. Try a wrong PIN: five wrong tries lock that ID for 15 minutes.
+7. At the back office, **New order** can make a walk-in account (leave the customer ID empty). The PIN shown there is the customer's sign-in PIN. **Customers** has a PIN reset for lost PINs.
+8. When done, delete the test customers and orders in the back office or the Supabase table editor.
