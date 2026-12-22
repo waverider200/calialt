@@ -13,7 +13,7 @@ export default function Terms() {
       <h3>Warranty</h3>
       <p>Every repair is covered for {POLICY.warrantyDays} days from the day you pick it up. It covers the repair work we did and the parts we replaced. It does not cover a failure caused by something else on the machine, such as a bad battery, a worn belt or damaged wiring. If a covered part fails in that time, bring it back and we fix it.</p>
       <h3>Picking up your unit</h3>
-      <p>When your repair is done, or you tell us you do not want it repaired, we contact you and the clock starts. You have {POLICY.unclaimedDays} days from that contact to pick it up. After {POLICY.unclaimedDays} days a storage fee is added, and the amount is shown on your quote. We keep trying to reach you. If the unit is still not collected after we have given you written notice, we may treat it as abandoned and sell it or salvage it for parts to cover what is owed.</p>
+      <p>When your repair is done, or you tell us you do not want it repaired, we contact you and the clock starts. You have {POLICY.unclaimedDays} days from that contact to pick it up. After {POLICY.unclaimedDays} days a one-time storage fee of ${"$"}{POLICY.storageFee} is added. We keep trying to reach you. If the unit is still not collected after we have given you written notice, we may treat it as abandoned and sell it or salvage it for parts to cover what is owed.</p>
       <h3>Contact</h3>
       <p>{[SITE.phone, SITE.email].filter(Boolean).join(' · ') || 'Contact details are on the home page.'}</p>
       <p><Link className="btn" to="/account?tab=new">Start a repair</Link></p>
