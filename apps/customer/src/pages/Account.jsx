@@ -6,7 +6,7 @@ import EquipmentPicker from '../../../../shared/EquipmentPicker.jsx'
 import { OTHER, emptyEquipment, equipmentLabel, fromSaved } from '../../../../shared/equipment.js'
 import { CopyButton, DataTable, Note, RepairTag, Submit, useAction } from '../../../../shared/ui.jsx'
 import { useAccount } from '../account.jsx'
-import { BUSINESS_TYPES, SITE, STATUS } from '../content.js'
+import { BUSINESS_TYPES, SITE, STATUS, TAG_WARNING, tagUrl } from '../content.js'
 
 const eqName = x => [x.unit_label, x.make, x.model, x.year].filter(Boolean).join(' ')
 const TABS = [['repairs', 'My repairs'], ['new', 'Start a repair'], ['equipment', 'My equipment'], ['profile', 'My details']]
@@ -112,11 +112,12 @@ function NewRepair({ eq, creds, onDone }) {
         <div><span className="big">{done}</span><CopyButton text={done} /></div>
         <h3>Next steps</h3>
         <ol>
-          <li>Remove the alternator from your machine and print the tag below to attach to it.</li>
+          <li>Remove the alternator from your machine. Print the tag below and attach it to the alternator.</li>
           <li>Bring it to the drop location{SITE.address && `: ${SITE.address}`}{SITE.hours && ` (${SITE.hours})`}. We will confirm here when it arrives.</li>
           <li>We bench test it and send you a quote here. Nothing is repaired until you approve.</li>
         </ol>
-        <RepairTag shopName={SITE.name.toUpperCase()} code={done} cid={creds.cid} url={`${location.origin}${import.meta.env.BASE_URL}status/${encodeURIComponent(done)}`} />
+        <p className="note warn"><strong>{TAG_WARNING}</strong></p>
+        <RepairTag shopName={SITE.name.toUpperCase()} code={done} cid={creds.cid} url={tagUrl(done)} />
         <p className="noprint">
           <Link className="btn" to={`/order/${encodeURIComponent(done)}`}>Open this repair</Link>{' '}
           <button className="btn ghost" onClick={() => { setDone(null); setForm({ eq: emptyEquipment, part: '', symptoms: '' }) }}>Request another repair</button>

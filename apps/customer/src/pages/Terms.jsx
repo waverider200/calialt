@@ -7,6 +7,7 @@ export default function Terms() {
     <section className="card prose">
       <h1>How repairs, warranty and pickup work</h1>
       <h3>Quotes</h3>
+      <p><strong>Your repair tag.</strong> Print the tag after you request a repair and attach it to the alternator before you drop it off. A unit that arrives without its tag cannot be processed.</p>
       <p>We open the alternator, find the problem and send you a quote. Nothing is repaired until you approve it online.</p>
       <h3>If it is beyond repair</h3>
       <p>{NO_CHARGE.lead} You can leave it with us so we can try to salvage parts, or pick it up. You owe nothing for the teardown or the diagnosis.</p>

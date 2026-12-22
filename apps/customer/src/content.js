@@ -12,6 +12,12 @@ export const SITE = {
 // Policy numbers. They appear in the questions below. Change them here (and in admin Settings).
 export const POLICY = { warrantyDays: 30, unclaimedDays: 20, storageFee: 15 }
 
+// Where the tag's QR code points: the back office, which opens the repair when staff scan it.
+// On GitHub Pages the back office sits at /admin/ next to this site. Set VITE_ADMIN_SITE_URL if it lives somewhere else.
+const ADMIN_URL = import.meta.env.VITE_ADMIN_SITE_URL || new URL(import.meta.env.BASE_URL + 'admin/', location.origin).href
+export const tagUrl = code => `${ADMIN_URL}${ADMIN_URL.includes('?') ? '&' : '?'}order=${encodeURIComponent(code)}`
+export const TAG_WARNING = 'Attach this tag to the alternator before you drop it off. A unit that arrives without its tag cannot be processed.'
+
 export const HERO = {
   eyebrow: 'FARM EQUIPMENT ALTERNATOR REPAIR',
   title: 'Farm equipment down?',
@@ -30,7 +36,7 @@ export const HOW = {
   lead: 'You take the alternator off and bring it to us. We never come to your farm. You see every step online.',
   steps: [
     { title: 'Request a repair', text: 'Sign in or create an account, tell us the machine and what it is doing, then print your repair tag.' },
-    { title: 'Pull it and bring it in', text: 'You remove the alternator from your machine and bring it to our drop location with the tag attached. We confirm when it arrives.' },
+    { title: 'Pull it and bring it in', text: 'You remove the alternator from your machine and bring it to our drop location with the printed tag attached. A unit without its tag cannot be processed. We confirm when it arrives.' },
     { title: 'We open it and quote', text: 'We take it apart, find the problem, and send you a quote. Nothing is repaired until you approve it.' },
     { title: 'Pick it up', text: 'Collect it with your order ID, then put it back on your machine. You see the test result online.' }
   ]

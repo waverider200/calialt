@@ -98,7 +98,7 @@ export function RepairTag({ shopName = 'CALIALT', code, pin, cid, url }) {
         {cid && <div>Customer ID: <span className="mono">{cid}</span></div>}
         {pin && <div>PIN: <span className="mono">{pin}</span></div>}
         {qr && <img src={qr} width="110" height="110" alt="QR code for this order" style={{ display: 'block', marginTop: 8 }} />}
-        <div className="sub">Scan to check status. Attach this tag to your unit.</div>
+        <div className="tagwarn"><strong>Must be attached to the alternator.</strong> Units delivered without this tag cannot be processed.</div>
       </div>
       <p className="noprint">
         <button type="button" className="btn ghost" onClick={() => window.print()}>Print tag</button>

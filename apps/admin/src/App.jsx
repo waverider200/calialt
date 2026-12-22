@@ -9,6 +9,9 @@ import Warranties from './pages/Warranties.jsx'
 import Settings from './pages/Settings.jsx'
 import SystemCheck from './pages/SystemCheck.jsx'
 
+// A repair tag's QR code opens <back office>/?order=CODE. Remember it through sign-in, then open that repair.
+const scannedOrder = new URLSearchParams(location.search).get('order')
+
 const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['warranties', 'Warranties'], ['settings', 'Settings'], ['check', 'System check']]
 
 export default function App() {
@@ -26,6 +29,10 @@ export default function App() {
     }
     setProblem('')
     setState('in')
+    if (scannedOrder) {
+      setTab({ name: 'orders', arg: scannedOrder.toUpperCase() })
+      history.replaceState(null, '', location.pathname)
+    }
   }, [])
 
   useEffect(() => {

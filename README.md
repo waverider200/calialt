@@ -53,3 +53,6 @@ The workflow in `.github/workflows/pages.yml` builds both sites and publishes th
 - Back office: `https://<owner>.github.io/<repo>/admin/`
 
 One time setup: in the repo, go to Settings, Pages, and set Source to **GitHub Actions**. GitHub Pages on a free account needs a public repo (private repos need a paid plan). Nothing secret is in the code: the Supabase key in `shared/config.js` is the public one, and the data is protected inside Supabase.
+
+## Repair tags and scanning
+The QR code on a repair tag opens `<back office address>?order=<order ID>`. Scan it with a phone camera: after you sign in to the back office (your phone remembers the sign-in), that repair opens with the customer, unit, parts, history and messages. The address defaults to the `/admin/` folder next to the customer site (GitHub Pages). If the back office lives elsewhere, set `VITE_ADMIN_SITE_URL` when building the customer site.

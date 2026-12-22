@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import { sb } from '../../../../shared/supabase.js'
 import { RepairTag } from '../../../../shared/ui.jsx'
 import { useAccount } from '../account.jsx'
-import { SITE } from '../content.js'
+import { SITE, tagUrl } from '../content.js'
 import OrderCard from '../components/OrderCard.jsx'
 
 export default function Order() {
@@ -39,7 +39,7 @@ export default function Order() {
     <>
       <p className="noprint"><Link to="/account">&larr; My account</Link></p>
       <OrderCard order={o} onApprove={ok => rpc('guest_respond_quote', { p_approve: ok })} onSend={body => rpc('guest_send_message', { p_body: body })} />
-      <RepairTag shopName={SITE.name.toUpperCase()} code={code} cid={creds.cid} url={`${location.origin}${import.meta.env.BASE_URL}status/${encodeURIComponent(code)}`} />
+      <RepairTag shopName={SITE.name.toUpperCase()} code={code} cid={creds.cid} url={tagUrl(code)} />
     </>
   )
 }
