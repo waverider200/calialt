@@ -113,8 +113,9 @@ function NewRepair({ eq, creds, onDone }) {
         <h3>Next steps</h3>
         <ol>
           <li>Remove the alternator from your machine. Print the tag below and attach it to the alternator.</li>
-          <li>Bring it to the drop location{SITE.address && `: ${SITE.address}`}{SITE.hours && ` (${SITE.hours})`}. We will confirm here when it arrives.</li>
-          <li>We bench test it and send you a quote here. Nothing is repaired until you approve.</li>
+          <li>Book a 25-minute drop-off window with us. Drop-off is by appointment only, as an anti-theft measure.{SITE.phone && ` Call ${SITE.phone}.`}</li>
+          <li>During your window{SITE.address && `, at ${SITE.address}`}, put the alternator with its tag attached in the drop trailer. We may not meet you. We will confirm here when it arrives.</li>
+          <li>We open it, find the problem and send you a quote here. Nothing is repaired until you approve.</li>
         </ol>
         <p className="note warn"><strong>{TAG_WARNING}</strong></p>
         <RepairTag shopName={SITE.name.toUpperCase()} code={done} cid={creds.cid} url={tagUrl(done)} />

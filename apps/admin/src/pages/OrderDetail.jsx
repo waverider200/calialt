@@ -7,6 +7,7 @@ import { CUSTOMER_SITE_URL, STATUSES } from '../config.js'
 export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) {
   const [o, setO] = useState(undefined)
   const [showTag, setShowTag] = useState(false)
+  const [confirmFinish, setConfirmFinish] = useState(false)
   const act = useAction()
 
   const load = useCallback(async () => {
@@ -55,6 +56,20 @@ export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) 
       <p className="sub">{[b.buyer_code, b.name, b.business_name, b.phone, b.email].filter(Boolean).join(' · ')}{b.no_digital_contact && ' · NO DIGITAL CONTACT'}</p>
       {showTag && <RepairTag code={o.order_code} cid={b.buyer_code} url={`${location.origin}${import.meta.env.BASE_URL}?order=${encodeURIComponent(o.order_code)}`} />}
       <Note msg={act.msg} />
+
+      {['approved', 'in_repair', 'bench_tested'].includes(o.status) && (
+        <div className="card" style={{ borderColor: '#1d6b34', borderWidth: 2 }}>
+          {confirmFinish ? (
+            <>
+              <p><strong>Are you sure?</strong> This marks {o.order_code} as finished and ready for pickup. The customer will see it.</p>
+              <button className="btn" disabled={act.busy} onClick={() => { setConfirmFinish(false); patch({ status: 'ready_for_pickup' }) }}>Yes, repair finished</button>{' '}
+              <button className="btn ghost" onClick={() => setConfirmFinish(false)}>Cancel</button>
+            </>
+          ) : (
+            <button className="btn" onClick={() => setConfirmFinish(true)}>Repair finished</button>
+          )}
+        </div>
+      )}
 
       <form onSubmit={saveOrder}>
         <div className="inline">
@@ -132,7 +147,7 @@ function UnitForm({ u, change }) {
         <label>Warranty ends<input name="warranty_ends_on" type="date" defaultValue={u.warranty_ends_on || ''} /></label>
       </div>
       <label>Symptoms<input name="symptoms" defaultValue={u.symptoms || ''} /></label>
-      <label>Test result (customer sees this)<input name="test_result" defaultValue={u.test_result || ''} /></label>
+      <label>Repair notes (customer sees this)<input name="test_result" defaultValue={u.test_result || ''} /></label>
       <button className="btn small">Save unit {u.unit_no}</button>
     </form>
   )

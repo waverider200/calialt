@@ -43,6 +43,7 @@ jobs:
           cp -r apps/customer/dist/. _site/
           mkdir -p _site/admin
           cp -r apps/admin/dist/. _site/admin/
+          cp -r forums _site/forums
           node scripts/spa-fallback.mjs _site _site/admin
           rm -f _site/_redirects _site/admin/_redirects
       - uses: actions/upload-pages-artifact@v3

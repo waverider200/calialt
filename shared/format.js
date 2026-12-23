@@ -1,4 +1,5 @@
-export const label = s => String(s ?? '').replace(/_/g, ' ')
+const NAMES = { bench_tested: 'repaired' } // the shop has no bench tester
+export const label = s => NAMES[s] ?? String(s ?? '').replace(/_/g, ' ')
 export const fmt = d => (d ? new Date(d).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '')
 export const money = n => (n == null ? '' : '$' + Number(n).toFixed(2))
 export const yes = v => (v ? 'Yes' : '')

@@ -16,17 +16,20 @@ export const POLICY = { warrantyDays: 30, unclaimedDays: 20, storageFee: 15 }
 // On GitHub Pages the back office sits at /admin/ next to this site. Set VITE_ADMIN_SITE_URL if it lives somewhere else.
 const ADMIN_URL = import.meta.env.VITE_ADMIN_SITE_URL || new URL(import.meta.env.BASE_URL + 'admin/', location.origin).href
 export const tagUrl = code => `${ADMIN_URL}${ADMIN_URL.includes('?') ? '&' : '?'}order=${encodeURIComponent(code)}`
-export const TAG_WARNING = 'Attach this tag to the alternator before you drop it off. A unit that arrives without its tag cannot be processed.'
+export const TAG_WARNING = 'Attach this tag to the alternator before you drop it off. We may not meet you at drop-off, so the tag is how we know whose it is. A unit that arrives without its tag cannot be processed.'
+
+export const APPOINTMENT = 'Drop-off is by appointment only, as an anti-theft measure. You book a 25-minute window. During your window, put the alternator, with its printed tag attached, in the drop trailer. We may not be there to meet you.'
+export const NO_BENCH = 'We do not bench test repaired alternators, because we do not have a bench tester.'
 
 export const HERO = {
   eyebrow: 'FARM EQUIPMENT ALTERNATOR REPAIR',
   title: 'Farm equipment down?',
   titleAccent: 'Pull the alternator, we repair it.',
-  text: 'Tractors, combines, farm trucks and other farm equipment. Take the alternator off your machine, bring it to our drop location, approve the quote, and follow your repair online.'
+  text: 'Tractors, combines, farm trucks and other farm equipment. Take the alternator off your machine, book a drop-off appointment, approve the quote, and follow your repair online.'
 }
 
 export const SERVICES = [
-  { icon: 'alt', title: 'Alternator repair', text: 'Alternators from tractors, combines and farm trucks, repaired and tested before they go back to you.' },
+  { icon: 'alt', title: 'Alternator repair', text: 'Alternators from tractors, combines and farm trucks, repaired and returned to you. We do not bench test.' },
   { icon: 'bolt', title: 'Regulators and rectifiers', text: 'Voltage regulator and rectifier problems, diagnosed and repaired where it makes sense.' },
   { icon: 'chip', title: 'Alternator electronics', text: 'Diagnosis and repair of the electronics inside the alternator. Not sure what failed? Describe the symptoms and we will find out.' },
   { icon: 'people', title: 'One customer ID', text: 'Use the same customer ID and PIN for every repair, so you can see all your repairs in one place.' }
@@ -36,9 +39,9 @@ export const HOW = {
   lead: 'You take the alternator off and bring it to us. We never come to your farm. You see every step online.',
   steps: [
     { title: 'Request a repair', text: 'Sign in or create an account, tell us the machine and what it is doing, then print your repair tag.' },
-    { title: 'Pull it and bring it in', text: 'You remove the alternator from your machine and bring it to our drop location with the printed tag attached. A unit without its tag cannot be processed. We confirm when it arrives.' },
+    { title: 'Book a time and bring it in', text: 'Drop-off is by appointment only, as an anti-theft measure. Contact us to book a 25-minute drop-off window. You remove the alternator from your machine and, during your window, put it in the drop trailer with the printed tag attached. We may not be there to meet you. A unit without its tag cannot be processed. We confirm here when it arrives.' },
     { title: 'We open it and quote', text: 'We take it apart, find the problem, and send you a quote. Nothing is repaired until you approve it.' },
-    { title: 'Pick it up', text: 'Collect it with your order ID, then put it back on your machine. You see the test result online.' }
+    { title: 'Pick it up', text: 'Collect it with your order ID, then put it back on your machine. We do not bench test repaired alternators, because we do not have a bench tester.' }
   ]
 }
 
@@ -63,6 +66,8 @@ export const BEFORE = {
 }
 
 export const FAQ = [
+  { q: 'Do I need an appointment to drop it off?', a: 'Yes. Drop-off is by appointment only, as an anti-theft measure. You book a 25-minute window. We put out a drop trailer for that window, and you place the alternator, with its printed tag attached, in the trailer. We may not meet you in person.' },
+  { q: 'Do you bench test the alternator after repair?', a: 'No. We do not have a bench tester, so we do not bench test repaired alternators. The repair work we do and the parts we replace are covered by the warranty below.' },
   { q: 'Do you come to my farm or take it off my machine?', a: 'No. You remove the alternator yourself and bring it to our drop location. We never come to your farm.' },
   { q: 'What if it cannot be repaired, or it blew up inside?', a: 'You are not charged for the teardown or the diagnosis. You then decide: leave it with us so we can try to salvage parts, or pick it up.' },
   { q: 'Do I have to pay before you start?', a: 'You approve a quote first. Nothing is repaired until you approve it online.' },
@@ -74,7 +79,7 @@ export const FAQ = [
 export const STATUS = {
   requested: 'Request received', dropped_off: 'Dropped off', checked_in: 'Checked in', diagnosing: 'Being diagnosed',
   quote_sent: 'Quote ready for your approval', approved: 'Approved, repair queued', in_repair: 'Being repaired',
-  bench_tested: 'Repaired and tested', ready_for_pickup: 'Ready for pickup', picked_up: 'Picked up',
+  bench_tested: 'Repaired', ready_for_pickup: 'Ready for pickup', picked_up: 'Picked up',
   declined: 'Quote declined', beyond_repair: 'Beyond repair, waiting for your decision', left_for_parts: 'Left with us for parts',
   unclaimed: 'Unclaimed', canceled: 'Canceled'
 }

@@ -34,7 +34,7 @@ export default function OrderCard({ order: d, onApprove, onSend }) {
         <div className="unit" key={i}>
           <strong>{u.equipment || 'Unit'}</strong> {u.part_number && <span className="mono">{u.part_number}</span>}
           <br />{u.symptoms}
-          {u.test_result && <><br /><em>Test result:</em> {u.test_result}</>}
+          {u.test_result && <><br /><em>Repair notes:</em> {u.test_result}</>}
           {u.warranty_ends_on && <><br /><em>Warranty until</em> {u.warranty_ends_on}</>}
         </div>
       ))}
