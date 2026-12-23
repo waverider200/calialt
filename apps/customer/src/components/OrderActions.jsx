@@ -52,7 +52,7 @@ function Times({ code, pin, kind, onBooked }) {
       )}
       {(!mine || changing) && (
         open.length === 0
-          ? <p className="sub">No {word} times are open in the next 4 days. Check back soon, or message us below.</p>
+          ? <p className="sub">No {word} times are open from today through the next 4 days. Check back soon, or message us below.</p>
           : Object.entries(days).map(([day, list]) => (
               <div className="day" key={day}>
                 <span className="dayname">{day}</span>
@@ -104,7 +104,7 @@ export default function OrderActions({ order: d, pin, reload }) {
           </li>
           <li>
             <strong>Pick a drop-off time</strong>
-            <span className="sub">By appointment only, as an anti-theft measure. Times shown are the next 4 days.</span>
+            <span className="sub">By appointment only, as an anti-theft measure. Times are open from today through the next 4 days.</span>
             <Times code={code} pin={pin} kind="dropoff" onBooked={() => { setBooked(true); reload() }} />
           </li>
           <li className={booked ? '' : 'off'}>
