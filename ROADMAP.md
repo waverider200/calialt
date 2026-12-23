@@ -12,3 +12,6 @@ Email sign-up and sign-in are hidden (`EMAIL_ACCOUNTS = false` in `apps/customer
 
 ## Accounts (current design)
 One account type: customer ID + PIN, no email or password. Customers create it on the site, or staff create it at the counter. Lost PINs are reset by staff in the back office. Later idea: text or email a reset code once email/SMS sending is set up.
+
+## Beyond-repair choice buttons (planned, owner request 2026-12-23)
+Customer gets two buttons when a unit is marked beyond repair (pick up / leave with Calialt); owner is notified of the choice; pickup asks for a date and time. Details and the owner's draft Info Board wording: docs/info-drafts/beyond-repair.md. The Info Board page /info/beyond-repair/ should not describe the buttons until they exist.
