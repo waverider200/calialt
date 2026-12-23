@@ -25,3 +25,25 @@ table{font-size:14px}th,td{padding:7px 9px}th{font-size:12px}
 .tile{background:var(--dark);color:#F4F2EC;border-radius:6px;padding:12px 14px;font-size:13px}
 .tile b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:36px;color:var(--amber);line-height:1}
 .photos{display:flex;flex-wrap:wrap;gap:8px}.photos img{height:90px;border:1px solid var(--line);border-radius:4px}
+
+.topline{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.topline h1{margin:0}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+.lane{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.lane.has{border-left:6px solid var(--amber)}
+.lane h2{font-size:22px;margin:0 0 2px}
+.lane .count{background:var(--dark);color:var(--amber);border-radius:999px;font-size:14px;padding:0 9px;margin-left:6px;vertical-align:middle}
+.lane.appt{margin-bottom:16px;border-left:6px solid #1d6b34}
+.lrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;width:100%;text-align:left;font:inherit;background:#F4F2EC;border:1px solid var(--line);border-radius:4px;padding:9px 11px;margin:6px 0 0;cursor:pointer}
+.lrow:hover{border-color:var(--ink)}
+.numbers{margin-top:8px}.numbers summary{cursor:pointer;font-weight:600;padding:8px 0}
+details.more{position:relative;display:inline-block}
+details.more summary{list-style:none;cursor:pointer;color:#F4F2EC;padding:6px 0;font-weight:500}
+details.more summary.on,details.more summary:hover{color:var(--amber)}
+details.more summary::-webkit-details-marker{display:none}
+details.more .menu{position:absolute;right:0;top:100%;background:var(--dark);border:1px solid #444;border-radius:6px;padding:6px;z-index:5;display:grid;min-width:160px}
+details.more .menu button{text-align:left;padding:8px 10px}
+.nextstep{border:2px solid var(--amber);background:#FFFBEA;border-radius:6px;padding:14px 16px;margin:14px 0}
+.nextstep h3{margin:0 0 6px}
+.nextstep .btn{font-size:18px;padding:12px 22px;min-height:48px}
+.moreopts{margin-top:18px;border-top:1px solid var(--line);padding-top:8px}.moreopts summary{cursor:pointer;font-weight:600;padding:8px 0}

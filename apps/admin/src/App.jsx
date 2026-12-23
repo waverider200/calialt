@@ -13,7 +13,8 @@ import SystemCheck from './pages/SystemCheck.jsx'
 // A repair tag's QR code opens <back office>/?order=CODE. Remember it through sign-in, then open that repair.
 const scannedOrder = new URLSearchParams(location.search).get('order')
 
-const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['warranties', 'Warranties'], ['windows', 'Appointments'], ['settings', 'Settings'], ['check', 'System check']]
+const TABS = [['dashboard', 'To do'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['windows', 'Appointments']]
+const MORE = [['warranties', 'Warranties'], ['settings', 'Settings'], ['check', 'System check']]
 
 export default function App() {
   const [state, setState] = useState('loading') // loading | out | in
@@ -79,6 +80,12 @@ export default function App() {
                 {n}{k === 'orders' && unread > 0 && <span className="badge">{unread} new</span>}
               </button>
             ))}
+            <details className="more">
+              <summary className={MORE.some(m => m[0] === tab.name) ? 'on' : ''}>More</summary>
+              <div className="menu">
+                {MORE.map(([k, n]) => <button key={k} className={k === tab.name ? 'on' : ''} onClick={e => { e.target.closest('details').open = false; go(k) }}>{n}</button>)}
+              </div>
+            </details>
             <button onClick={async () => { await sb.auth.signOut(); setState('out') }}>Sign out</button>
           </nav>
         </div>

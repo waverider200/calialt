@@ -7,7 +7,6 @@ import { CUSTOMER_SITE_URL, STATUSES } from '../config.js'
 export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) {
   const [o, setO] = useState(undefined)
   const [showTag, setShowTag] = useState(false)
-  const [confirmFinish, setConfirmFinish] = useState(false)
   const act = useAction()
 
   const load = useCallback(async () => {
@@ -57,37 +56,12 @@ export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) 
       {showTag && <RepairTag code={o.order_code} cid={b.buyer_code} url={`${location.origin}${import.meta.env.BASE_URL}?order=${encodeURIComponent(o.order_code)}`} />}
       <Note msg={act.msg} />
 
-      {['approved', 'in_repair', 'bench_tested'].includes(o.status) && (
-        <div className="card" style={{ borderColor: '#1d6b34', borderWidth: 2 }}>
-          {confirmFinish ? (
-            <>
-              <p><strong>Are you sure?</strong> This marks {o.order_code} as finished and ready for pickup. The customer will see it.</p>
-              <button className="btn" disabled={act.busy} onClick={() => { setConfirmFinish(false); patch({ status: 'ready_for_pickup' }) }}>Yes, repair finished</button>{' '}
-              <button className="btn ghost" onClick={() => setConfirmFinish(false)}>Cancel</button>
-            </>
-          ) : (
-            <button className="btn" onClick={() => setConfirmFinish(true)}>Repair finished</button>
-          )}
-        </div>
-      )}
+      <NextStep o={o} patch={patch} busy={act.busy} />
 
-      <Customer o={o} />
+      <h3>Chat</h3>
+      <Chat o={o} msgs={msgs} change={change} busy={act.busy} />
 
-      <form onSubmit={saveOrder}>
-        <div className="inline">
-          <label>Status<select name="status" defaultValue={o.status}>{STATUSES.map(s => <option key={s} value={s}>{label(s)}</option>)}</select></label>
-          <label>Quote amount<input name="quote" type="number" step="0.01" min="0" defaultValue={o.quote_amount ?? ''} /></label>
-          <label>Estimated time (customer sees this)<input name="estimate" maxLength={200} placeholder="e.g. about a week" defaultValue={o.quote_estimate || ''} /></label>
-          <label>Contact check<select name="cc" defaultValue={o.contact_check}>{['unchecked', 'ok', 'failed'].map(s => <option key={s}>{s}</option>)}</select></label>
-        </div>
-        <label>Internal notes (customers never see this)<textarea name="notes" defaultValue={o.internal_notes || ''} /></label>
-        <button className="btn" disabled={act.busy}>Save</button>{' '}
-        <button type="button" className="btn ghost" onClick={() => patch({ paid_at: o.paid_at ? null : new Date().toISOString() })}>
-          {o.paid_at ? `Paid ${fmt(o.paid_at)} (undo)` : 'Mark paid'}
-        </button>
-      </form>
-
-      <h3>Units</h3>
+      <h3>Units and repair notes</h3>
       {units.map(u => <UnitForm key={u.id + (u.warranty_ends_on || '')} u={u} change={change} />)}
       <button className="btn small ghost" onClick={() => change(() => sb.from('units').insert({ order_id: o.id, unit_no: units.reduce((m, u) => Math.max(m, u.unit_no), 0) + 1 }))}>Add unit</button>
 
@@ -113,20 +87,23 @@ export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) 
       <h3>History</h3>
       <ol>{hist.map(h => <li key={h.id}><strong>{label(h.status)}</strong> <span className="sub">{fmt(h.created_at)}</span></li>)}</ol>
 
-      <h3>Chat</h3>
-      {msgs.length === 0 && <p className="sub">No messages.</p>}
-      {msgs.map(m => (
-        <div className={`bubble ${m.sender}`} key={m.id}>
-          <span className="sub">{m.sender === 'shop' ? 'You' : 'Customer'} · {fmt(m.created_at)}</span><br />{m.body}
+      <details className="moreopts">
+        <summary>More options: change status, quote, notes, paid</summary>
+      <form onSubmit={saveOrder}>
+        <div className="inline">
+          <label>Status<select name="status" defaultValue={o.status}>{STATUSES.map(s => <option key={s} value={s}>{label(s)}</option>)}</select></label>
+          <label>Quote amount<input name="quote" type="number" step="0.01" min="0" defaultValue={o.quote_amount ?? ''} /></label>
+          <label>Estimated time (customer sees this)<input name="estimate" maxLength={200} placeholder="e.g. about a week" defaultValue={o.quote_estimate || ''} /></label>
+          <label>Contact check<select name="cc" defaultValue={o.contact_check}>{['unchecked', 'ok', 'failed'].map(s => <option key={s}>{s}</option>)}</select></label>
         </div>
-      ))}
-      <form className="inline" style={{ marginTop: 8 }} onSubmit={e => {
-        e.preventDefault(); const form = e.target, f = new FormData(form)
-        change(async () => { const r = await sb.from('messages').insert({ order_id: o.id, sender: 'shop', body: val(f, 't') }); form.reset(); return r })
-      }}>
-        <input name="t" maxLength={2000} placeholder="Reply to the customer" required />
-        <button className="btn" disabled={act.busy}>Send</button>
+        <label>Internal notes (customers never see this)<textarea name="notes" defaultValue={o.internal_notes || ''} /></label>
+        <button className="btn" disabled={act.busy}>Save</button>{' '}
+        <button type="button" className="btn ghost" onClick={() => patch({ paid_at: o.paid_at ? null : new Date().toISOString() })}>
+          {o.paid_at ? `Paid ${fmt(o.paid_at)} (undo)` : 'Mark paid'}
+        </button>
       </form>
+
+      </details>
     </section>
   )
 }
@@ -197,6 +174,88 @@ function Customer({ o }) {
       {wins.map(w => <p key={w.id}>{w.kind === 'dropoff' ? 'Drop-off' : 'Pickup'} booked for <strong>{fmt(w.starts_at)}</strong> ({w.minutes} minutes)</p>)}
       {photos.length > 0 && <><p className="sub">Photo the customer took when they dropped it off:</p>
         <div className="photos">{photos.map(p => <a key={p.id} href={p.data} target="_blank" rel="noopener noreferrer"><img src={p.data} alt="Customer drop-off photo" /></a>)}</div></>}
+    </div>
+  )
+}
+
+function Chat({ o, msgs, change, busy }) {
+  return (
+    <>
+      {msgs.length === 0 && <p className="sub">No messages.</p>}
+      {msgs.map(m => (
+        <div className={`bubble ${m.sender}`} key={m.id}>
+          <span className="sub">{m.sender === 'shop' ? 'You' : 'Customer'} &middot; {fmt(m.created_at)}</span><br />{m.body}
+        </div>
+      ))}
+      <form className="inline" style={{ marginTop: 8 }} onSubmit={e => {
+        e.preventDefault(); const form = e.target, f = new FormData(form)
+        change(async () => { const r = await sb.from('messages').insert({ order_id: o.id, sender: 'shop', body: val(f, 't') }); form.reset(); return r })
+      }}>
+        <input name="t" maxLength={2000} placeholder="Reply to the customer" required />
+        <button className="btn" disabled={busy}>Send</button>
+      </form>
+    </>
+  )
+}
+
+// The big "what do I do now" box: one button for the usual next move.
+function NextStep({ o, patch, busy }) {
+  const [ask, setAsk] = useState(null) // which confirmation is open
+  const confirmBtn = (key, question, yes, to) => ask === key ? (
+    <>
+      <p><strong>Are you sure?</strong> {question}</p>
+      <button className="btn" disabled={busy} onClick={() => { setAsk(null); patch({ status: to }) }}>{yes}</button>{' '}
+      <button className="btn ghost" onClick={() => setAsk(null)}>Cancel</button>
+    </>
+  ) : null
+  const go = (label, to) => <button className="btn" disabled={busy} onClick={() => patch({ status: to })}>{label}</button>
+  const ask_ = (label, key, ghost) => <button className={`btn${ghost ? ' ghost' : ''}`} onClick={() => setAsk(key)}>{label}</button>
+  const beyond = ask === 'beyond'
+    ? confirmBtn('beyond', 'This tells the customer it could not be repaired and shows them the pick-up / leave-it choice. There is no charge.', 'Yes, beyond repair', 'beyond_repair')
+    : ask_('Beyond repair', 'beyond', true)
+  let title = '', body = null
+  const st = o.status
+  if (st === 'requested') { title = 'Waiting for the customer to drop it off'; body = <>{go('Mark dropped off', 'dropped_off')}<p className="sub">Scanning the tag does this for you.</p></> }
+  else if (st === 'dropped_off') { title = 'It arrived'; body = go('Check it in', 'checked_in') }
+  else if (st === 'checked_in') { title = 'Checked in'; body = <>{go('Start diagnosing', 'diagnosing')} {beyond}</> }
+  else if (st === 'diagnosing') {
+    title = 'Diagnosing: send the quote'
+    body = (
+      <>
+        <form className="inline" onSubmit={e => { e.preventDefault(); const f = new FormData(e.target); patch({ status: 'quote_sent', quote_amount: num(val(f, 'amount')), quote_estimate: val(f, 'est') || null }) }}>
+          <label>Quote amount ($)<input name="amount" type="number" step="0.01" min="0" required defaultValue={o.quote_amount ?? ''} /></label>
+          <label>Estimated time<input name="est" maxLength={200} placeholder="e.g. about a week" defaultValue={o.quote_estimate || ''} /></label>
+          <button className="btn" disabled={busy}>Send quote to customer</button>
+        </form>
+        <p style={{ marginTop: 10 }}>{beyond}</p>
+      </>
+    )
+  }
+  else if (st === 'quote_sent') { title = 'Waiting for the customer to approve the quote'; body = <p className="sub">They see the price and estimated time on their repair page.</p> }
+  else if (st === 'approved') { title = 'Approved by the customer'; body = go('Start repair', 'in_repair') }
+  else if (st === 'in_repair' || st === 'bench_tested') {
+    title = 'In repair'
+    body = ask === 'finish'
+      ? confirmBtn('finish', `This marks ${o.order_code} as finished. The customer sees it and can book a pickup time.`, 'Yes, repair finished', 'ready_for_pickup')
+      : <>{ask_('Repair finished', 'finish')} {beyond}</>
+  }
+  else if (st === 'ready_for_pickup') {
+    title = 'Ready for pickup'
+    body = ask === 'picked' ? confirmBtn('picked', 'This closes the repair and starts the warranty from today.', 'Yes, picked up', 'picked_up') : ask_('Mark picked up', 'picked')
+  }
+  else if (st === 'beyond_repair') {
+    title = o.beyond_repair_choice === 'pickup' ? 'Customer chose to pick it up' : 'Waiting for the customer to choose'
+    body = o.beyond_repair_choice === 'pickup'
+      ? (ask === 'picked' ? confirmBtn('picked', 'This closes the repair.', 'Yes, picked up', 'picked_up') : ask_('Mark picked up', 'picked'))
+      : <p className="sub">They see two buttons: pick it up, or leave it with Calialt.</p>
+  }
+  else if (st === 'left_for_parts') { title = 'Left with Calialt for parts'; body = <p className="sub">Nothing more to do.</p> }
+  else if (st === 'picked_up') { title = 'Picked up'; body = <p className="sub">Done. The warranty runs from the pickup day.</p> }
+  else { title = label(st); body = <p className="sub">Use More options below to change this order.</p> }
+  return (
+    <div className="nextstep">
+      <h3>{title}</h3>
+      {body}
     </div>
   )
 }
