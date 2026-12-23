@@ -134,7 +134,7 @@ export default function Home() {
         <section className="block faq" id="faq">
           <h2>Questions</h2>
           {FAQ.map(f => (
-            <details key={f.q}><summary>{f.q}</summary><p>{f.a} <a href={`${INFO_URL}#${f.more}`}>More</a></p></details>
+            <details key={f.q}><summary>{f.q}</summary><p>{f.a} <a href={`${INFO_URL}${f.more}/`}>More</a></p></details>
           ))}
         </section>
       </div>
