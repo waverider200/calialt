@@ -9,4 +9,5 @@ mkdir _site/admin && cp -r apps/admin/dist/. _site/admin/
 cp -r forums _site/forums
 printf '/admin/*  /admin/index.html  200\n/*  /index.html  200\n' > _site/_redirects
 VER=$(sh scripts/web-version.sh)
-printf '{"app":"calialt-web","version":"%s","built":"%s"}\n' "$VER" "$(date -u +%Y-%m-%dT%H:%MZ)" > _site/version.json
+N=$(printf 'v%05d' "${CALIALT_WEB_NUMBER:-0}")
+printf '{"app":"calialt-web","number":"%s","version":"%s","built":"%s"}\n' "$N" "$VER" "$(date -u +%Y-%m-%dT%H:%MZ)" > _site/version.json
