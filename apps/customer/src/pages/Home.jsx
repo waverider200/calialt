@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
-import { BEFORE, FAQ, HERO, HOW, NO_BENCH, NO_CHARGE, SERVICES, SITE } from '../content.js'
+import { BEFORE, FAQ, HERO, INFO_URL, HOW, NO_BENCH, NO_CHARGE, SERVICES, SITE } from '../content.js'
 import { sb } from '../../../../shared/supabase.js'
 import { useAccount } from '../account.jsx'
 import { Note, useAction } from '../../../../shared/ui.jsx'
@@ -134,7 +134,7 @@ export default function Home() {
         <section className="block faq" id="faq">
           <h2>Questions</h2>
           {FAQ.map(f => (
-            <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>
+            <details key={f.q}><summary>{f.q}</summary><p>{f.a} <a href={`${INFO_URL}#${f.more}`}>More</a></p></details>
           ))}
         </section>
       </div>

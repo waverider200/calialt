@@ -65,15 +65,17 @@ export const BEFORE = {
   ]
 }
 
+export const INFO_URL = import.meta.env.BASE_URL + 'info/'
+
 export const FAQ = [
-  { q: 'Do I need an appointment to drop it off?', a: 'Yes. Drop-off is by appointment only, as an anti-theft measure. You book a 25-minute window. We put out a drop trailer for that window, and you place the alternator, with its printed tag attached, in the trailer. We may not meet you in person.' },
-  { q: 'Do you bench test the alternator after repair?', a: 'No. We do not have a bench tester, so we do not bench test repaired alternators. The repair work we do and the parts we replace are covered by the warranty below.' },
-  { q: 'Do you come to my farm or take it off my machine?', a: 'No. You remove the alternator yourself and bring it to our drop location. We never come to your farm.' },
-  { q: 'What if it cannot be repaired, or it blew up inside?', a: 'You are not charged for the teardown or the diagnosis. You then decide: leave it with us so we can try to salvage parts, or pick it up.' },
-  { q: 'Do I have to pay before you start?', a: 'You approve a quote first. Nothing is repaired until you approve it online.' },
-  { q: 'Is there a warranty?', a: `Yes. Every repair is covered for ${POLICY.warrantyDays} days from the day you pick it up. It covers the repair work we did and the parts we replaced. If one of those fails in that time, bring it back and we fix it. It does not cover a failure caused by something else on the machine, such as a bad battery, a worn belt or damaged wiring.` },
-  { q: 'What if I lose my tag or PIN?', a: 'Your order is always in your account. If you lose your PIN, contact us and we can issue a new one after confirming who you are. You can change your PIN any time in My details.' },
-  { q: 'What if I do not pick it up?', a: `When your repair is done, or you tell us you do not want it repaired, we contact you and the clock starts. You have ${POLICY.unclaimedDays} days from that contact to pick it up. After ${POLICY.unclaimedDays} days a one-time storage fee of $${POLICY.storageFee} is added. We keep trying to reach you. If the unit is still not collected after we have given you written notice, we may treat it as abandoned and sell it or salvage it for parts to cover what is owed. Tell us if you need more time and we will work with you.` }
+  { q: 'Do I need an appointment to drop it off?', a: 'Yes. Drop-off is by appointment only, as an anti-theft measure. You book a 25-minute window and put the tagged alternator in our drop trailer.', more: 'drop-off' },
+  { q: 'Do you bench test the alternator after repair?', a: 'No. We do not have a bench tester, so we do not bench test repaired alternators.', more: 'testing' },
+  { q: 'Do you come to my farm or take it off my machine?', a: 'No. You remove the alternator yourself and bring it to our drop location.', more: 'drop-off' },
+  { q: 'What if it cannot be repaired, or it blew up inside?', a: 'You are not charged for the teardown or diagnosis. You decide: leave it with us for parts, or pick it up.', more: 'beyond-repair' },
+  { q: 'Do I have to pay before you start?', a: 'You approve a quote first. Nothing is repaired until you approve it online.', more: 'quotes' },
+  { q: 'Is there a warranty?', a: `Yes. ${POLICY.warrantyDays} days from pickup, covering our repair work and the parts we replaced.`, more: 'warranty' },
+  { q: 'What if I lose my tag or PIN?', a: 'Your order is always in your account. If you lose your PIN, contact us and we can issue a new one.', more: 'account' },
+  { q: 'What if I do not pick it up?', a: `${POLICY.unclaimedDays} days after we contact you, a one-time $${POLICY.storageFee} storage fee applies.`, more: 'unclaimed' }
 ]
 
 export const STATUS = {
