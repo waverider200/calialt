@@ -18,9 +18,13 @@ export default function Windows({ go }) {
   const add = e => {
     e.preventDefault()
     const form = e.target, f = new FormData(form)
-    const minutes = Number(f.get('minutes')) || 20, count = Math.min(Number(f.get('count')) || 1, 24)
-    const start = new Date(`${f.get('date')}T${f.get('time')}`)
-    if (isNaN(start)) return act.setMsg({ kind: 'err', text: 'Pick a date and time.' })
+    const minutes = Number(f.get('minutes')) || 20
+    const whole = f.get('whole') === 'on'
+    const start = new Date(`${f.get('date')}T${whole ? '10:00' : f.get('time')}`)
+    // A whole day fills 10:00 to 5:00 back to back; otherwise the count is up to you.
+    const count = whole ? Math.floor((7 * 60) / minutes) : Math.min(Number(f.get('count')) || 1, 24)
+    if (!whole && !f.get('time')) return act.setMsg({ kind: 'err', text: 'Pick a start time, or tick Fill the whole day.' })
+    if (isNaN(start)) return act.setMsg({ kind: 'err', text: whole ? 'Pick a date.' : 'Pick a date and time.' })
     act.run(async () => {
       const list = Array.from({ length: count }, (_, i) => ({ kind: f.get('kind'), minutes, starts_at: new Date(start.getTime() + i * minutes * 60000).toISOString() }))
       const { error } = await sb.from('appointment_windows').insert(list)
@@ -35,13 +39,14 @@ export default function Windows({ go }) {
   return (
     <section className="card">
       <h1>Appointments</h1>
-      <p className="sub">Add the times when you will have the trailer out (drop-off) or are ready for pickups. Customers pick from these and cannot book anything else. Times are in this computer's time zone.</p>
+      <p className="sub">Add the times when you will have the trailer out (drop-off) or are ready for pickups. Customers pick from these and cannot book anything else. Appointments can only be between 10:00 AM and 5:00 PM. Times are in this computer's time zone.</p>
       <form className="inline" onSubmit={add}>
         <label>Type<select name="kind"><option value="dropoff">Drop-off</option><option value="pickup">Pickup</option></select></label>
         <label>Date<input name="date" type="date" required /></label>
-        <label>Start time<input name="time" type="time" required /></label>
+        <label>Start time<input name="time" type="time" min="10:00" max="16:40" /></label>
         <label>Minutes each<input name="minutes" type="number" min="5" max="240" defaultValue="20" /></label>
         <label>How many in a row<input name="count" type="number" min="1" max="24" defaultValue="1" /></label>
+        <label className="check"><input type="checkbox" name="whole" /> Fill the whole day, 10 to 5</label>
         <Submit busy={act.busy}>Add</Submit>
       </form>
       <Note msg={act.msg} />

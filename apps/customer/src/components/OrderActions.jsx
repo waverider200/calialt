@@ -104,7 +104,7 @@ export default function OrderActions({ order: d, pin, reload }) {
           </li>
           <li>
             <strong>Pick a drop-off time</strong>
-            <span className="sub">By appointment only, as an anti-theft measure. Times are open from today through the next 4 days.</span>
+            <span className="sub">By appointment only, as an anti-theft measure. Open from today through the next 4 days, between 10 AM and 5 PM.</span>
             <Times code={code} pin={pin} kind="dropoff" onBooked={() => { setBooked(true); reload() }} />
           </li>
           <li className={booked ? '' : 'off'}>
