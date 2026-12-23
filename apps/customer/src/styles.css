@@ -87,11 +87,17 @@ footer .row{align-items:flex-start}
 label.check{display:flex;align-items:center;font-weight:400}
 .linklike{font:inherit;background:none;border:0;padding:0;color:var(--amber-d,#8a5a00);text-decoration:underline;cursor:pointer}
 
-.steps{border-left:6px solid var(--amber)}
-.steps h3{margin:16px 0 4px}
-.times{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.times{display:inline-flex;flex-wrap:wrap;gap:6px}
 .next{margin:6px 0 0;color:var(--ink)}
 .todo{border-left:6px solid var(--amber)}
+.stepper{list-style:none;counter-reset:s;margin:0;padding:0}
+.stepper>li{counter-increment:s;position:relative;padding:0 0 18px 44px;display:flex;flex-direction:column;gap:6px}
+.stepper>li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--dark);color:var(--amber);font-weight:700;display:grid;place-items:center}
+.stepper>li.off{opacity:.55}
+.stepper strong{font-size:18px}
+.day{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0}.dayname{min-width:150px;font-weight:600}
+.booked{background:#E4F1E8;border-radius:4px;padding:8px 12px;margin:4px 0}
+.photo{display:block;font-weight:600}
 .rcard{display:block;text-align:left;width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 12px;cursor:pointer}
 .rcard:hover{border-color:var(--ink)}
 .rcard.action{border-left:6px solid var(--amber);background:#FFFBEA}

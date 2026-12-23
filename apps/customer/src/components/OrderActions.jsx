@@ -42,18 +42,23 @@ function Times({ code, pin, kind, onBooked }) {
   })
   if (mine === null && open === null) return <p className="sub">Loading times...</p>
   const word = kind === 'dropoff' ? 'drop-off' : 'pickup'
+  const days = {}
+  ;(open || []).forEach(w => { const d = new Date(w.starts_at); const k = d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' }); (days[k] = days[k] || []).push(w) })
+  const clock = iso => new Date(iso).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
   return (
     <div>
       {mine && !changing && (
-        <p className="note ok">Your {word} time: <strong>{fmt(mine.starts_at)}</strong> ({mine.minutes} minutes). <button type="button" className="linklike" onClick={() => setChanging(true)}>Change time</button></p>
+        <p className="booked"><strong>{fmt(mine.starts_at)}</strong> <span className="sub">({mine.minutes} minutes)</span> <button type="button" className="linklike" onClick={() => setChanging(true)}>Change</button></p>
       )}
       {(!mine || changing) && (
         open.length === 0
-          ? <p className="note warn">No {word} times are open right now. Check back soon, or message us below.</p>
-          : <>
-              <p className="sub">Pick a {word} time. Each is a {open[0]?.minutes || POLICY.windowMinutes}-minute window.</p>
-              <div className="times">{open.map(w => <button key={w.id} type="button" className="btn ghost" disabled={act.busy} onClick={() => book(w.id)}>{fmt(w.starts_at)}</button>)}</div>
-            </>
+          ? <p className="sub">No {word} times are open in the next 4 days. Check back soon, or message us below.</p>
+          : Object.entries(days).map(([day, list]) => (
+              <div className="day" key={day}>
+                <span className="dayname">{day}</span>
+                <span className="times">{list.map(w => <button key={w.id} type="button" className="btn ghost small" disabled={act.busy} onClick={() => book(w.id)}>{clock(w.starts_at)}</button>)}</span>
+              </div>
+            ))
       )}
       <Note msg={act.msg} />
     </div>
@@ -65,6 +70,11 @@ export default function OrderActions({ order: d, pin, reload }) {
   const code = d.order_code
   const act = useAction()
   const [photo, setPhoto] = useState(null)
+  const [booked, setBooked] = useState(false)
+  useEffect(() => {
+    if (d.status !== 'requested') return
+    sb.rpc('guest_my_windows', { p_order_code: d.order_code, p_pin: pin }).then(r => setBooked((r.data || []).some(w => w.kind === 'dropoff')))
+  }, [d.status, d.order_code, pin, d.messages?.length])
   const pick = async e => {
     const f = e.target.files[0]
     if (!f) return
@@ -85,26 +95,37 @@ export default function OrderActions({ order: d, pin, reload }) {
 
   if (d.status === 'requested') {
     return (
-      <section className="card steps">
+      <section className="card todo">
         <h2>What to do now</h2>
-        <h3>1. Print the tag and attach it</h3>
-        <p className="sub">The tag is at the bottom of this page. Units without it cannot be processed.</p>
-        <h3>2. Book your drop-off time</h3>
-        <p className="sub">Drop-off is by appointment only, as an anti-theft measure. We may not be there to meet you.</p>
-        <Times code={code} pin={pin} kind="dropoff" onBooked={reload} />
-        <h3>3. After you put it in the trailer</h3>
-        <p className="sub">Take a photo of the alternator in the trailer, then press the button.</p>
-        <input type="file" accept="image/*" capture="environment" onChange={pick} aria-label="Photo of the alternator in the trailer" />
-        {photo && <p><img src={photo} alt="Your photo" style={{ maxWidth: 220, borderRadius: 4 }} /></p>}
-        <p><button className="btn" type="button" disabled={!photo || act.busy} onClick={dropped}>I dropped it off</button></p>
-        {!photo && <p className="sub">Add a photo first.</p>}
-        <Note msg={act.msg} />
+        <ol className="stepper">
+          <li>
+            <strong>Print the tag and attach it</strong>
+            <span className="sub">The tag is at the bottom of this page. Units without it cannot be processed.</span>
+          </li>
+          <li>
+            <strong>Pick a drop-off time</strong>
+            <span className="sub">By appointment only, as an anti-theft measure. Times shown are the next 4 days.</span>
+            <Times code={code} pin={pin} kind="dropoff" onBooked={() => { setBooked(true); reload() }} />
+          </li>
+          <li className={booked ? '' : 'off'}>
+            <strong>Drop it off, then tell us</strong>
+            {booked ? (
+              <>
+                <span className="sub">Put it in the trailer in your window, take a photo of it there, and press the button.</span>
+                <label className="photo">Photo<input type="file" accept="image/*" capture="environment" onChange={pick} /></label>
+                {photo && <img src={photo} alt="Your photo" style={{ maxWidth: 180, borderRadius: 4, marginBottom: 8 }} />}
+                <button className="btn" type="button" disabled={!photo || act.busy} onClick={dropped}>I dropped it off</button>
+              </>
+            ) : <span className="sub">Available after you pick a time.</span>}
+            <Note msg={act.msg} />
+          </li>
+        </ol>
       </section>
     )
   }
   if (d.status === 'beyond_repair') {
     return (
-      <section className="card steps">
+      <section className="card todo">
         <h2>Your alternator could not be repaired</h2>
         <p>There is no charge for the teardown or diagnosis. What would you like to do?</p>
         {!d.beyond_repair_choice && (
@@ -125,14 +146,14 @@ export default function OrderActions({ order: d, pin, reload }) {
   }
   if (d.status === 'ready_for_pickup') {
     return (
-      <section className="card steps">
+      <section className="card todo">
         <h2>Book your pickup time</h2>
         <Times code={code} pin={pin} kind="pickup" onBooked={reload} />
       </section>
     )
   }
   if (d.status === 'left_for_parts') {
-    return <section className="card steps"><h2>Left with Calialt</h2><p>You chose to leave it with us. We will use it for parts. Nothing more is needed from you.</p></section>
+    return <section className="card todo"><h2>Left with Calialt</h2><p>You chose to leave it with us. We will use it for parts. Nothing more is needed from you.</p></section>
   }
   return null
 }
