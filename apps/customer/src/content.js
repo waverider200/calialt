@@ -10,7 +10,27 @@ export const SITE = {
 }
 
 // Policy numbers. They appear in the questions below. Change them here (and in admin Settings).
-export const POLICY = { warrantyDays: 30, unclaimedDays: 20, storageFee: 15 }
+export const POLICY = { warrantyDays: 30, unclaimedDays: 20, storageFee: 15, windowMinutes: 20 }
+
+// What happens next, in plain words, for each status. ACTION_STATUSES are the ones where the customer has something to do.
+export const NEXT = {
+  requested: 'Book a drop-off time, put the tagged alternator in the trailer, then press "I dropped it off".',
+  dropped_off: 'We have it. We will check it in and find the problem next.',
+  checked_in: 'We checked it in. Finding the problem is next.',
+  diagnosing: 'We are finding the problem. Your quote will appear here.',
+  quote_sent: 'Your quote is ready. Open it to approve or decline.',
+  approved: 'Approved. Your repair is in line.',
+  in_repair: 'We are repairing it now.',
+  bench_tested: 'Repaired. We will mark it ready for pickup.',
+  ready_for_pickup: 'It is ready. Book a time to pick it up.',
+  picked_up: 'Picked up. Your warranty runs from the pickup day.',
+  declined: 'You declined the quote. Message us about getting your alternator back.',
+  beyond_repair: 'We could not repair it. Choose to pick it up or leave it with us. There is no charge for the teardown or diagnosis.',
+  left_for_parts: 'You left it with us for parts. Nothing more to do.',
+  unclaimed: 'This unit was not collected. Message us.',
+  canceled: 'This repair was canceled.'
+}
+export const ACTION_STATUSES = ['requested', 'quote_sent', 'beyond_repair', 'ready_for_pickup']
 
 // Where the tag's QR code points: the back office, which opens the repair when staff scan it.
 // On GitHub Pages the back office sits at /admin/ next to this site. Set VITE_ADMIN_SITE_URL if it lives somewhere else.
@@ -18,7 +38,7 @@ const ADMIN_URL = import.meta.env.VITE_ADMIN_SITE_URL || new URL(import.meta.env
 export const tagUrl = code => `${ADMIN_URL}${ADMIN_URL.includes('?') ? '&' : '?'}order=${encodeURIComponent(code)}`
 export const TAG_WARNING = 'Attach this tag to the alternator before you drop it off. We may not meet you at drop-off, so the tag is how we know whose it is. A unit that arrives without its tag cannot be processed.'
 
-export const APPOINTMENT = 'Drop-off is by appointment only, as an anti-theft measure. You book a 25-minute window. During your window, put the alternator, with its printed tag attached, in the drop trailer. We may not be there to meet you.'
+export const APPOINTMENT = 'Drop-off is by appointment only, as an anti-theft measure. You book a 20-minute window. During your window, put the alternator, with its printed tag attached, in the drop trailer. We may not be there to meet you.'
 export const NO_BENCH = 'We do not bench test repaired alternators, because we do not have a bench tester.'
 
 export const HERO = {
@@ -39,7 +59,7 @@ export const HOW = {
   lead: 'You take the alternator off and bring it to us. We never come to your farm. You see every step online.',
   steps: [
     { title: 'Request a repair', text: 'Sign in or create an account, tell us the machine and what it is doing, then print your repair tag.' },
-    { title: 'Book a time and bring it in', text: 'Drop-off is by appointment only, as an anti-theft measure. Contact us to book a 25-minute drop-off window. You remove the alternator from your machine and, during your window, put it in the drop trailer with the printed tag attached. We may not be there to meet you. A unit without its tag cannot be processed. We confirm here when it arrives.' },
+    { title: 'Book a time and bring it in', text: 'Drop-off is by appointment only, as an anti-theft measure. Pick a 20-minute drop-off time in your account. You remove the alternator from your machine and, during your window, put it in the drop trailer with the printed tag attached. We may not be there to meet you. A unit without its tag cannot be processed. You then press "I dropped it off" and take a photo. We confirm here when it arrives.' },
     { title: 'We open it and quote', text: 'We take it apart, find the problem, and send you a quote. Nothing is repaired until you approve it.' },
     { title: 'Pick it up', text: 'Collect it with your order ID, then put it back on your machine. We do not bench test repaired alternators, because we do not have a bench tester.' }
   ]
@@ -68,7 +88,7 @@ export const BEFORE = {
 export const INFO_URL = import.meta.env.BASE_URL + 'info/'
 
 export const FAQ = [
-  { q: 'Do I need an appointment to drop it off?', a: 'Yes. Drop-off is by appointment only, as an anti-theft measure. You book a 25-minute window and put the tagged alternator in our drop trailer.', more: 'drop-off' },
+  { q: 'Do I need an appointment to drop it off?', a: 'Yes. Drop-off is by appointment only, as an anti-theft measure. You book a 20-minute window and put the tagged alternator in our drop trailer.', more: 'drop-off' },
   { q: 'Do you bench test the alternator after repair?', a: 'No. We do not have a bench tester, so we do not bench test repaired alternators.', more: 'testing' },
   { q: 'Do you come to my farm or take it off my machine?', a: 'No. You remove the alternator yourself and bring it to our drop location.', more: 'drop-off' },
   { q: 'What if it cannot be repaired, or it blew up inside?', a: 'You are not charged for the teardown or diagnosis. You decide: leave it with us for parts, or pick it up.', more: 'beyond-repair' },

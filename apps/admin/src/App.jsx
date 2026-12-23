@@ -6,13 +6,14 @@ import Orders from './pages/Orders.jsx'
 import NewOrder from './pages/NewOrder.jsx'
 import Customers from './pages/Customers.jsx'
 import Warranties from './pages/Warranties.jsx'
+import Windows from './pages/Windows.jsx'
 import Settings from './pages/Settings.jsx'
 import SystemCheck from './pages/SystemCheck.jsx'
 
 // A repair tag's QR code opens <back office>/?order=CODE. Remember it through sign-in, then open that repair.
 const scannedOrder = new URLSearchParams(location.search).get('order')
 
-const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['warranties', 'Warranties'], ['settings', 'Settings'], ['check', 'System check']]
+const TABS = [['dashboard', 'Dashboard'], ['orders', 'Orders'], ['new', 'New order'], ['customers', 'Customers'], ['warranties', 'Warranties'], ['windows', 'Appointments'], ['settings', 'Settings'], ['check', 'System check']]
 
 export default function App() {
   const [state, setState] = useState('loading') // loading | out | in
@@ -66,7 +67,7 @@ export default function App() {
   if (state === 'loading') return null
   if (state === 'out') return <Login onDone={enter} problem={problem} />
 
-  const Page = { dashboard: Dashboard, orders: Orders, new: NewOrder, customers: Customers, warranties: Warranties, settings: Settings, check: SystemCheck }[tab.name]
+  const Page = { dashboard: Dashboard, orders: Orders, new: NewOrder, customers: Customers, warranties: Warranties, windows: Windows, settings: Settings, check: SystemCheck }[tab.name]
   return (
     <>
       <header className="top">

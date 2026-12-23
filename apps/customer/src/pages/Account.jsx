@@ -4,9 +4,9 @@ import { sb } from '../../../../shared/supabase.js'
 import { fmt, val } from '../../../../shared/format.js'
 import EquipmentPicker from '../../../../shared/EquipmentPicker.jsx'
 import { OTHER, emptyEquipment, equipmentLabel, fromSaved } from '../../../../shared/equipment.js'
-import { CopyButton, DataTable, Note, RepairTag, Submit, useAction } from '../../../../shared/ui.jsx'
+import { CopyButton, Note, Pill, RepairTag, Submit, useAction } from '../../../../shared/ui.jsx'
 import { useAccount } from '../account.jsx'
-import { BUSINESS_TYPES, SITE, STATUS, TAG_WARNING, tagUrl } from '../content.js'
+import { ACTION_STATUSES, BUSINESS_TYPES, NEXT, SITE, STATUS, TAG_WARNING, tagUrl } from '../content.js'
 
 const eqName = x => [x.unit_label, x.make, x.model, x.year].filter(Boolean).join(' ')
 const TABS = [['repairs', 'My repairs'], ['new', 'Start a repair'], ['equipment', 'My equipment'], ['profile', 'My details']]
@@ -47,7 +47,8 @@ export default function Account() {
         <div className="row">
           <div>
             <h1>{profile.name || 'My account'}</h1>
-            <p className="sub">Customer ID <span className="mono">{profile.buyer_code}</span>{profile.business_name && ` · ${profile.business_name}`}{fleet && ` · ${fleet}`}</p>
+            <p className="sub">Your customer ID: <strong className="mono">{profile.buyer_code}</strong>{profile.business_name && ` · ${profile.business_name}`}{fleet && ` · ${fleet}`}</p>
+            <p className="sub">Keep your ID and PIN handy. You need both to sign in.</p>
           </div>
           <button className="btn ghost" onClick={() => { signOut(); navigate('/') }}>Sign out</button>
         </div>
@@ -59,25 +60,41 @@ export default function Account() {
       </section>
 
       {tab === 'repairs' && (
-        <section className="card">
-          {orders.length ? (
-            <>
-              <DataTable
-                rows={orders}
-                onRow={r => navigate(`/order/${encodeURIComponent(r.order_code)}`)}
-                cols={[
-                  { key: 'order_code', title: 'Order', render: v => <span className="mono">{v}</span> },
-                  { key: 'equipment', title: 'Equipment' },
-                  { key: 'status', title: 'Status', render: v => STATUS[v] || v },
-                  { key: 'created_at', title: 'Started', render: fmt }
-                ]}
-              />
-              <p className="sub">Open a repair to see progress, approve a quote or message us.</p>
-            </>
+        <>
+          {orders.length === 0 ? (
+            <section className="card">
+              <h2>Welcome</h2>
+              <p>You have no repairs yet. To get an alternator repaired:</p>
+              <ol>
+                <li>Press <strong>Start a repair</strong> and tell us about your machine.</li>
+                <li>Print the tag and attach it to the alternator.</li>
+                <li>Pick a drop-off time and put it in the trailer.</li>
+              </ol>
+              <button className="btn" onClick={() => go('new')}>Start a repair</button>
+            </section>
           ) : (
-            <p className="sub">No repairs yet. <button className="linklike" onClick={() => go('new')}>Start your first one</button>.</p>
+            <>
+              {(() => {
+                const n = orders.filter(o => ACTION_STATUSES.includes(o.status)).length
+                return n > 0
+                  ? <p className="note warn"><strong>{n === 1 ? '1 repair needs' : `${n} repairs need`} something from you.</strong> They are marked below.</p>
+                  : <p className="sub">Nothing needs you right now. Open a repair to see its progress or message us.</p>
+              })()}
+              {orders.map(o => {
+                const act = ACTION_STATUSES.includes(o.status)
+                return (
+                  <button key={o.order_code} className={`rcard${act ? ' action' : ''}`} onClick={() => navigate(`/order/${encodeURIComponent(o.order_code)}`)}>
+                    <span className="top"><strong>{o.equipment || 'Alternator'}</strong><Pill>{STATUS[o.status] || o.status}</Pill></span>
+                    <span className="sub"><span className="mono">{o.order_code}</span> · started {fmt(o.created_at)}</span>
+                    <p className="next">{act && <strong>Your turn: </strong>}{NEXT[o.status] || ''}</p>
+                    <span className="go">{act ? 'Open and do it \u2192' : 'Open \u2192'}</span>
+                  </button>
+                )
+              })}
+              <p><button className="btn ghost" onClick={() => go('new')}>Start another repair</button></p>
+            </>
           )}
-        </section>
+        </>
       )}
       {tab === 'new' && <NewRepair eq={eq} creds={creds} onDone={load} />}
       {tab === 'equipment' && <Equipment eq={eq} call={call} reload={load} />}
@@ -113,8 +130,8 @@ function NewRepair({ eq, creds, onDone }) {
         <h3>Next steps</h3>
         <ol>
           <li>Remove the alternator from your machine. Print the tag below and attach it to the alternator.</li>
-          <li>Book a 25-minute drop-off window with us. Drop-off is by appointment only, as an anti-theft measure.{SITE.phone && ` Call ${SITE.phone}.`}</li>
-          <li>During your window{SITE.address && `, at ${SITE.address}`}, put the alternator with its tag attached in the drop trailer. We may not meet you. We will confirm here when it arrives.</li>
+          <li>Open this repair and pick a 20-minute drop-off time. Drop-off is by appointment only, as an anti-theft measure.</li>
+          <li>During your window{SITE.address && `, at ${SITE.address}`}, put the alternator with its tag attached in the drop trailer. We may not meet you. Then press \"I dropped it off\" on the repair and take a photo.</li>
           <li>We open it, find the problem and send you a quote here. Nothing is repaired until you approve.</li>
         </ol>
         <p className="note warn"><strong>{TAG_WARNING}</strong></p>

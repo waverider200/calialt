@@ -20,13 +20,14 @@ export default function OrderCard({ order: d, onApprove, onSend }) {
       {d.status === 'quote_sent' && (
         <div className="quote">
           <p><strong>Your quote: {money(d.quote_amount)}</strong></p>
+          {d.quote_estimate && <p>Estimated time: {d.quote_estimate}</p>}
           <p className="sub">Approve to let us start the repair. Nothing is repaired until you approve.</p>
           <button className="btn" type="button" onClick={() => act.run(() => onApprove(true))}>Approve repair</button>{' '}
           <button className="btn ghost" type="button" onClick={() => act.run(() => onApprove(false))}>Decline</button>
         </div>
       )}
       {d.status === 'ready_for_pickup' && (
-        <p className="note ok">Your unit is ready. {SITE.address && `Pick it up at ${SITE.address}. `}Bring your order ID.</p>
+        <p className="note ok">Your unit is ready. {SITE.address && `Pick it up at ${SITE.address}. `}Book a pickup time above.</p>
       )}
       <h3>Units</h3>
       {(d.units || []).length === 0 && <p className="sub">No units listed yet.</p>}

@@ -7,7 +7,7 @@ export default function Terms() {
     <section className="card prose">
       <h1>How repairs, warranty and pickup work</h1>
       <h3>Quotes</h3>
-      <p><strong>Drop-off is by appointment only.</strong> This is an anti-theft measure. You book a 25-minute window, and during that window you put the alternator, with its printed tag attached, in the drop trailer. We may not be there to meet you.</p>
+      <p><strong>Drop-off is by appointment only.</strong> This is an anti-theft measure. You book a 20-minute window, and during that window you put the alternator, with its printed tag attached, in the drop trailer. We may not be there to meet you.</p>
       <p><strong>Your repair tag.</strong> Print the tag after you request a repair and attach it to the alternator before you drop it off. A unit that arrives without its tag cannot be processed.</p>
       <p><strong>No bench testing.</strong> We do not bench test repaired alternators, because we do not have a bench tester.</p>
       <p>We open the alternator, find the problem and send you a quote. Nothing is repaired until you approve it online.</p>

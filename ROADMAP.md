@@ -15,3 +15,6 @@ One account type: customer ID + PIN, no email or password. Customers create it o
 
 ## Beyond-repair choice buttons (planned, owner request 2026-12-23)
 Customer gets two buttons when a unit is marked beyond repair (pick up / leave with Calialt); owner is notified of the choice; pickup asks for a date and time. Details and the owner's draft Info Board wording: docs/info-drafts/beyond-repair.md. The Info Board page /info/beyond-repair/ should not describe the buttons until they exist.
+
+## Built from the Info Board drafts (2026-12-23)
+Drop-off and pickup appointment windows (back office Appointments tab; customers pick from them), "I dropped it off" button with photo, beyond-repair choice buttons with pickup booking, quote estimated time field, and a clearer customer account (repair cards with a plain next step). Window length is 20 minutes (the owner's latest figure; earlier text said 25).

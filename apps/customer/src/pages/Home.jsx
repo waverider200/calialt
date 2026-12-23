@@ -76,7 +76,7 @@ export default function Home() {
         <section className="block">
           <h2>How it works</h2>
           <p className="lead">{HOW.lead}</p>
-          <p className="note warn"><strong>Drop-off is by appointment only</strong>, as an anti-theft measure. You book a 25-minute window and put the tagged alternator in the drop trailer. We may not meet you. {NO_BENCH}</p>
+          <p className="note warn"><strong>Drop-off is by appointment only</strong>, as an anti-theft measure. You book a 20-minute window and put the tagged alternator in the drop trailer. We may not meet you. {NO_BENCH}</p>
           <div className="steps">
             {HOW.steps.map((s, i) => (
               <div className="step" key={s.title}>

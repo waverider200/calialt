@@ -12,7 +12,7 @@ export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) 
 
   const load = useCallback(async () => {
     const { data, error } = await sb.from('orders')
-      .select('*,buyers(*),units(*),parts_used(*),status_history(*),messages(*)').eq('order_code', code).maybeSingle()
+      .select('*,buyers(*),units(*),parts_used(*),status_history(*),messages(*),appointment_windows(*),order_photos(*)').eq('order_code', code).maybeSingle()
     if (error) act.fail(error)
     setO(data)
     if (data) sb.from('messages').update({ read_at: new Date().toISOString() }).eq('order_id', data.id).eq('sender', 'customer').is('read_at', null).then(() => refreshUnread?.())
@@ -33,7 +33,7 @@ export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) 
   const saveOrder = e => {
     e.preventDefault()
     const f = new FormData(e.target)
-    patch({ status: val(f, 'status'), quote_amount: num(val(f, 'quote')), contact_check: val(f, 'cc'), internal_notes: val(f, 'notes') })
+    patch({ status: val(f, 'status'), quote_amount: num(val(f, 'quote')), quote_estimate: val(f, 'estimate') || null, contact_check: val(f, 'cc'), internal_notes: val(f, 'notes') })
   }
   const openWarranty = () => {
     if (!confirm('Open a warranty claim linked to this order?')) return
@@ -71,10 +71,13 @@ export default function OrderDetail({ code, onOpen, onChanged, refreshUnread }) 
         </div>
       )}
 
+      <Customer o={o} />
+
       <form onSubmit={saveOrder}>
         <div className="inline">
           <label>Status<select name="status" defaultValue={o.status}>{STATUSES.map(s => <option key={s} value={s}>{label(s)}</option>)}</select></label>
           <label>Quote amount<input name="quote" type="number" step="0.01" min="0" defaultValue={o.quote_amount ?? ''} /></label>
+          <label>Estimated time (customer sees this)<input name="estimate" maxLength={200} placeholder="e.g. about a week" defaultValue={o.quote_estimate || ''} /></label>
           <label>Contact check<select name="cc" defaultValue={o.contact_check}>{['unchecked', 'ok', 'failed'].map(s => <option key={s}>{s}</option>)}</select></label>
         </div>
         <label>Internal notes (customers never see this)<textarea name="notes" defaultValue={o.internal_notes || ''} /></label>
@@ -179,5 +182,21 @@ function Photos({ code, onError }) {
       </div>
       <p className="noprint"><input type="file" accept="image/*" multiple onChange={upload} /></p>
     </>
+  )
+}
+
+function Customer({ o }) {
+  const wins = [...(o.appointment_windows || [])].sort((a, b) => a.starts_at.localeCompare(b.starts_at))
+  const photos = o.order_photos || []
+  const choice = { pickup: 'Customer chose: PICK IT UP', leave: 'Customer chose: LEAVE IT WITH CALIALT for parts' }[o.beyond_repair_choice]
+  if (!wins.length && !photos.length && !choice) return null
+  return (
+    <div className="card" style={{ padding: 12 }}>
+      <h3 style={{ marginTop: 0 }}>Customer bookings and choices</h3>
+      {choice && <p><strong>{choice}</strong></p>}
+      {wins.map(w => <p key={w.id}>{w.kind === 'dropoff' ? 'Drop-off' : 'Pickup'} booked for <strong>{fmt(w.starts_at)}</strong> ({w.minutes} minutes)</p>)}
+      {photos.length > 0 && <><p className="sub">Photo the customer took when they dropped it off:</p>
+        <div className="photos">{photos.map(p => <a key={p.id} href={p.data} target="_blank" rel="noopener noreferrer"><img src={p.data} alt="Customer drop-off photo" /></a>)}</div></>}
+    </div>
   )
 }
