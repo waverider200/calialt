@@ -1,3 +1,4 @@
+import { zonedToDate } from '../../../../shared/format.js'
 import { useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import { sb } from '../../../../shared/supabase.js'
@@ -14,7 +15,7 @@ export default function SystemCheck() {
   async function run() {
     setRunning(true); setRows([]); setDone(null)
     const add = (name, ok, detail = '') => setRows(r => [...r, { name, ok, detail }])
-    const made = { orderIds: [], buyerCode: null }
+    const made = { orderIds: [], buyerCode: null, windowIds: [] }
     const rpc = async (c, fn, args) => { const r = await c.rpc(fn, args); if (r.error) throw new Error(r.error.message); return r.data }
     const step = async (name, fn) => {
       try { const d = await fn(); if (d === false) throw new Error('returned false'); add(name, true, typeof d === 'string' ? d : ''); return true }
@@ -56,12 +57,36 @@ export default function SystemCheck() {
         await step('Repair can be opened with the PIN', async () => (await rpc(anon, 'guest_order_lookup', { p_order_code: order, p_pin: pin }))?.order_code === order)
         await step('Customer can send a message', async () => rpc(anon, 'guest_send_message', { p_order_code: order, p_pin: pin, p_body: 'system check message' }))
 
+        let winId, pickId
+        await step('Staff can add appointment times', async () => {
+          const s = await sb.from('shop_settings').select('timezone').limit(1).maybeSingle()
+          const tz = s.data?.timezone || 'America/Los_Angeles'
+          const date = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(Date.now() + 26 * 3600 * 1000))
+          const rows = [
+            { kind: 'dropoff', minutes: 20, starts_at: zonedToDate(date, '10:00', tz).toISOString() },
+            { kind: 'pickup', minutes: 20, starts_at: zonedToDate(date, '10:20', tz).toISOString() }
+          ]
+          const r = await sb.from('appointment_windows').insert(rows).select('id,kind')
+          if (r.error) throw new Error(r.error.message)
+          r.data.forEach(w => { made.windowIds.push(w.id); if (w.kind === 'dropoff') winId = w.id; else pickId = w.id })
+          return `${date} at 10:00 and 10:20 shop time`
+        })
+        await step('Customer sees the open drop-off time', async () => (await rpc(anon, 'guest_open_windows', { p_order_code: order, p_pin: pin, p_kind: 'dropoff' })).some(w => w.id === winId))
+        await step('Customer cannot book a pickup before the repair is ready', async () => (await rpc(anon, 'guest_book_window', { p_order_code: order, p_pin: pin, p_window_id: pickId })) === false)
+        await step('Customer can book the drop-off time', async () => rpc(anon, 'guest_book_window', { p_order_code: order, p_pin: pin, p_window_id: winId }))
+        await step('The booked time shows on the repair', async () => (await rpc(anon, 'guest_my_windows', { p_order_code: order, p_pin: pin })).length === 1)
+        await step('Dropped off needs a photo', async () => { try { await rpc(anon, 'guest_mark_dropped_off', { p_order_code: order, p_pin: pin, p_photo: '' }); return false } catch (e) { return true } })
+        await step('Customer can say it was dropped off with a photo', async () => {
+          if (!(await rpc(anon, 'guest_mark_dropped_off', { p_order_code: order, p_pin: pin, p_photo: 'data:image/jpeg;base64,/9j/4AAQ' }))) return false
+          return (await rpc(anon, 'guest_order_lookup', { p_order_code: order, p_pin: pin })).status === 'dropped_off'
+        })
+
         let orderRow
         await step('Staff can see the order and the message', async () => {
           const r = await sb.from('orders').select('id,status,messages(*),units(*)').eq('order_code', order).single()
           if (r.error) throw new Error(r.error.message)
           orderRow = r.data; made.orderIds.push(r.data.id)
-          return r.data.messages.length === 1 && r.data.units.length === 1
+          return r.data.messages.some(m => m.body === 'system check message') && r.data.units.length === 1
         })
         if (orderRow) {
           await step('Staff can reply to the customer', async () => { const r = await sb.from('messages').insert({ order_id: orderRow.id, sender: 'shop', body: 'system check reply' }); if (r.error) throw new Error(r.error.message) })
@@ -99,6 +124,8 @@ export default function SystemCheck() {
       await step('Visitors cannot read orders directly', async () => { const r = await anon.from('orders').select('*'); return !!r.error || (r.data || []).length === 0 })
       await step('Visitors cannot read messages directly', async () => { const r = await anon.from('messages').select('*'); return !!r.error || (r.data || []).length === 0 })
       await step('Visitors cannot read shop settings or staff', async () => { const r = await anon.from('staff').select('*'); return !!r.error || (r.data || []).length === 0 })
+      await step('Visitors cannot read the email queue', async () => { const r = await anon.from('email_outbox').select('*'); return !!r.error || (r.data || []).length === 0 })
+      await step('Staff can read the email queue', async () => { const r = await sb.from('email_outbox').select('id').limit(1); if (r.error) throw new Error(r.error.message) })
       await step('Warranties page data loads for staff', async () => { const r = await sb.from('v_warranties').select('*').limit(1); if (r.error) throw new Error(r.error.message) })
       await step('Dashboard numbers load for staff', async () => { const r = await sb.from('shop_settings').select('*').single(); if (r.error) throw new Error(r.error.message); return `warranty ${r.data.warranty_days} days, unclaimed after ${r.data.unclaimed_after_days} days` })
       if (CUSTOMER_SITE_URL) {
@@ -109,10 +136,13 @@ export default function SystemCheck() {
     } finally {
       // Clean up: orders first (they point at the customer), then the customer and their equipment
       try {
+        for (const id of made.windowIds) await sb.from('appointment_windows').delete().eq('id', id)
         for (const id of made.orderIds) await sb.from('orders').delete().eq('id', id)
         if (made.buyerCode) await sb.from('buyers').delete().eq('buyer_code', made.buyerCode)
         const left = made.buyerCode ? await sb.from('buyers').select('id').eq('buyer_code', made.buyerCode) : { data: [] }
-        add('Test customer and repair were deleted', (left.data || []).length === 0, 'The order and customer numbers used stay used, so your first real ones may not start at 1.')
+        const gone = (left.data || []).length === 0
+        const reset = gone ? await sb.rpc('staff_reset_codes_if_empty') : { data: false }
+        add('Test customer and repair were deleted', gone, reset.data ? 'Numbering was reset, so the first real customer is still C-00001.' : 'Numbers used by the test stay used because other customers or repairs exist.')
       } catch (e) { add('Test customer and repair were deleted', false, 'Delete customer ZZ SYSTEM CHECK by hand in Customers. ' + e.message) }
       await anon.auth.signOut().catch(() => {})
       setRows(r => { setDone(r.every(x => x.ok)); return r })

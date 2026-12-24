@@ -1,0 +1,1 @@
+-- Fix: a null beyond_repair_choice let customers book a pickup before choosing pickup. Applied via the Supabase tool; see guest_book_window in the database for the full text (coalesce(beyond_repair_choice, '') and v_status <> 'requested').

@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { sb } from '../../../../shared/supabase.js'
-import { fmt } from '../../../../shared/format.js'
+import { fmt, zonedToDate } from '../../../../shared/format.js'
 import { Note, Submit, useAction } from '../../../../shared/ui.jsx'
 
 // Set the times customers can book: drop-off windows (trailer out) and pickup windows.
 export default function Windows({ go }) {
   const [rows, setRows] = useState(null)
   const act = useAction()
+  const [tz, setTz] = useState('America/Los_Angeles')
+  useEffect(() => { sb.from('shop_settings').select('timezone').limit(1).maybeSingle().then(r => { if (r.data?.timezone) setTz(r.data.timezone) }) }, [])
   const load = useCallback(async () => {
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString()
     const { data, error } = await sb.from('appointment_windows').select('*,orders(order_code)').gte('starts_at', since).order('starts_at')
@@ -20,7 +22,7 @@ export default function Windows({ go }) {
     const form = e.target, f = new FormData(form)
     const minutes = Number(f.get('minutes')) || 20
     const whole = f.get('whole') === 'on'
-    const start = new Date(`${f.get('date')}T${whole ? '10:00' : f.get('time')}`)
+    const start = zonedToDate(f.get('date'), whole ? '10:00' : f.get('time'), tz)
     // A whole day fills 10:00 to 5:00 back to back; otherwise the count is up to you.
     const count = whole ? Math.floor((7 * 60) / minutes) : Math.min(Number(f.get('count')) || 1, 24)
     if (!whole && !f.get('time')) return act.setMsg({ kind: 'err', text: 'Pick a start time, or tick Fill the whole day.' })
