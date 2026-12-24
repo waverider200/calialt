@@ -5,6 +5,7 @@ import Home from './pages/Home.jsx'
 import { Signin, Signup } from './pages/Auth.jsx'
 import Account from './pages/Account.jsx'
 import Order from './pages/Order.jsx'
+import Services from './pages/Services.jsx'
 import Terms from './pages/Terms.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -30,6 +31,7 @@ export default function App() {
         <Route path="/status" element={<Navigate to="/account" replace />} />
         <Route path="/repair" element={<Navigate to="/account?tab=new" replace />} />
         <Route path="/guest" element={<Navigate to="/signup" replace />} />
+        <Route path="/services" element={<Page><Services /></Page>} />
         <Route path="/terms" element={<Page><Terms /></Page>} />
         <Route path="*" element={<Page><NotFound /></Page>} />
       </Routes>

@@ -27,7 +27,7 @@ export default function Layout({ children }) {
             {[SITE.phone, SITE.email].filter(Boolean).join(' · ')}
           </div>
           <div>
-            <Link to="/terms">Warranty and pickup terms</Link>
+            <Link to="/services">Services</Link> · <Link to="/terms">Warranty and pickup terms</Link>
             <br />
             {SITE.address}
             {SITE.address && SITE.hours && <br />}
