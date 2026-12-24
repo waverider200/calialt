@@ -249,6 +249,23 @@ function NextStep({ o, patch, busy }) {
       ? (ask === 'picked' ? confirmBtn('picked', 'This closes the repair.', 'Yes, picked up', 'picked_up') : ask_('Mark picked up', 'picked'))
       : <p className="sub">They see two buttons: pick it up, or leave it with Calialt.</p>
   }
+  else if (st === 'declined') {
+    title = o.beyond_repair_choice === 'pickup' ? 'Customer declined the quote and will pick it up' : 'Quote declined: waiting for the customer to ask for pickup'
+    body = o.beyond_repair_choice === 'pickup'
+      ? (ask === 'picked' ? confirmBtn('picked', 'This closes the repair.', 'Yes, picked up', 'picked_up') : ask_('Mark picked up', 'picked'))
+      : <p className="sub">They see a button to ask for pickup. No fee for opening or assessing it. After the unclaimed period the system sends the unclaimed notice by itself.</p>
+  }
+  else if (st === 'unclaimed') {
+    const fmt = t => t ? new Date(t).toLocaleDateString() : null
+    title = o.unclaimed_final_notice_at ? 'Unclaimed: final notice sent' : 'Unclaimed: notice sent'
+    body = (
+      <>
+        <p className="sub">Unclaimed notice sent {fmt(o.unclaimed_notice_at) || 'earlier'}{o.unclaimed_final_notice_at ? `. Final notice sent ${fmt(o.unclaimed_final_notice_at)}.` : '.'} Storage fee on record: ${o.storage_fee_charged ?? 0}. Absorbing is your decision. Nothing happens by itself.</p>
+        {ask === 'picked' ? confirmBtn('picked', 'This closes the repair.', 'Yes, picked up', 'picked_up') : ask_('Mark picked up', 'picked')}{' '}
+        {ask === 'absorb' ? confirmBtn('absorb', 'This marks the unit as absorbed by Calialt (kept, sold or salvaged for parts). It cannot be undone from here.', 'Yes, absorb it', 'left_for_parts') : ask_('Absorb it', 'absorb')}
+      </>
+    )
+  }
   else if (st === 'left_for_parts') { title = 'Left with Calialt for parts'; body = <p className="sub">Nothing more to do.</p> }
   else if (st === 'picked_up') { title = 'Picked up'; body = <p className="sub">Done. The warranty runs from the pickup day.</p> }
   else { title = label(st); body = <p className="sub">Use More options below to change this order.</p> }

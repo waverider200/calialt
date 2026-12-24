@@ -10,7 +10,7 @@ export default function Login({ onDone, problem }) {
     e.preventDefault()
     const f = new FormData(e.target)
     act.run(async () => {
-      const { error } = await sb.auth.signInWithPassword({ email: val(f, 'email'), password: String(f.get('password')) })
+      const { error } = await sb.auth.signInWithPassword({ email: (u => u.includes('@') ? u : u + '@calialt.staff')(val(f, 'email').trim().toLowerCase()), password: String(f.get('password')) })
       if (error) throw error
       await onDone()
     })
@@ -21,7 +21,7 @@ export default function Login({ onDone, problem }) {
         <h1>Back office</h1>
         <p className="sub">Staff sign-in only.</p>
         <form onSubmit={submit}>
-          <label>Email<input name="email" type="email" autoComplete="email" required /></label>
+          <label>Username or email<input name="email" type="text" autoComplete="username" autoCapitalize="none" required /></label>
           <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
           <Submit busy={act.busy}>Sign in</Submit>
         </form>

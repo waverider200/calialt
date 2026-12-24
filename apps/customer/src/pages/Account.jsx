@@ -216,6 +216,7 @@ function Details({ profile, call, reload }) {
         p_business_name: biz ? val(f, 'business') || null : null, p_business_type: biz ? val(f, 'btype') || null : null, p_wants_fleet: biz && f.get('fleet') === 'on'
       })
       if (!ok) return act.setMsg({ kind: 'err', text: 'Your sign-in no longer matches. Please sign in again.' })
+      await call('account_set_email_alerts', { p_on: f.get('alerts') === 'on' })
       await reload(); act.ok('Saved.')
     })
   }
@@ -240,6 +241,7 @@ function Details({ profile, call, reload }) {
           <label>Name<input name="name" defaultValue={profile.name || ''} required maxLength={200} /></label>
           <label>Phone<input name="phone" type="tel" defaultValue={profile.phone || ''} maxLength={30} /></label>
           <label>Email<input name="email" type="email" defaultValue={profile.email || ''} maxLength={200} /></label>
+          <label className="check"><input type="checkbox" name="alerts" defaultChecked={profile.email_alerts !== false} /> Email me updates about my repairs (needs an email above)</label>
           <label className="check"><input type="checkbox" checked={biz} onChange={e => setBiz(e.target.checked)} /> This is for a farm or business</label>
           {biz && (
             <>

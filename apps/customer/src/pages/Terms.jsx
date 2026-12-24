@@ -12,7 +12,7 @@ export default function Terms() {
       <p><strong>No bench testing.</strong> We do not bench test repaired alternators, because we do not have a bench tester.</p>
       <p>We open the alternator, find the problem and send you a quote. Nothing is repaired until you approve it online.</p>
       <h3>If it is beyond repair</h3>
-      <p>{NO_CHARGE.lead} You can leave it with us so we can try to salvage parts, or pick it up. You owe nothing for the teardown or the diagnosis.</p>
+      <p>{NO_CHARGE.lead} You can leave it with us so we can try to salvage parts, or pick it up. You owe nothing for opening it or assessing it.</p>
       <h3>Warranty</h3>
       <p>Every repair is covered for {POLICY.warrantyDays} days from the day you pick it up. It covers the repair work we did and the parts we replaced. It does not cover a failure caused by something else on the machine, such as a bad battery, a worn belt or damaged wiring. If a covered part fails in that time, bring it back and we fix it.</p>
       <h3>Picking up your unit</h3>

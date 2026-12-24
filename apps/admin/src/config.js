@@ -28,6 +28,8 @@ export const SETTINGS_FIELDS = [
   { key: 'warranty_days', label: 'Warranty (days). Counted from pickup and filled into each unit automatically.', type: 'number', min: 1 },
   { key: 'diagnostic_fee', label: 'Diagnostic fee ($)', type: 'number', min: 0, step: '0.01' },
   { key: 'unclaimed_after_days', label: 'Days after contacting the customer before a unit counts as unclaimed', type: 'number', min: 1 },
+  { key: 'final_notice_days', label: 'Days after the unclaimed notice before the final notice goes out', type: 'number', min: 1 },
+  { key: 'absorb_after_days', label: 'Days after the final notice that the customer is told the unit will be absorbed', type: 'number', min: 1 },
   { key: 'storage_fee', label: 'Storage fee after that ($). Leave blank until you decide.', type: 'number', min: 0, step: '0.01' }
 ]
 

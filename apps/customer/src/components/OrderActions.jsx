@@ -127,7 +127,7 @@ export default function OrderActions({ order: d, pin, reload }) {
     return (
       <section className="card todo">
         <h2>Your alternator could not be repaired</h2>
-        <p>There is no charge for the teardown or diagnosis. What would you like to do?</p>
+        <p>There is no charge for opening it or assessing it. What would you like to do?</p>
         {!d.beyond_repair_choice && (
           <p>
             <button className="btn" type="button" disabled={act.busy} onClick={() => choose('pickup')}>I would like to pick up my alternator</button>{' '}
@@ -141,6 +141,27 @@ export default function OrderActions({ order: d, pin, reload }) {
           </>
         )}
         <Note msg={act.msg} />
+      </section>
+    )
+  }
+  if (d.status === 'declined') {
+    return (
+      <section className="card todo">
+        <h2>Pick up your alternator</h2>
+        <p>You declined the quote. Opening and assessing your alternator was free. Choose to pick it up and book a time.</p>
+        {d.beyond_repair_choice !== 'pickup' ? (
+          <p><button className="btn" type="button" disabled={act.busy} onClick={() => choose('pickup')}>I would like to pick up my alternator</button></p>
+        ) : <Times code={code} pin={pin} kind="pickup" onBooked={reload} />}
+        <Note msg={act.msg} />
+      </section>
+    )
+  }
+  if (d.status === 'unclaimed') {
+    return (
+      <section className="card todo">
+        <h2>Your alternator is unclaimed</h2>
+        <p>It was not picked up in time. A one-time storage fee applies. Book a pickup time now. If no action is taken, it will be absorbed by Calialt.</p>
+        <Times code={code} pin={pin} kind="pickup" onBooked={reload} />
       </section>
     )
   }

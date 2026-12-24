@@ -13,6 +13,8 @@ const LANES = [
   { title: 'Approved: start the repair', hint: 'The customer said yes.', status: ['approved'] },
   { title: 'In repair', hint: 'Press Repair finished when done.', status: ['in_repair', 'bench_tested'] },
   { title: 'Beyond repair', hint: 'Waiting on, or showing, the customer choice.', status: ['beyond_repair'] },
+  { title: 'Declined: waiting on pickup', hint: 'Quote declined. They ask for pickup, then you mark it picked up.', status: ['declined'] },
+  { title: 'Unclaimed', hint: 'Not picked up in time. Notices go out by themselves. Absorb only when you decide.', status: ['unclaimed'] },
   { title: 'Ready for pickup', hint: 'Finished. Mark picked up when they collect it.', status: ['ready_for_pickup'] }
 ]
 
