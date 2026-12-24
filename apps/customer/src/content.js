@@ -43,9 +43,9 @@ export const NO_BENCH = 'We do not bench test repaired alternators, because we d
 
 export const HERO = {
   eyebrow: 'FARM EQUIPMENT ALTERNATOR REPAIR',
-  title: 'Farm equipment down?',
-  titleAccent: 'Pull the alternator, we repair it.',
-  text: 'Tractors, combines, farm trucks and other farm equipment. Take the alternator off your machine, book a drop-off appointment, approve the quote, and follow your repair online.'
+  title: 'Calialt.',
+  titleAccent: 'Alternator repair for farm equipment.',
+  text: 'You take the alternator off your machine and drop it off by appointment. We find the problem, send you a quote, and repair it once you approve. Follow every step online.'
 }
 
 export const SERVICES = [
